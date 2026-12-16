@@ -83,7 +83,7 @@
       background-color: var(--bg-obsidian);
       color: #F3F5F7;
       font-family: 'Inter', sans-serif;
-      overflow-x: clip;
+      overflow-x: hidden;
       min-height: 100dvh;
       padding-bottom: env(safe-area-inset-bottom);
     }
@@ -423,23 +423,23 @@
   <div class="pointer-events-none fixed right-0 top-1/3 z-0 h-[420px] w-[420px] rounded-full bg-cyanAccent/[0.05] blur-[140px]"></div>
 
   <!-- Compact Floating Pill Glassmorphic Navigation -->
-  <header class="sticky top-0 z-50 w-full pt-3" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
+  <header class="fixed inset-x-0 top-3 z-50" style="padding-top: env(safe-area-inset-top);">
     <div class="studio-container">
       <nav class="flex min-h-[60px] items-center justify-between rounded-full border border-white/10 bg-[#12161C]/90 px-4 py-2 shadow-2xl backdrop-blur-xl lg:min-h-[64px] lg:px-6">
         <!-- Brand -->
-        <a href="#home" class="touch-target flex items-center gap-2.5 font-display text-sm font-extrabold tracking-tight text-white sm:text-base lg:text-lg">
+        <a href="#home" data-action="navigate" data-section="home" class="touch-target flex items-center gap-2.5 font-display text-sm font-extrabold tracking-tight text-white sm:text-base lg:text-lg">
           <span class="inline-block h-2.5 w-2.5 rounded-full bg-limeAccent shadow-[0_0_12px_#C8FF32]"></span>
           <span>NGUYỄN NGỌC TÂN<sup class="ml-0.5 text-[10px] text-limeAccent">®</sup></span>
         </a>
 
         <!-- Desktop Nav Links -->
         <div id="desktop-nav" class="hidden items-center gap-1 lg:flex">
-          <a href="#about" data-nav="about" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Giới thiệu</a>
-          <a href="#expertise" data-nav="expertise" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Năng lực</a>
-          <a href="#journey" data-nav="journey" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Hành trình</a>
-          <a href="#results" data-nav="results" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Số liệu</a>
-          <a href="#process" data-nav="process" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Quy trình</a>
-          <a href="#toolkit" data-nav="toolkit" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Công cụ</a>
+          <a href="#about" data-action="navigate" data-section="about" data-nav="about" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Giới thiệu</a>
+          <a href="#expertise" data-action="navigate" data-section="expertise" data-nav="expertise" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Năng lực</a>
+          <a href="#journey" data-action="navigate" data-section="journey" data-nav="journey" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Hành trình</a>
+          <a href="#results" data-action="navigate" data-section="results" data-nav="results" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Số liệu</a>
+          <a href="#process" data-action="navigate" data-section="process" data-nav="process" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Quy trình</a>
+          <a href="#toolkit" data-action="navigate" data-section="toolkit" data-nav="toolkit" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Công cụ</a>
         </div>
 
         <!-- Right Status + CTA + Mobile Hamburger -->
@@ -448,7 +448,7 @@
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span>
             <span>AVAILABLE · HCMC</span>
           </div>
-          <a href="#contact" class="touch-target inline-flex items-center rounded-full bg-limeAccent px-4 py-2 font-display text-xs font-bold tracking-wide text-obsidian shadow-[0_0_20px_-4px_rgba(200,255,50,0.45)] transition hover:brightness-110 active:scale-95 lg:px-5">
+          <a href="#contact" data-action="navigate" data-section="contact" class="touch-target inline-flex items-center rounded-full bg-limeAccent px-4 py-2 font-display text-xs font-bold tracking-wide text-obsidian shadow-[0_0_20px_-4px_rgba(200,255,50,0.45)] transition hover:brightness-110 active:scale-95 lg:px-5">
             LET'S CONNECT ↗
           </a>
           <button id="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-controls="mobile-drawer" aria-expanded="false" class="touch-target flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10 lg:hidden">
@@ -465,12 +465,12 @@
           <span>AVAILABLE FOR OPPORTUNITIES · HCMC</span>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <a href="#about" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">01. Giới thiệu</a>
-          <a href="#expertise" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">02. Năng lực</a>
-          <a href="#journey" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">03. Hành trình &amp; Dự án</a>
-          <a href="#results" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">04. Số liệu tác động</a>
-          <a href="#process" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">05. Quy trình</a>
-          <a href="#toolkit" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">06. Công cụ &amp; Chứng chỉ</a>
+          <a href="#about" data-action="navigate" data-section="about" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">01. Giới thiệu</a>
+          <a href="#expertise" data-action="navigate" data-section="expertise" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">02. Năng lực</a>
+          <a href="#journey" data-action="navigate" data-section="journey" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">03. Hành trình &amp; Dự án</a>
+          <a href="#results" data-action="navigate" data-section="results" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">04. Số liệu tác động</a>
+          <a href="#process" data-action="navigate" data-section="process" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">05. Quy trình</a>
+          <a href="#toolkit" data-action="navigate" data-section="toolkit" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">06. Công cụ &amp; Chứng chỉ</a>
         </div>
       </div>
     </div>
@@ -482,7 +482,7 @@
   <main id="home-view" class="relative z-10">
 
     <!-- ==================== HERO BENTO CARD (EXACTLY MATCHING IMAGE_9E18E7) ==================== -->
-    <section id="home" aria-hidden="false" class="pt-6 pb-10 sm:pt-8 sm:pb-14 lg:flex lg:items-center lg:pt-8 lg:pb-10">
+    <section id="home" aria-hidden="false" class="pt-24 pb-10 sm:pt-28 sm:pb-14 lg:flex lg:items-center lg:pt-24 lg:pb-10">
       <div class="studio-container">
         <div class="bento-card relative overflow-hidden rounded-[30px] p-6 sm:p-9 lg:p-12 xl:p-14">
           <!-- Subtle Interior Ambient Glows -->
@@ -518,11 +518,11 @@
 
               <!-- Action Buttons -->
               <div class="hero-stagger-4 mt-7 flex flex-wrap items-center gap-3.5">
-                <a href="#journey" class="touch-target group inline-flex items-center gap-2.5 rounded-full bg-limeAccent px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-obsidian shadow-[0_10px_30px_-6px_rgba(200,255,50,0.55)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-95 sm:text-sm">
+                <a href="#journey" data-action="navigate" data-section="journey" class="touch-target group inline-flex items-center gap-2.5 rounded-full bg-limeAccent px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-obsidian shadow-[0_10px_30px_-6px_rgba(200,255,50,0.55)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-95 sm:text-sm">
                   <span>XEM HÀNH TRÌNH</span>
                   <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5">↘</span>
                 </a>
-                <a href="#about" class="touch-target group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-white transition duration-300 hover:-translate-y-0.5 hover:border-limeAccent/45 hover:bg-white/[0.07] active:scale-95 sm:text-sm">
+                <a href="#about" data-action="navigate" data-section="about" class="touch-target group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-white transition duration-300 hover:-translate-y-0.5 hover:border-limeAccent/45 hover:bg-white/[0.07] active:scale-95 sm:text-sm">
                   <span>GIỚI THIỆU</span>
                   <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
                 </a>
@@ -890,10 +890,10 @@
                         </ul>
                       </div>
                       <div class="mt-4 border-t border-white/10 pt-3.5">
-                        <button type="button" data-action="open-project" data-slug="wan2care" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:translate-x-1">
+                        <a href="#project/wan2care" data-stop-propagation class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:translate-x-1">
                           <span>Xem sản phẩm hình ảnh &amp; video Wan2Care</span>
                           <span>→</span>
-                        </button>
+                        </a>
                       </div>
                     </div>
 
@@ -921,10 +921,10 @@
                         </ul>
                       </div>
                       <div class="mt-4 border-t border-white/10 pt-3.5">
-                        <button type="button" data-action="open-project" data-slug="vietcanfresh" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyanAccent transition hover:translate-x-1">
+                        <a href="#project/vietcanfresh" data-stop-propagation class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyanAccent transition hover:translate-x-1">
                           <span>Xem sản phẩm hình ảnh &amp; video VietCanFresh</span>
                           <span>→</span>
-                        </button>
+                        </a>
                       </div>
                     </div>
 
@@ -1033,10 +1033,10 @@
                       </li>
                     </ul>
                     <div class="mt-4 border-t border-white/10 pt-3.5">
-                      <button type="button" data-action="open-project" data-slug="cloudsgift" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-violetAccent transition hover:translate-x-1">
+                      <a href="#project/cloudsgift" data-stop-propagation class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-violetAccent transition hover:translate-x-1">
                         <span>Mở trang chi tiết &amp; hình ảnh dự án Clouds Gift</span>
                         <span>→</span>
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -1085,10 +1085,10 @@
                       </li>
                     </ul>
                     <div class="mt-4 border-t border-white/10 pt-3.5">
-                      <button type="button" data-action="open-project" data-slug="inspireclo" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:translate-x-1">
+                      <a href="#project/inspireclo" data-stop-propagation class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:translate-x-1">
                         <span>Mở trang chi tiết &amp; hình ảnh dự án InspireClo</span>
                         <span>→</span>
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -1453,14 +1453,14 @@
       <!-- Top Back & Breadcrumb Bar -->
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-surface/90 px-5 py-3 backdrop-blur-xl">
         <div class="flex items-center gap-3">
-          <a href="#journey" class="touch-target inline-flex items-center gap-2 rounded-full border border-limeAccent/40 bg-limeAccent/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:bg-limeAccent hover:text-obsidian">
+          <button type="button" data-action="navigate" data-section="journey" class="touch-target inline-flex items-center gap-2 rounded-full border border-limeAccent/40 bg-limeAccent/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:bg-limeAccent hover:text-obsidian">
             <span>←</span>
             <span>Quay lại Hành trình</span>
-          </a>
+          </button>
           <nav aria-label="Breadcrumb" class="hidden items-center gap-2 font-mono text-xs text-mutedCool md:flex">
-            <a href="#home" class="hover:text-white">Trang chủ</a>
+            <a href="#home" data-action="navigate" data-section="home" class="hover:text-white">Trang chủ</a>
             <span>/</span>
-            <a href="#journey" class="hover:text-white">Hành trình</a>
+            <a href="#journey" data-action="navigate" data-section="journey" class="hover:text-white">Hành trình</a>
             <span>/</span>
             <span id="pd-breadcrumb" class="text-white">Wan2Care Canada</span>
           </nav>
@@ -1469,10 +1469,10 @@
         <!-- Quick Project Switcher (01 -> 02 -> 03 -> 04) -->
         <div class="flex items-center gap-1.5 font-mono text-xs">
           <span class="mr-1 hidden text-[11px] uppercase tracking-wider text-mutedCool md:inline">Chuyển dự án:</span>
-          <button type="button" data-action="open-project" data-slug="wan2care" data-switch="wan2care" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">01</button>
-          <button type="button" data-action="open-project" data-slug="vietcanfresh" data-switch="vietcanfresh" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">02</button>
-          <button type="button" data-action="open-project" data-slug="cloudsgift" data-switch="cloudsgift" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">03</button>
-          <button type="button" data-action="open-project" data-slug="inspireclo" data-switch="inspireclo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">04</button>
+          <a href="#project/wan2care" data-switch="wan2care" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">01</a>
+          <a href="#project/vietcanfresh" data-switch="vietcanfresh" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">02</a>
+          <a href="#project/cloudsgift" data-switch="cloudsgift" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">03</a>
+          <a href="#project/inspireclo" data-switch="inspireclo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">04</a>
         </div>
       </div>
 
@@ -1583,7 +1583,7 @@
     <div class="studio-container flex flex-col items-center justify-between gap-4 font-mono text-xs tracking-wider text-mutedCool sm:flex-row">
       <span>© 2026 NGUYỄN NGỌC TÂN®</span>
       <span>DIGITAL MARKETING · CONTENT · CREATIVE</span>
-      <a href="#home" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">BACK TO TOP ↑</a>
+      <a href="#home" data-action="navigate" data-section="home" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">BACK TO TOP ↑</a>
     </div>
   </footer>
 
@@ -2022,6 +2022,23 @@
       scrollPortfolioToTop();
     }
 
+    function showPortfolioSection(sectionId = 'home') {
+      const homeView = document.getElementById('home-view');
+      const sections = Array.from(homeView.querySelectorAll(':scope > section[id]'));
+      if (!sections.some(section => section.id === sectionId)) sectionId = 'home';
+
+      sections.forEach(section => {
+        const isActive = section.id === sectionId;
+        section.hidden = !isActive;
+        section.setAttribute('aria-hidden', String(!isActive));
+        section.inert = !isActive;
+      });
+
+      const marquee = document.getElementById('portfolio-marquee');
+      if (marquee) marquee.hidden = sectionId !== 'home';
+      return document.getElementById(sectionId);
+    }
+
     function scrollPortfolioToTop() {
       const root = document.documentElement;
       const wasSmooth = root.classList.contains('scroll-smooth');
@@ -2030,15 +2047,117 @@
       if (wasSmooth) requestAnimationFrame(() => root.classList.add('scroll-smooth'));
     }
 
+    function navigateToHome(event, sectionId = 'home', pushHash = true) {
+      if (event) event.preventDefault();
+
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden');
+        document.getElementById('icon-open').classList.remove('hidden');
+        document.getElementById('icon-close').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('project-detail-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+
+      const targetEl = showPortfolioSection(sectionId);
+      sectionId = targetEl ? targetEl.id : 'home';
+
+      if (pushHash) {
+        try {
+          history.pushState({ view: 'home', section: sectionId }, '', `#${sectionId}`);
+        } catch (e) {}
+      }
+
+      // Highlight clicked nav item immediately
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isActive = link.getAttribute('data-nav') === sectionId;
+        link.classList.toggle('bg-white/10', isActive);
+        link.classList.toggle('text-limeAccent', isActive);
+        link.classList.toggle('text-mutedCool', !isActive);
+      });
+
+      if (targetEl) {
+        // Prepare items inside target category so they appear progressively one by one
+        prepareCategorySequentialReveal(targetEl);
+        scrollPortfolioToTop();
+        setTimeout(() => {
+          replaySectionEntrance(targetEl);
+        }, 120);
+      } else {
+        scrollPortfolioToTop();
+      }
+    }
+
+    function prepareCategorySequentialReveal(sectionEl) {
+      // The homepage uses its own hero stagger animation. Hiding its outer
+      // bento card here would leave the whole hero invisible on first load.
+      if (!sectionEl || sectionEl.id === 'home') return;
+      const targets = Array.from(sectionEl.querySelectorAll('.reveal, .bento-card'));
+      targets.forEach(el => {
+        if (el.offsetParent === null) return;
+        el.classList.remove('nav-trigger-animate');
+        el.style.opacity = '0';
+        el.style.transform = 'translate3d(0, 26px, 0) scale(0.98)';
+      });
+    }
+
+    // ==================== REPLAY STAGGERED ENTRANCE ON CATEGORY CLICK ====================
+    function replaySectionEntrance(sectionEl) {
+      if (!sectionEl) return;
+
+      // Special replay for Hero section staggered items
+      if (sectionEl.id === 'home') {
+        const heroItems = sectionEl.querySelectorAll('[class*="hero-stagger-"]');
+        heroItems.forEach(el => {
+          const staggerClass = Array.from(el.classList).find(c => c.startsWith('hero-stagger-'));
+          if (staggerClass) {
+            el.classList.remove(staggerClass);
+            void el.offsetWidth;
+            el.classList.add(staggerClass);
+          }
+        });
+        return;
+      }
+
+      // Collect all items inside the selected category and glide them in one by one
+      const targets = Array.from(sectionEl.querySelectorAll('.reveal, .bento-card'));
+      let visibleIndex = 0;
+
+      targets.forEach(el => {
+        if (el.offsetParent === null) return;
+        el.classList.add('in');
+        el.classList.remove('nav-trigger-animate');
+        el.style.opacity = '';
+        el.style.transform = '';
+        el.style.setProperty('--nav-stagger', `${Math.min(visibleIndex * 125, 1100)}ms`);
+        void el.offsetWidth; // Force browser reflow so sequential animation starts cleanly
+        el.classList.add('nav-trigger-animate');
+        visibleIndex++;
+
+        if (el._navAnimTimer) clearTimeout(el._navAnimTimer);
+        el._navAnimTimer = setTimeout(() => {
+          el.classList.remove('nav-trigger-animate');
+          el.style.removeProperty('--nav-stagger');
+        }, 1900);
+      });
+
+      // Re-run number counter animation when clicking "Số liệu"
+      if (sectionEl.id === 'results') {
+        animateImpactCounters();
+      }
+    }
+
     window.addEventListener('popstate', handleRouteFromHash);
+    // Fallback for Google Sites embeds when an anchor click is not delegated.
     window.addEventListener('hashchange', handleRouteFromHash);
     window.addEventListener('DOMContentLoaded', () => {
-      handleRouteFromHash(true);
+      handleRouteFromHash();
       syncToggleAllJourneyButton();
     });
 
-    function handleRouteFromHash(eventOrRestore = false) {
-      const restoreSection = eventOrRestore === true || eventOrRestore?.type === 'popstate';
+    function handleRouteFromHash() {
       const hash = window.location.hash;
       if (hash.startsWith('#project/')) {
         const slug = hash.replace('#project/', '').trim();
@@ -2047,14 +2166,10 @@
           return;
         }
       }
-      const wasInProjectView = !document.getElementById('project-detail-view').classList.contains('hidden');
       document.getElementById('project-detail-view').classList.add('hidden');
       document.getElementById('home-view').classList.remove('hidden');
       const requestedSection = hash.slice(1).trim() || 'home';
-      if (restoreSection || wasInProjectView) {
-        const target = document.getElementById(requestedSection);
-        if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
+      navigateToHome(null, requestedSection, false);
     }
 
     // ==================== CREATIVE GALLERY RENDER & FILTER ====================
@@ -2222,15 +2337,6 @@
       iconOpen.classList.toggle('hidden', !isHidden);
       iconClose.classList.toggle('hidden', isHidden);
       document.body.style.overflow = isHidden ? '' : 'hidden';
-    });
-
-    mobileDrawer.addEventListener('click', (event) => {
-      const origin = event.target instanceof Element ? event.target : event.target?.parentElement;
-      if (!origin?.closest('a[href^="#"]')) return;
-      mobileDrawer.classList.add('hidden');
-      iconOpen.classList.remove('hidden');
-      iconClose.classList.add('hidden');
-      document.body.style.overflow = '';
     });
 
     // ==================== UNIFIED SCROLL REVEAL + IFRAME FALLBACK ====================
@@ -2430,7 +2536,10 @@
       if (stopBoundary && !stopBoundary.contains(actionEl)) return;
 
       const action = actionEl.dataset.action;
-      if (action === 'toggle-all-journey') {
+      if (action === 'navigate') {
+        event.preventDefault();
+        navigateToHome(null, actionEl.dataset.section || 'home');
+      } else if (action === 'toggle-all-journey') {
         toggleAllJourneyEntries();
       } else if (action === 'toggle-journey') {
         toggleJourneyCard(actionEl);
@@ -2449,3 +2558,4 @@
   </script>
 </body>
 </html>
+
