@@ -1,0 +1,2451 @@
+<!doctype html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0D10" />
+  <meta name="description" content="Nguyễn Ngọc Tân — Digital Marketing Executive & Content Creator." />
+  <title>Nguyễn Ngọc Tân® — Digital Marketing Studio Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0D10',
+            surface: '#12161C',
+            surfaceHover: '#181D25',
+            limeAccent: '#C8FF32',
+            cyanAccent: '#38BDF8',
+            violetAccent: '#A78BFA',
+            inkLight: '#F3F5F7',
+            mutedCool: '#9BA4B0',
+          },
+          animation: {
+            'marquee-slow': 'marquee 30s linear infinite',
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'glow-breathe': 'glowBreathe 5s ease-in-out infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            glowBreathe: {
+              '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+              '50%': { opacity: '0.95', transform: 'scale(1.06)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0B0D10;
+      --bg-surface: #12161C;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-lime: #C8FF32;
+      --accent-cyan: #38BDF8;
+    }
+
+    html {
+      font-size: 15px;
+    }
+
+    @media (min-width: 1280px) {
+      html {
+        font-size: 15.5px;
+      }
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-obsidian);
+      color: #F3F5F7;
+      font-family: 'Inter', sans-serif;
+      overflow-x: clip;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    #home-view,
+    #project-detail-view {
+      flex: 1 0 auto;
+    }
+
+    #home-view {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #home-view > section:not([hidden]) {
+      display: flex;
+      flex: 1 0 auto;
+      flex-direction: column;
+      justify-content: safe center;
+    }
+
+    body > footer {
+      margin-top: auto;
+    }
+
+    /* Keep section switching reliable in embedded pages such as Google Sites. */
+    #home-view > [hidden] {
+      display: none !important;
+    }
+
+    /* Offset anchor scroll cleanly below the compact floating navbar */
+    #home-view section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #C8FF32 0%, #38BDF8 65%, #A78BFA 100%);
+      box-shadow: 0 0 12px rgba(200, 255, 50, 0.75);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Balanced Studio Container */
+    .studio-container {
+      width: 100%;
+      max-width: 1360px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .studio-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .studio-container {
+        width: min(1360px, calc(100% - 72px));
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+
+    /* Subtle Studio Grid + Dot Matrix Background */
+    .bg-studio-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .bg-dot-matrix {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Glassmorphic Bento Card with Interactive Mouse Spotlight & Hover Lift */
+    .bento-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(22, 27, 34, 0.9) 0%, rgba(15, 19, 25, 0.97) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.42s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        520px circle at var(--mouse-x) var(--mouse-y),
+        rgba(200, 255, 50, 0.28),
+        transparent 45%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(200, 255, 50, 0.36);
+      box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85), 0 0 30px -10px rgba(200, 255, 50, 0.16);
+    }
+
+    .bento-hover-lift:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Hero Entrance Spring Choreography (Crisp & Snappy) */
+    @keyframes heroSpringRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 30px, 0) scale(0.975);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes heroPortraitReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(28px, 24px, 0) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .hero-stagger-1 { animation: heroSpringRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+    .hero-stagger-2 { animation: heroSpringRise 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .hero-stagger-3 { animation: heroSpringRise 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.20s both; }
+    .hero-stagger-4 { animation: heroSpringRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+    .hero-stagger-5 { animation: heroPortraitReveal 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+
+    /* 3D Tilt Portrait Card */
+    .portrait-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      will-change: transform;
+    }
+
+    .portrait-tilt-card:hover {
+      border-color: rgba(200, 255, 50, 0.45);
+      box-shadow: 0 26px 50px -18px rgba(0, 0, 0, 0.85), 0 0 35px -10px rgba(200, 255, 50, 0.22);
+    }
+
+    /* Smooth Accordion for Journey Entries */
+    .journey-details-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      opacity: 0;
+    }
+
+    .journey-item.expanded .journey-details-wrapper {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .journey-details-inner {
+      overflow: hidden;
+    }
+
+    .journey-item.expanded {
+      border-color: rgba(200, 255, 50, 0.42);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.85), 0 0 28px -10px rgba(200, 255, 50, 0.16);
+    }
+
+    .journey-item .chevron-icon {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .journey-item.expanded .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Display Typography */
+    .hero-display-title {
+      font-size: clamp(2.65rem, 5.2vw, 4.85rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+    }
+
+    .section-display-title {
+      font-size: clamp(1.95rem, 3.3vw, 3.15rem);
+      line-height: 1.05;
+      letter-spacing: -0.028em;
+    }
+
+    /* Touch & Click Target Minimum Size */
+    .touch-target {
+      min-height: 42px;
+    }
+
+    /* Hide scrollbar on horizontal mobile filter bars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ==================== STUDIO SPRING SCROLL REVEAL CASCADE ==================== */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition:
+        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.reveal-left {
+      transform: translate3d(-26px, 14px, 0);
+    }
+
+    .reveal.reveal-right {
+      transform: translate3d(26px, 14px, 0);
+    }
+
+    .reveal.reveal-scale {
+      transform: translate3d(0, 24px, 0) scale(0.975);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Accent Line Grow Animation inside Section Headers */
+    .accent-line-grow {
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+    }
+
+    .reveal.in .accent-line-grow,
+    .nav-trigger-animate .accent-line-grow {
+      transform: scaleX(1);
+    }
+
+    /* KPI Progress Meter Fill */
+    .kpi-meter-fill {
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .reveal.in .kpi-meter-fill,
+    .nav-trigger-animate .kpi-meter-fill {
+      transform: scaleX(1);
+    }
+
+    /* ==================== SMOOTH SEQUENTIAL CATEGORY ENTRANCE ==================== */
+    @keyframes navSectionGlideIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .nav-trigger-animate {
+      animation: navSectionGlideIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--nav-stagger, 0ms) both !important;
+      will-change: opacity, transform;
+    }
+
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252C37;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8FF32;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .hero-stagger-5 {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .animate-marquee-slow, .animate-float-slow, .animate-glow-breathe {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian bg-studio-grid text-inkLight antialiased selection:bg-limeAccent selection:text-obsidian">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Ambient Top & Side Studio Glows -->
+  <div class="pointer-events-none fixed inset-x-0 -top-40 z-0 flex justify-center overflow-hidden">
+    <div class="animate-glow-breathe h-[380px] w-[920px] rounded-full bg-limeAccent/[0.08] blur-[140px]"></div>
+  </div>
+  <div class="pointer-events-none fixed right-0 top-1/3 z-0 h-[420px] w-[420px] rounded-full bg-cyanAccent/[0.05] blur-[140px]"></div>
+
+  <!-- Compact Floating Pill Glassmorphic Navigation -->
+  <header class="sticky top-0 z-50 w-full pt-3" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
+    <div class="studio-container">
+      <nav class="flex min-h-[60px] items-center justify-between rounded-full border border-white/10 bg-[#12161C]/90 px-4 py-2 shadow-2xl backdrop-blur-xl lg:min-h-[64px] lg:px-6">
+        <!-- Brand -->
+        <a href="#home" class="touch-target flex items-center gap-2.5 font-display text-sm font-extrabold tracking-tight text-white sm:text-base lg:text-lg">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-limeAccent shadow-[0_0_12px_#C8FF32]"></span>
+          <span>NGUYỄN NGỌC TÂN<sup class="ml-0.5 text-[10px] text-limeAccent">®</sup></span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div id="desktop-nav" class="hidden items-center gap-1 lg:flex">
+          <a href="#about" data-nav="about" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Giới thiệu</a>
+          <a href="#expertise" data-nav="expertise" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Năng lực</a>
+          <a href="#journey" data-nav="journey" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Hành trình</a>
+          <a href="#results" data-nav="results" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Số liệu</a>
+          <a href="#process" data-nav="process" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Quy trình</a>
+          <a href="#toolkit" data-nav="toolkit" class="nav-link rounded-full px-3.5 py-1.5 text-xs font-medium text-mutedCool transition hover:text-white xl:text-sm">Công cụ</a>
+        </div>
+
+        <!-- Right Status + CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <div class="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-mutedCool xl:flex">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span>
+            <span>AVAILABLE · HCMC</span>
+          </div>
+          <a href="#contact" class="touch-target inline-flex items-center rounded-full bg-limeAccent px-4 py-2 font-display text-xs font-bold tracking-wide text-obsidian shadow-[0_0_20px_-4px_rgba(200,255,50,0.45)] transition hover:brightness-110 active:scale-95 lg:px-5">
+            LET'S CONNECT ↗
+          </a>
+          <button id="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-controls="mobile-drawer" aria-expanded="false" class="touch-target flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10 lg:hidden">
+            <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile & Tablet Drawer -->
+      <div id="mobile-drawer" class="mt-2 hidden overflow-hidden rounded-3xl border border-white/10 bg-[#12161C]/95 p-4 shadow-2xl backdrop-blur-2xl lg:hidden">
+        <div class="mb-2.5 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-limeAccent">
+          <span class="h-2 w-2 rounded-full bg-limeAccent"></span>
+          <span>AVAILABLE FOR OPPORTUNITIES · HCMC</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#about" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">01. Giới thiệu</a>
+          <a href="#expertise" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">02. Năng lực</a>
+          <a href="#journey" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">03. Hành trình &amp; Dự án</a>
+          <a href="#results" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">04. Số liệu tác động</a>
+          <a href="#process" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">05. Quy trình</a>
+          <a href="#toolkit" class="touch-target flex items-center rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5 text-xs font-semibold text-white hover:border-limeAccent/40">06. Công cụ &amp; Chứng chỉ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 1: MAIN PORTFOLIO HOME PAGE                                          -->
+  <!-- ========================================================================= -->
+  <main id="home-view" class="relative z-10">
+
+    <!-- ==================== HERO BENTO CARD (EXACTLY MATCHING IMAGE_9E18E7) ==================== -->
+    <section id="home" aria-hidden="false" class="pt-6 pb-10 sm:pt-8 sm:pb-14 lg:flex lg:items-center lg:pt-8 lg:pb-10">
+      <div class="studio-container">
+        <div class="bento-card relative overflow-hidden rounded-[30px] p-6 sm:p-9 lg:p-12 xl:p-14">
+          <!-- Subtle Interior Ambient Glows -->
+          <div class="pointer-events-none absolute -top-24 left-1/3 h-64 w-64 rounded-full bg-limeAccent/[0.07] blur-[95px]"></div>
+          <div class="pointer-events-none absolute -right-12 bottom-0 h-72 w-72 rounded-full bg-limeAccent/[0.09] blur-[100px]"></div>
+
+          <div class="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+
+            <!-- Left Column: Typography, Bio & Dual CTA Buttons (7 cols) -->
+            <div class="flex flex-col justify-center lg:col-span-7">
+              <div class="hero-stagger-1 inline-flex w-fit items-center gap-2.5 rounded-full border border-limeAccent/25 bg-[#171D18]/90 px-4 py-1.5 font-mono text-[11px] font-medium tracking-[0.14em] text-limeAccent shadow-[0_0_24px_-6px_rgba(200,255,50,0.35)]">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span>
+                <span>DIGITAL MARKETING PORTFOLIO · 2026</span>
+              </div>
+
+              <h1 class="hero-stagger-2 hero-display-title mt-8 font-display font-extrabold uppercase sm:mt-10">
+                <span id="profile-name-first" class="block text-white">NGUYỄN</span>
+                <span class="mt-1 inline-flex items-start text-limeAccent">
+                  <span id="profile-name-second">NGỌC TÂN</span>
+                  <sup class="ml-1.5 mt-1 text-[0.46em] font-extrabold text-cyanAccent">®</sup>
+                </span>
+              </h1>
+
+              <div class="hero-stagger-3 mt-4 flex flex-wrap items-center gap-2 text-lg font-bold tracking-tight sm:text-xl lg:text-2xl">
+                <span id="profile-role-first" class="text-white">Digital Marketing Executive</span>
+                <span class="text-white/40">/</span>
+                <span id="profile-role-second" class="text-cyanAccent">Content Creator</span>
+              </div>
+
+              <p id="profile-summary" class="hero-stagger-4 mt-4 max-w-xl text-sm leading-relaxed text-mutedCool sm:text-[15px] lg:text-base">
+                Digital Marketing đa năng với kinh nghiệm thực chiến trong <span class="font-medium text-white">Content Marketing</span>, <span class="font-medium text-white">Social Media</span> và <span class="font-medium text-white">SEO</span>. Điểm mạnh là khả năng ứng dụng các công cụ AI trong sáng tạo nội dung, thiết kế hình ảnh và sản xuất video thương mại đa ngành hàng nhằm tối ưu hiệu suất các chiến dịch truyền thông của doanh nghiệp.
+              </p>
+
+              <!-- Action Buttons -->
+              <div class="hero-stagger-4 mt-7 flex flex-wrap items-center gap-3.5">
+                <a href="#journey" class="touch-target group inline-flex items-center gap-2.5 rounded-full bg-limeAccent px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-obsidian shadow-[0_10px_30px_-6px_rgba(200,255,50,0.55)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:scale-95 sm:text-sm">
+                  <span>XEM HÀNH TRÌNH</span>
+                  <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5">↘</span>
+                </a>
+                <a href="#about" class="touch-target group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-white transition duration-300 hover:-translate-y-0.5 hover:border-limeAccent/45 hover:bg-white/[0.07] active:scale-95 sm:text-sm">
+                  <span>GIỚI THIỆU</span>
+                  <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Personal intro, skills and interests -->
+            <div class="hero-stagger-5 flex justify-center lg:col-span-5 lg:justify-end">
+              <div id="hero-about-card" class="relative w-full max-w-[430px] overflow-hidden rounded-[26px] border border-white/12 bg-gradient-to-b from-[#1A2024] via-[#181E1C] to-[#111519] p-6 shadow-2xl sm:p-7">
+                <div class="bg-dot-matrix pointer-events-none absolute inset-0 opacity-45"></div>
+                <div class="pointer-events-none absolute -right-8 top-10 h-48 w-48 rounded-full bg-limeAccent/10 blur-[75px]"></div>
+                <div class="relative z-10">
+                  <div class="inline-flex items-center gap-2 rounded-full border border-limeAccent/25 bg-[#171D18]/90 px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.15em] text-limeAccent">
+                    <span class="h-1.5 w-1.5 rounded-full bg-limeAccent"></span>
+                    <span>A LITTLE ABOUT ME</span>
+                  </div>
+                  <h2 class="mt-4 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Một chút về tôi<span class="text-limeAccent">.</span></h2>
+                  <p class="mt-3 text-sm leading-relaxed text-mutedCool">Tôi thích tìm hiểu insight và biến ý tưởng thành nội dung truyền thông. Tôi chủ động học hỏi, làm việc tốt cùng đội nhóm hoặc độc lập, và luôn sẵn sàng thử cách làm mới.</p>
+
+                  <div class="mt-5 border-t border-white/10 pt-4">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cyanAccent">KỸ NĂNG</span>
+                    <div class="mt-2.5 flex flex-wrap gap-2">
+                      <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white">Content Marketing</span>
+                      <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white">Social Media &amp; SEO</span>
+                      <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white">Canva · Photoshop · CapCut</span>
+                      <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white">AI Prompt &amp; Video</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 border-t border-white/10 pt-4">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-violetAccent">SỞ THÍCH</span>
+                    <p class="mt-2 text-sm leading-relaxed text-mutedCool">Nghiên cứu, sáng tạo nội dung bằng AI; nghe truyện kinh dị và xem phim kinh dị, khoa học viễn tưởng.</p>
+                  </div>
+
+                  <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4 font-mono text-[10px] font-semibold tracking-wider text-white/80">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#12161C]/80 px-3 py-1.5"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span>AVAILABLE · HCMC</span>
+                    <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">DIGITAL MARKETING</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INFINITE HORIZONTAL SKILLS STRIP ==================== -->
+    <div id="portfolio-marquee" class="relative z-10 overflow-hidden border-y border-white/[0.07] bg-[#0E1217]/90 py-3.5 backdrop-blur-md">
+      <div class="animate-marquee-slow flex w-max">
+        <div class="flex min-w-[100vw] shrink-0 items-center justify-around gap-8 px-6">
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">CONTENT STRATEGY <span class="text-limeAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">SEO &amp; WEBSITE <span class="text-cyanAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">SOCIAL MEDIA <span class="text-limeAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">AI VIDEO PRODUCTION <span class="text-violetAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">CREATIVE DESIGN <span class="text-limeAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">PERFORMANCE ADS <span class="text-cyanAccent">✳</span></span>
+        </div>
+        <div aria-hidden="true" class="flex min-w-[100vw] shrink-0 items-center justify-around gap-8 px-6">
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">CONTENT STRATEGY <span class="text-limeAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">SEO &amp; WEBSITE <span class="text-cyanAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">SOCIAL MEDIA <span class="text-limeAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">AI VIDEO PRODUCTION <span class="text-violetAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">CREATIVE DESIGN <span class="text-limeAccent">✳</span></span>
+          <span class="inline-flex shrink-0 items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] text-white/90">PERFORMANCE ADS <span class="text-cyanAccent">✳</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 01: ABOUT (BALANCED 2-COLUMN BENTO) ==================== -->
+    <section id="about" class="scroll-mt-24 border-b border-white/[0.06] py-16 sm:py-20">
+      <div class="studio-container">
+        <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+
+          <!-- Left Column: Manifesto Card (5 cols) -->
+          <div class="bento-card reveal reveal-left relative flex h-full min-h-[380px] flex-col justify-between overflow-hidden rounded-[28px] p-7 sm:p-9 lg:col-span-5" style="--reveal-delay: 40ms;">
+            <div class="pointer-events-none absolute -left-16 -top-16 h-60 w-60 rounded-full bg-limeAccent/10 blur-[80px]"></div>
+
+            <div class="relative z-10">
+              <span class="font-mono text-xs font-semibold tracking-[0.2em] text-limeAccent">THE PERSON BEHIND THE WORK</span>
+              <h2 class="mt-6 font-display text-4xl font-extrabold leading-[0.98] tracking-tight text-white sm:text-5xl">
+                STRATEGY.<br />
+                <span class="text-limeAccent">CONTENT.</span><br />
+                RESULTS.
+              </h2>
+            </div>
+
+            <!-- Decorative Watermark "01" Safely Behind Content -->
+            <div class="pointer-events-none absolute right-5 bottom-4 z-0 select-none font-display text-[130px] font-extrabold leading-none tracking-tighter text-white/[0.03] sm:text-[160px]">
+              01
+            </div>
+
+            <div class="relative z-10 mt-10 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px] tracking-widest text-mutedCool">
+              <span>MARKETING WITH PURPOSE</span>
+              <span class="text-limeAccent">HCMC · VN</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Story & 4 Core Pillars (7 cols) -->
+          <div class="bento-card reveal reveal-right flex h-full flex-col justify-between rounded-[28px] p-7 sm:p-9 lg:col-span-7" style="--reveal-delay: 140ms;">
+            <div>
+              <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
+                <span>01</span>
+                <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
+                <span class="uppercase tracking-widest text-mutedCool">GIỚI THIỆU</span>
+              </div>
+
+              <h3 class="mt-3 font-display text-2xl font-extrabold leading-snug tracking-tight text-white sm:text-3xl lg:text-[34px]">
+                Marketing không chỉ là đăng bài. Đó là cách thương hiệu <span class="text-limeAccent">kết nối với con người.</span>
+              </h3>
+
+              <p class="mt-4 text-sm leading-relaxed text-mutedCool sm:text-[15px]">
+                Tôi theo đuổi Digital Marketing với sự quan tâm sâu sắc đến chiến lược nội dung, Social Media, SEO và truyền thông đa nền tảng. Tôi yêu thích quá trình nghiên cứu insight khách hàng, tìm góc tiếp cận phù hợp, phát triển thông điệp và chuyển hóa chúng thành sản phẩm truyền thông mang lại chuyển đổi thực tế.
+              </p>
+
+              <p class="mt-3 text-sm leading-relaxed text-mutedCool sm:text-[15px]">
+                Điểm mạnh của tôi là khả năng kết hợp nội dung, thiết kế hình ảnh, sản xuất video và ứng dụng các công cụ AI với kỹ thuật thiết lập prompt chuyên sâu trong cùng một quy trình triển khai.
+              </p>
+            </div>
+
+            <!-- 4 Strength Micro-Cards -->
+            <div class="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div class="reveal rounded-2xl border border-white/[0.08] bg-obsidian/75 p-4 transition duration-300 hover:-translate-y-1 hover:border-limeAccent/45" style="--reveal-delay: 160ms;">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-xs font-bold tracking-wider text-white sm:text-sm">SÁNG TẠO NỘI DUNG</span>
+                  <span class="font-mono text-xs text-limeAccent">01</span>
+                </div>
+                <p class="mt-1 font-mono text-xs text-mutedCool">Content · SEO · Kịch bản video</p>
+              </div>
+
+              <div class="reveal rounded-2xl border border-white/[0.08] bg-obsidian/75 p-4 transition duration-300 hover:-translate-y-1 hover:border-cyanAccent/45" style="--reveal-delay: 240ms;">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-xs font-bold tracking-wider text-white sm:text-sm">DIGITAL MARKETING</span>
+                  <span class="font-mono text-xs text-cyanAccent">02</span>
+                </div>
+                <p class="mt-1 font-mono text-xs text-mutedCool">Social · Website · Phân tích</p>
+              </div>
+
+              <div class="reveal rounded-2xl border border-white/[0.08] bg-obsidian/75 p-4 transition duration-300 hover:-translate-y-1 hover:border-violetAccent/45" style="--reveal-delay: 320ms;">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-xs font-bold tracking-wider text-white sm:text-sm">THIẾT KẾ &amp; VIDEO</span>
+                  <span class="font-mono text-xs text-violetAccent">03</span>
+                </div>
+                <p class="mt-1 font-mono text-xs text-mutedCool">Canva · Photoshop · CapCut</p>
+              </div>
+
+              <div class="reveal rounded-2xl border border-white/[0.08] bg-obsidian/75 p-4 transition duration-300 hover:-translate-y-1 hover:border-limeAccent/45" style="--reveal-delay: 400ms;">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-xs font-bold tracking-wider text-white sm:text-sm">ỨNG DỤNG AI</span>
+                  <span class="font-mono text-xs text-limeAccent">04</span>
+                </div>
+                <p class="mt-1 font-mono text-xs text-mutedCool">ChatGPT · Gemini · Grok · Prompt</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: EXPERTISE (4 BENTO CARDS) ==================== -->
+    <section id="expertise" class="scroll-mt-24 border-b border-white/[0.06] py-16 sm:py-20">
+      <div class="studio-container">
+        <div class="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
+              <span>02</span>
+              <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
+              <span class="uppercase tracking-widest text-mutedCool">NĂNG LỰC CHUYÊN MÔN</span>
+            </div>
+            <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
+              WHAT I DO BEST<span class="text-limeAccent">.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-mutedCool">
+            Bốn nhóm năng lực bổ trợ lẫn nhau, từ tư duy chiến lược nội dung đến khâu sản xuất hình ảnh, video AI và tối ưu chuyển đổi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Skill 01 -->
+          <article class="bento-card bento-hover-lift reveal group flex min-h-[310px] h-full flex-col justify-between rounded-[24px] p-6 lg:min-h-[340px] lg:p-7" style="--reveal-delay: 70ms;">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-limeAccent/30 bg-limeAccent/10 text-xl text-limeAccent transition duration-300 group-hover:scale-110">
+                  ✎
+                </div>
+                <span class="font-mono text-xs text-mutedCool">01</span>
+              </div>
+              <h3 class="mt-6 font-display text-lg font-bold text-white group-hover:text-limeAccent">Content Marketing</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-mutedCool">
+                Nghiên cứu insight, lập kế hoạch nội dung theo tháng, viết bài chuẩn SEO, copywriting và phát triển kịch bản video ngắn chuẩn CTA.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-white/[0.07] pt-3.5 font-mono text-[11px] text-limeAccent">
+              SEO CONTENT · COPYWRITING
+            </div>
+          </article>
+
+          <!-- Skill 02 -->
+          <article class="bento-card bento-hover-lift reveal group flex min-h-[310px] h-full flex-col justify-between rounded-[24px] p-6 lg:min-h-[340px] lg:p-7" style="--reveal-delay: 160ms;">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyanAccent/30 bg-cyanAccent/10 text-xl text-cyanAccent transition duration-300 group-hover:scale-110">
+                  ↗
+                </div>
+                <span class="font-mono text-xs text-mutedCool">02</span>
+              </div>
+              <h3 class="mt-6 font-display text-lg font-bold text-white group-hover:text-cyanAccent">Digital Marketing</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-mutedCool">
+                Quản lý đa kênh Social Media (Facebook, TikTok, TikTok Shop, YouTube), tối ưu Website UI/UX, chạy quảng cáo và đo lường hiệu quả.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-white/[0.07] pt-3.5 font-mono text-[11px] text-cyanAccent">
+              SOCIAL · WEBSITE · ADS
+            </div>
+          </article>
+
+          <!-- Skill 03 -->
+          <article class="bento-card bento-hover-lift reveal group flex min-h-[310px] h-full flex-col justify-between rounded-[24px] p-6 lg:min-h-[340px] lg:p-7" style="--reveal-delay: 250ms;">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-violetAccent/30 bg-violetAccent/10 text-xl text-violetAccent transition duration-300 group-hover:scale-110">
+                  ▧
+                </div>
+                <span class="font-mono text-xs text-mutedCool">03</span>
+              </div>
+              <h3 class="mt-6 font-display text-lg font-bold text-white group-hover:text-violetAccent">Design &amp; Video</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-mutedCool">
+                Thiết kế bộ nhận diện thương hiệu, social post, banner, lookbook, thumbnail và dựng video ngắn cuốn hút trên Canva, Photoshop, CapCut.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-white/[0.07] pt-3.5 font-mono text-[11px] text-violetAccent">
+              VISUAL · BRANDING · REELS
+            </div>
+          </article>
+
+          <!-- Skill 04 -->
+          <article class="bento-card bento-hover-lift reveal group flex min-h-[310px] h-full flex-col justify-between rounded-[24px] p-6 lg:min-h-[340px] lg:p-7" style="--reveal-delay: 340ms;">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-limeAccent/30 bg-limeAccent/10 text-xl text-limeAccent transition duration-300 group-hover:scale-110">
+                  ⌘
+                </div>
+                <span class="font-mono text-xs text-mutedCool">04</span>
+              </div>
+              <h3 class="mt-6 font-display text-lg font-bold text-white group-hover:text-limeAccent">AI Content Creation</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-mutedCool">
+                Ứng dụng ChatGPT, Gemini, Grok; thiết lập prompt kỹ thuật cao (thông số ống kính, ánh sáng, độ phân giải) tạo ảnh quảng cáo &amp; commercial video.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-white/[0.07] pt-3.5 font-mono text-[11px] text-limeAccent">
+              PROMPT · AI VISUAL &amp; VIDEO
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-3 rounded-[22px] border border-white/[0.08] bg-[#12161C]/80 px-5 py-4 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-md">
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-mutedCool">MỘT QUY TRÌNH LIỀN MẠCH</span>
+            <p class="mt-1 text-sm text-white">Từ hiểu khách hàng đến sản xuất và tối ưu nội dung.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] font-semibold tracking-wider sm:gap-3">
+            <span class="rounded-full border border-limeAccent/20 bg-limeAccent/[0.07] px-3 py-1.5 text-limeAccent">INSIGHT</span>
+            <span aria-hidden="true" class="text-white/35">→</span>
+            <span class="rounded-full border border-cyanAccent/20 bg-cyanAccent/[0.07] px-3 py-1.5 text-cyanAccent">CONTENT</span>
+            <span aria-hidden="true" class="text-white/35">→</span>
+            <span class="rounded-full border border-violetAccent/20 bg-violetAccent/[0.07] px-3 py-1.5 text-violetAccent">CREATIVE</span>
+            <span aria-hidden="true" class="text-white/35">→</span>
+            <span class="rounded-full border border-limeAccent/20 bg-limeAccent/[0.07] px-3 py-1.5 text-limeAccent">OPTIMIZE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: JOURNEY (REPLACED WORK SECTION, FULL CV ACCORDION) ==================== -->
+    <section id="journey" class="scroll-mt-24 border-b border-white/[0.06] py-16 sm:py-20">
+      <div class="studio-container">
+        <div class="reveal mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
+              <span>03</span>
+              <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
+              <span class="uppercase tracking-widest text-mutedCool">EXPERIENCE &amp; PROJECTS</span>
+            </div>
+            <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
+              THE JOURNEY<span class="text-limeAccent">.</span>
+            </h2>
+            <p class="mt-2 text-sm text-mutedCool">
+              <span class="font-medium text-limeAccent">Nhấp vào từng thẻ bên dưới</span> để xem chi tiết toàn bộ công việc đã thực hiện theo CV, hoặc mở trang trưng bày hình ảnh &amp; video từng dự án.
+            </p>
+          </div>
+
+          <!-- Filter Tabs & Expand All Toggle -->
+          <div class="no-scrollbar flex flex-wrap items-center gap-2 overflow-x-auto pb-1">
+            <button class="journey-filter touch-target active shrink-0 rounded-full border border-limeAccent bg-limeAccent px-4 py-1.5 font-mono text-xs font-semibold text-obsidian transition" data-jfilter="all">
+              Tất cả cột mốc
+            </button>
+            <button class="journey-filter touch-target shrink-0 rounded-full border border-white/10 bg-surface px-4 py-1.5 font-mono text-xs font-medium text-mutedCool transition hover:text-white" data-jfilter="work">
+              Kinh nghiệm làm việc
+            </button>
+            <button class="journey-filter touch-target shrink-0 rounded-full border border-white/10 bg-surface px-4 py-1.5 font-mono text-xs font-medium text-mutedCool transition hover:text-white" data-jfilter="edu">
+              Dự án &amp; Học vấn
+            </button>
+            <button type="button" id="toggle-all-journey-btn" data-action="toggle-all-journey" class="touch-target shrink-0 rounded-full border border-cyanAccent/40 bg-cyanAccent/10 px-4 py-1.5 font-mono text-xs font-semibold text-cyanAccent transition hover:bg-cyanAccent hover:text-obsidian">
+              Mở rộng tất cả ▾
+            </button>
+          </div>
+        </div>
+
+        <!-- Vertical Interactive Accordion Timeline -->
+        <div class="relative ml-2.5 border-l border-white/15 pl-6 sm:ml-4 sm:pl-9">
+          <div class="space-y-4">
+
+            <!-- ENTRY 1: CÔNG TY TNHH SX-TM VIỆT PHÁT (EXPANDED BY DEFAULT) -->
+            <div data-action="toggle-journey" class="journey-item bento-card reveal expanded relative cursor-pointer rounded-[26px] p-5 sm:p-7" data-jtype="work" style="--reveal-delay: 50ms;">
+              <span class="absolute -left-[31px] top-8 h-3.5 w-3.5 rounded-full border-2 border-obsidian bg-limeAccent shadow-[0_0_12px_#C8FF32] sm:-left-[43px]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <time class="font-mono text-xs font-semibold text-limeAccent">04/09 — NAY · KINH NGHIỆM LÀM VIỆC</time>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full border border-limeAccent/35 bg-limeAccent/10 px-3 py-0.5 font-mono text-[11px] text-limeAccent">CONTENT CREATOR &amp; SOCIAL MEDIA EXECUTIVE</span>
+                  <span class="chevron-icon flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs text-limeAccent">▾</span>
+                </div>
+              </div>
+
+              <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-white sm:text-xl">Công ty TNHH SX-TM Việt Phát</h3>
+                <span class="font-mono text-[11px] text-mutedCool">Nhấp để thu gọn / xem chi tiết đầu việc</span>
+              </div>
+
+              <p class="mt-1.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                <strong class="font-semibold text-white">Content Creator &amp; Social Media Executive.</strong> Phụ trách đồng thời 2 dự án trọng điểm tại thị trường Canada: <span class="text-limeAccent">Wan2Care</span> và <span class="text-cyanAccent">VietCanFresh</span>.
+              </p>
+
+              <!-- Expandable Full CV Breakdown -->
+              <div class="journey-details-wrapper">
+                <div class="journey-details-inner">
+                  <div class="mt-5 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 lg:grid-cols-2" data-stop-propagation>
+
+                    <!-- Sub-Project A: Wan2Care Canada -->
+                    <div class="flex flex-col justify-between rounded-2xl border border-limeAccent/25 bg-obsidian/80 p-5">
+                      <div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-limeAccent">DỰ ÁN 01 · THỊ TRƯỜNG CANADA</span>
+                          <span class="rounded-md bg-limeAccent/10 px-2 py-0.5 font-mono text-[10px] text-limeAccent">HOME CLEANING</span>
+                        </div>
+                        <h4 data-project-title="wan2care" class="mt-1.5 font-display text-base font-bold text-white sm:text-lg">Dự án Wan2Care thị trường Canada</h4>
+                        <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 font-mono text-limeAccent">•</span>
+                            <span><strong class="text-white">Quản lý nội dung đa nền tảng:</strong> Lập kế hoạch và sản xuất nội dung cho Facebook, Reels theo định hướng Marketing hàng tháng.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 font-mono text-limeAccent">•</span>
+                            <span><strong class="text-white">Chiến dịch trọng điểm:</strong> Chủ trì lên ý tưởng và triển khai truyền thông cho hai dịch vụ chính: <em>Spring Cleaning Season</em> và <em>48-Hour Move-In Cleaning</em>.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 font-mono text-limeAccent">•</span>
+                            <span><strong class="text-white">Thiết kế &amp; Sáng tạo:</strong> Thiết kế toàn bộ ấn phẩm truyền thông (social post, banner, thumbnail) và ứng dụng công cụ AI để sản xuất video ngắn (9:16) chuẩn CTA.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 font-mono text-limeAccent">•</span>
+                            <span><strong class="text-white">Tối ưu hiệu suất:</strong> Đo lường và tối ưu hóa nội dung dựa trên các chỉ số Reach, Engagement và Conversion.</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="mt-4 border-t border-white/10 pt-3.5">
+                        <button type="button" data-action="open-project" data-slug="wan2care" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:translate-x-1">
+                          <span>Xem sản phẩm hình ảnh &amp; video Wan2Care</span>
+                          <span>→</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Sub-Project B: VietCanFresh Canada -->
+                    <div class="flex flex-col justify-between rounded-2xl border border-cyanAccent/25 bg-obsidian/80 p-5">
+                      <div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-cyanAccent">DỰ ÁN 02 · THỊ TRƯỜNG CANADA</span>
+                          <span class="rounded-md bg-cyanAccent/10 px-2 py-0.5 font-mono text-[10px] text-cyanAccent">FRESH PRODUCE</span>
+                        </div>
+                        <h4 data-project-title="vietcanfresh" class="mt-1.5 font-display text-base font-bold text-white sm:text-lg">Dự án VietCanFresh thị trường Canada</h4>
+                        <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 font-mono text-cyanAccent">•</span>
+                            <span><strong class="text-white">Lên kế hoạch:</strong> Xây dựng kế hoạch nội dung tháng theo mục tiêu kinh doanh và định hướng thương hiệu.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 font-mono text-cyanAccent">•</span>
+                            <span><strong class="text-white">Sáng tạo nội dung:</strong> Viết bài và thiết kế hình ảnh, video cho các chiến dịch sản phẩm, chương trình ưu đãi trên Fanpage và YouTube.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="mt-1 font-mono text-cyanAccent">•</span>
+                            <span><strong class="text-white">Tối ưu &amp; Hỗ trợ Digital:</strong> Theo dõi chỉ số tương tác để cải thiện chất lượng bài viết và phối hợp chạy các chiến dịch Digital Marketing.</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="mt-4 border-t border-white/10 pt-3.5">
+                        <button type="button" data-action="open-project" data-slug="vietcanfresh" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyanAccent transition hover:translate-x-1">
+                          <span>Xem sản phẩm hình ảnh &amp; video VietCanFresh</span>
+                          <span>→</span>
+                        </button>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ENTRY 2: FPT TELECOM -->
+            <div data-action="toggle-journey" class="journey-item bento-card reveal relative cursor-pointer rounded-[26px] p-5 sm:p-7" data-jtype="work" style="--reveal-delay: 110ms;">
+              <span class="absolute -left-[31px] top-8 h-3.5 w-3.5 rounded-full border-2 border-obsidian bg-cyanAccent sm:-left-[43px]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <time class="font-mono text-xs font-semibold text-cyanAccent">04/2025 — 07/2025</time>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full border border-cyanAccent/35 bg-cyanAccent/10 px-3 py-0.5 font-mono text-[11px] text-cyanAccent">THỰC TẬP SINH SOCIAL MEDIA</span>
+                  <span class="chevron-icon flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs text-cyanAccent">▾</span>
+                </div>
+              </div>
+              <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-white sm:text-xl">FPT Telecom · Thực tập sinh Social Media</h3>
+                <span class="font-mono text-[11px] text-mutedCool">Nhấp để xem toàn bộ công việc</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                Nghiên cứu từ khóa SEO bằng SEMrush và Google Keyword Planner; xây dựng, tối ưu hơn 20 bài viết chuẩn SEO; thiết kế ấn phẩm và hỗ trợ chiến dịch thương hiệu, sự kiện khách hàng.
+              </p>
+
+              <!-- Expandable Full CV Breakdown -->
+              <div class="journey-details-wrapper">
+                <div class="journey-details-inner">
+                  <div class="mt-4 rounded-2xl border border-cyanAccent/25 bg-obsidian/80 p-5" data-stop-propagation>
+                    <div class="mb-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-cyanAccent">CHI TIẾT HẠNG MỤC CÔNG VIỆC TẠI FPT TELECOM</div>
+                    <ul class="space-y-2.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-cyanAccent">•</span>
+                        <span>Nghiên cứu và phân tích bộ từ khóa SEO bằng <strong class="text-white">SEMrush, Google Keyword Planner</strong> nhằm xây dựng định hướng nội dung phù hợp với hành vi tìm kiếm của khách hàng.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-cyanAccent">•</span>
+                        <span>Trực tiếp xây dựng và tối ưu <strong class="text-white">hơn 20 bài viết chuẩn SEO</strong>, đảm bảo các tiêu chí về cấu trúc nội dung, tối ưu On-page và khả năng chuyển đổi.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-cyanAccent">•</span>
+                        <span>Thiết kế và sản xuất các ấn phẩm truyền thông phục vụ hoạt động Digital Marketing trên đa nền tảng.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-cyanAccent">•</span>
+                        <span>Hỗ trợ triển khai các chiến dịch truyền thông thương hiệu, sự kiện khách hàng và chương trình quảng bá sản phẩm.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-cyanAccent">•</span>
+                        <span>Phối hợp cùng đội ngũ Marketing theo dõi hiệu quả nội dung, từ đó đề xuất các giải pháp cải thiện mức độ tiếp cận và tương tác.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ENTRY 3: CLOUDS GIFT -->
+            <div data-action="toggle-journey" class="journey-item bento-card reveal relative cursor-pointer rounded-[26px] p-5 sm:p-7" data-jtype="edu" style="--reveal-delay: 160ms;">
+              <span class="absolute -left-[31px] top-8 h-3.5 w-3.5 rounded-full border-2 border-obsidian bg-violetAccent sm:-left-[43px]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <time class="font-mono text-xs font-semibold text-violetAccent">05/2025 — 08/2025</time>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full border border-violetAccent/35 bg-violetAccent/10 px-3 py-0.5 font-mono text-[11px] text-violetAccent">DỰ ÁN THƯƠNG HIỆU HANDMADE</span>
+                  <span class="chevron-icon flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs text-violetAccent">▾</span>
+                </div>
+              </div>
+              <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 data-project-title="cloudsgift" class="font-display text-lg font-bold text-white sm:text-xl">Clouds Gift · Dự án thương hiệu handmade</h3>
+                <span class="font-mono text-[11px] text-mutedCool">Nhấp để xem toàn bộ công việc</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                Xây dựng thương hiệu quà tặng handmade từ ý tưởng đến thực tế; thiết kế Website chuẩn SEO, tối ưu UI/UX; đưa hơn 20 từ khóa mục tiêu vào Top 10 Google sau 2 tháng vận hành và quản lý Fanpage, TikTok, TikTok Shop.
+              </p>
+
+              <!-- Expandable Full CV Breakdown -->
+              <div class="journey-details-wrapper">
+                <div class="journey-details-inner">
+                  <div class="mt-4 rounded-2xl border border-violetAccent/25 bg-obsidian/80 p-5" data-stop-propagation>
+                    <div class="mb-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-violetAccent">CHI TIẾT TRIỂN KHAI DỰ ÁN CLOUDS GIFT (QUÀ TẶNG HANDMADE)</div>
+                    <ul class="space-y-2.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-violetAccent">•</span>
+                        <span>Xây dựng và phát triển thương hiệu quà tặng handmade từ giai đoạn ý tưởng đến triển khai thực tế.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-violetAccent">•</span>
+                        <span>Thiết kế <strong class="text-white">Website chuẩn SEO</strong>, tối ưu UI/UX và trải nghiệm khách hàng trên đa thiết bị.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-violetAccent">•</span>
+                        <span>Triển khai chiến lược SEO tổng thể, đưa <strong class="text-white">hơn 20 từ khóa mục tiêu vào Top 10 Google sau 2 tháng vận hành</strong>.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-violetAccent">•</span>
+                        <span>Xây dựng hệ thống nhận diện thương hiệu và sản xuất toàn bộ ấn phẩm truyền thông phục vụ hoạt động Marketing.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-violetAccent">•</span>
+                        <span>Quản lý <strong class="text-white">Fanpage, TikTok và TikTok Shop</strong>; lập kế hoạch nội dung, sản xuất creative và tối ưu hiệu quả truyền thông.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-violetAccent">•</span>
+                        <span>Theo dõi và phân tích các chỉ số Digital Marketing nhằm cải thiện mức độ tiếp cận, tương tác và chuyển đổi khách hàng.</span>
+                      </li>
+                    </ul>
+                    <div class="mt-4 border-t border-white/10 pt-3.5">
+                      <button type="button" data-action="open-project" data-slug="cloudsgift" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-violetAccent transition hover:translate-x-1">
+                        <span>Mở trang chi tiết &amp; hình ảnh dự án Clouds Gift</span>
+                        <span>→</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ENTRY 4: INSPIRECLO -->
+            <div data-action="toggle-journey" class="journey-item bento-card reveal relative cursor-pointer rounded-[26px] p-5 sm:p-7" data-jtype="edu" style="--reveal-delay: 210ms;">
+              <span class="absolute -left-[31px] top-8 h-3.5 w-3.5 rounded-full border-2 border-obsidian bg-limeAccent sm:-left-[43px]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <time class="font-mono text-xs font-semibold text-limeAccent">08/2024 — 12/2024</time>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full border border-limeAccent/35 bg-limeAccent/10 px-3 py-0.5 font-mono text-[11px] text-limeAccent">DỰ ÁN THƯƠNG HIỆU THỜI TRANG</span>
+                  <span class="chevron-icon flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs text-limeAccent">▾</span>
+                </div>
+              </div>
+              <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 data-project-title="inspireclo" class="font-display text-lg font-bold text-white sm:text-xl">InspireClo · Dự án thương hiệu thời trang</h3>
+                <span class="font-mono text-[11px] text-mutedCool">Nhấp để xem toàn bộ công việc</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                Thiết kế giao diện web tối ưu UX/UI, thực hiện lookbook, banner; phát triển kênh TikTok &amp; Facebook đạt hơn 2.000+ followers, video đạt hơn 100.000+ views; chạy Facebook Ads, Google Ads và viết 10+ bài SEO.
+              </p>
+
+              <!-- Expandable Full CV Breakdown -->
+              <div class="journey-details-wrapper">
+                <div class="journey-details-inner">
+                  <div class="mt-4 rounded-2xl border border-limeAccent/25 bg-obsidian/80 p-5" data-stop-propagation>
+                    <div class="mb-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-limeAccent">CHI TIẾT TRIỂN KHAI DỰ ÁN INSPIRECLO (THƯƠNG HIỆU THỜI TRANG)</div>
+                    <ul class="space-y-2.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-limeAccent">•</span>
+                        <span><strong class="text-white">Website &amp; Nhận diện:</strong> Thiết kế giao diện web tối ưu UX/UI, thực hiện lookbook, banner và bộ nhận diện online.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-limeAccent">•</span>
+                        <span><strong class="text-white">Social Media:</strong> Xây dựng nội dung "truyền cảm hứng phong cách sống", quản lý kênh TikTok &amp; Facebook (tăng <strong class="text-white">hơn 2.000+ followers</strong>, video đạt <strong class="text-white">hơn 100.000+ views</strong>).</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-limeAccent">•</span>
+                        <span><strong class="text-white">Performance:</strong> Lên kế hoạch &amp; tối ưu chi phí chạy <strong class="text-white">Facebook Ads, Google Ads</strong> cho dòng sản phẩm áo thun.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-limeAccent">•</span>
+                        <span><strong class="text-white">SEO:</strong> Cải thiện thứ hạng website thông qua việc viết <strong class="text-white">10+ bài SEO</strong> và đi backlink.</span>
+                      </li>
+                    </ul>
+                    <div class="mt-4 border-t border-white/10 pt-3.5">
+                      <button type="button" data-action="open-project" data-slug="inspireclo" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:translate-x-1">
+                        <span>Mở trang chi tiết &amp; hình ảnh dự án InspireClo</span>
+                        <span>→</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ENTRY 5: CAO ĐẲNG FPT POLYTECHNIC -->
+            <div data-action="toggle-journey" class="journey-item bento-card reveal relative cursor-pointer rounded-[26px] p-5 sm:p-7" data-jtype="edu" style="--reveal-delay: 260ms;">
+              <span class="absolute -left-[31px] top-8 h-3.5 w-3.5 rounded-full border-2 border-obsidian bg-white sm:-left-[43px]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <time class="font-mono text-xs font-semibold text-white">2023 — 2025</time>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full border border-white/20 bg-white/5 px-3 py-0.5 font-mono text-[11px] text-white">HỌC VẤN &amp; CHỨNG CHỈ</span>
+                  <span class="chevron-icon flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 font-mono text-xs text-white">▾</span>
+                </div>
+              </div>
+              <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-white sm:text-xl">Cao đẳng FPT Polytechnic · Chuyên ngành Digital Marketing</h3>
+                <span class="font-mono text-[11px] text-mutedCool">Nhấp để xem chi tiết</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                Hoàn thành 6/6 kỳ học chuyên ngành Digital Marketing cùng các chứng chỉ thực hành Google Ads, Landing Page và Tin học văn phòng.
+              </p>
+
+              <!-- Expandable Full CV Breakdown -->
+              <div class="journey-details-wrapper">
+                <div class="journey-details-inner">
+                  <div class="mt-4 rounded-2xl border border-white/15 bg-obsidian/80 p-5" data-stop-propagation>
+                    <div class="mb-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white">CHƯƠNG TRÌNH ĐÀO TẠO &amp; CHỨNG CHỈ ĐẠT ĐƯỢC</div>
+                    <ul class="space-y-2 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-limeAccent">•</span>
+                        <span><strong class="text-white">Chuyên ngành Digital Marketing (2023 – 2025):</strong> Hoàn thành 6/6 kỳ học tại Cao đẳng FPT Polytechnic.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-cyanAccent">•</span>
+                        <span><strong class="text-white">Chứng chỉ (2024):</strong> Thực hành xây dựng Landing Page và quảng cáo Google Ads tại trường CĐ FPT Polytechnic.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1 font-mono text-violetAccent">•</span>
+                        <span><strong class="text-white">Chứng chỉ (2024):</strong> Tin học văn phòng tại trường CĐ FPT Polytechnic.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: IMPACT & PERFORMANCE METRICS ==================== -->
+    <section id="results" class="scroll-mt-24 border-b border-white/[0.06] py-16 sm:py-20">
+      <div class="studio-container">
+        <div class="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
+              <span>04</span>
+              <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
+              <span class="uppercase tracking-widest text-mutedCool">IMPACT &amp; PERFORMANCE</span>
+            </div>
+            <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
+              NUMBERS THAT MATTER<span class="text-limeAccent">.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-mutedCool">
+            Các cột mốc định lượng thực tế đạt được trong quá trình triển khai SEO, Social Media và sản xuất nội dung đa kênh theo CV.
+          </p>
+        </div>
+
+        <div id="impact-dashboard" class="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="bento-card bento-hover-lift reveal reveal-scale flex h-full flex-col justify-between rounded-[24px] p-6 lg:p-7" style="--reveal-delay: 70ms;">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-limeAccent">GOOGLE SEARCH</span>
+              <div class="mt-3 font-display text-4xl font-extrabold text-white lg:text-5xl">
+                <span class="counter" data-target="20" data-format="plain">0</span>+
+              </div>
+              <div class="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+                <div class="kpi-meter-fill h-full w-[88%] rounded-full bg-limeAccent shadow-[0_0_10px_#C8FF32]"></div>
+              </div>
+            </div>
+            <p class="mt-3.5 text-sm leading-relaxed text-mutedCool">Từ khóa mục tiêu vào Top 10 Google sau 2 tháng vận hành tại Clouds Gift.</p>
+          </div>
+          <div class="bento-card bento-hover-lift reveal reveal-scale flex h-full flex-col justify-between rounded-[24px] p-6 lg:p-7" style="--reveal-delay: 160ms;">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">COMMUNITY GROWTH</span>
+              <div class="mt-3 font-display text-4xl font-extrabold text-cyanAccent lg:text-5xl">
+                <span class="counter" data-target="2000" data-format="dot">0</span>+
+              </div>
+              <div class="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+                <div class="kpi-meter-fill h-full w-[84%] rounded-full bg-cyanAccent shadow-[0_0_10px_#38BDF8]"></div>
+              </div>
+            </div>
+            <p class="mt-3.5 text-sm leading-relaxed text-mutedCool">Followers tăng trưởng tự nhiên trên kênh TikTok &amp; Facebook InspireClo.</p>
+          </div>
+          <div class="bento-card bento-hover-lift reveal reveal-scale flex h-full flex-col justify-between rounded-[24px] p-6 lg:p-7" style="--reveal-delay: 250ms;">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-violetAccent">SHORT-FORM VIDEO</span>
+              <div class="mt-3 font-display text-4xl font-extrabold text-violetAccent lg:text-5xl">
+                <span class="counter" data-target="100" data-format="plain">0</span>K+
+              </div>
+              <div class="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+                <div class="kpi-meter-fill h-full w-[92%] rounded-full bg-violetAccent shadow-[0_0_10px_#A78BFA]"></div>
+              </div>
+            </div>
+            <p class="mt-3.5 text-sm leading-relaxed text-mutedCool">Lượt xem video ngắn trên nền tảng TikTok &amp; Facebook.</p>
+          </div>
+          <div class="bento-card bento-hover-lift reveal reveal-scale flex h-full flex-col justify-between rounded-[24px] p-6 lg:p-7" style="--reveal-delay: 340ms;">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-limeAccent">CONTENT PRODUCTION</span>
+              <div class="mt-3 font-display text-4xl font-extrabold text-limeAccent lg:text-5xl">
+                <span class="counter" data-target="20" data-format="plain">0</span>+
+              </div>
+              <div class="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+                <div class="kpi-meter-fill h-full w-[86%] rounded-full bg-limeAccent shadow-[0_0_10px_#C8FF32]"></div>
+              </div>
+            </div>
+            <p class="mt-3.5 text-sm leading-relaxed text-mutedCool">Bài viết chuẩn SEO tối ưu cấu trúc On-page &amp; chuyển đổi tại FPT Telecom.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: WORKING METHOD ==================== -->
+    <section id="process" class="scroll-mt-24 border-b border-white/[0.06] py-16 sm:py-20">
+      <div class="studio-container">
+        <div class="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
+              <span>05</span>
+              <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
+              <span class="uppercase tracking-widest text-mutedCool">WORKING METHOD</span>
+            </div>
+            <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
+              FROM INSIGHT TO IMPACT<span class="text-limeAccent">.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-mutedCool">
+            Quy trình triển khai nội dung và hoạt động Digital Marketing bài bản, khép kín từ nghiên cứu đến đo lường tối ưu.
+          </p>
+        </div>
+
+        <!-- Horizontal Connected 4-Step Stepper -->
+        <div class="relative grid grid-cols-1 items-stretch gap-5 md:grid-cols-4">
+          <div class="pointer-events-none absolute top-11 right-12 left-12 hidden h-px bg-gradient-to-r from-limeAccent/50 via-cyanAccent/40 to-violetAccent/50 md:block"></div>
+
+          <!-- Step 01 -->
+          <div class="bento-card bento-hover-lift reveal relative flex h-full flex-col justify-between rounded-[24px] p-6 lg:p-7" style="--reveal-delay: 70ms;">
+            <div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full border border-limeAccent bg-obsidian font-mono text-xs font-bold text-limeAccent shadow-[0_0_12px_rgba(200,255,50,0.3)]">01</span>
+                <span class="text-lg text-limeAccent">⌕</span>
+              </div>
+              <h3 class="mt-5 font-display text-base font-bold text-white lg:text-lg">Nghiên cứu &amp; định hướng</h3>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-mutedCool">
+              Phân tích khách hàng, đối thủ, xu hướng và bộ từ khóa bằng SEMrush, Google Keyword Planner để xác định định hướng nội dung.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="bento-card bento-hover-lift reveal relative flex h-full flex-col justify-between rounded-[24px] p-6 lg:p-7" style="--reveal-delay: 160ms;">
+            <div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full border border-cyanAccent bg-obsidian font-mono text-xs font-bold text-cyanAccent">02</span>
+                <span class="text-lg text-cyanAccent">✎</span>
+              </div>
+              <h3 class="mt-5 font-display text-base font-bold text-white lg:text-lg">Lập kế hoạch &amp; sáng tạo</h3>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-mutedCool">
+              Xây dựng content plan theo tháng, viết bài chuẩn SEO, phát triển ý tưởng chiến dịch, kịch bản và CTA theo từng nền tảng.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="bento-card bento-hover-lift reveal relative flex h-full flex-col justify-between rounded-[24px] p-6 lg:p-7" style="--reveal-delay: 250ms;">
+            <div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full border border-violetAccent bg-obsidian font-mono text-xs font-bold text-violetAccent">03</span>
+                <span class="text-lg text-violetAccent">▧</span>
+              </div>
+              <h3 class="mt-5 font-display text-base font-bold text-white lg:text-lg">Sản xuất &amp; triển khai</h3>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-mutedCool">
+              Thiết kế social post, banner, thumbnail, lookbook; ứng dụng AI và CapCut sản xuất video ngắn 9:16 đa nền tảng.
+            </p>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="bento-card bento-hover-lift reveal relative flex h-full flex-col justify-between rounded-[24px] p-6 lg:p-7" style="--reveal-delay: 340ms;">
+            <div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full border border-limeAccent bg-obsidian font-mono text-xs font-bold text-limeAccent">04</span>
+                <span class="text-lg text-limeAccent">↗</span>
+              </div>
+              <h3 class="mt-5 font-display text-base font-bold text-white lg:text-lg">Đo lường &amp; tối ưu</h3>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-mutedCool">
+              Theo dõi Reach, Engagement, Conversion và thứ hạng từ khóa; đề xuất giải pháp cải thiện hiệu suất chiến dịch.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06: TOOLKIT & CERTIFICATIONS ==================== -->
+    <section id="toolkit" class="scroll-mt-24 border-b border-white/[0.06] py-16 sm:py-20">
+      <div class="studio-container">
+        <div class="reveal reveal-left mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
+              <span>06</span>
+              <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
+              <span class="uppercase tracking-widest text-mutedCool">TOOLS &amp; WORKFLOW</span>
+            </div>
+            <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
+              MY <span class="bg-gradient-to-r from-limeAccent via-cyanAccent to-violetAccent bg-clip-text text-transparent">TOOLKIT</span><span class="text-limeAccent">.</span>
+            </h2>
+          </div>
+          <p class="reveal reveal-right max-w-md text-sm text-mutedCool" style="--reveal-delay: 120ms;">
+            Hệ sinh thái công cụ hỗ trợ nghiên cứu từ khóa, sáng tạo nội dung AI, sản xuất hình ảnh/video và đo lường hiệu quả.
+          </p>
+        </div>
+
+        <!-- Categorized Tool Bento Cards -->
+        <div class="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="bento-card bento-hover-lift reveal reveal-scale rounded-[24px] p-6" style="--reveal-delay: 180ms;">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-limeAccent">AI &amp; PROMPT ENGINEERING</span>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-limeAccent hover:text-limeAccent" style="--reveal-delay: 120ms;">✳ ChatGPT</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-limeAccent hover:text-limeAccent" style="--reveal-delay: 165ms;">✳ Gemini</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-limeAccent hover:text-limeAccent" style="--reveal-delay: 210ms;">✳ Grok</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-limeAccent hover:text-limeAccent" style="--reveal-delay: 255ms;">✳ AI Visual &amp; Video</span>
+            </div>
+          </div>
+
+          <div class="bento-card bento-hover-lift reveal reveal-scale rounded-[24px] p-6" style="--reveal-delay: 270ms;">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanAccent">DESIGN &amp; VIDEO</span>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-cyanAccent hover:text-cyanAccent" style="--reveal-delay: 200ms;">✳ Canva</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-cyanAccent hover:text-cyanAccent" style="--reveal-delay: 245ms;">✳ Photoshop</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-cyanAccent hover:text-cyanAccent" style="--reveal-delay: 290ms;">✳ CapCut</span>
+            </div>
+          </div>
+
+          <div class="bento-card bento-hover-lift reveal reveal-scale rounded-[24px] p-6" style="--reveal-delay: 360ms;">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-violetAccent">SEO &amp; ANALYTICS</span>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-violetAccent hover:text-violetAccent" style="--reveal-delay: 280ms;">✳ SEMrush</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-violetAccent hover:text-violetAccent" style="--reveal-delay: 325ms;">✳ Google Keyword Planner</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-violetAccent hover:text-violetAccent" style="--reveal-delay: 370ms;">✳ Google Search Console</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-violetAccent hover:text-violetAccent" style="--reveal-delay: 415ms;">✳ Google Analytics</span>
+            </div>
+          </div>
+
+          <div class="bento-card bento-hover-lift reveal reveal-scale rounded-[24px] p-6" style="--reveal-delay: 450ms;">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-limeAccent">WEB, ADS &amp; SOCIAL</span>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-limeAccent hover:text-limeAccent" style="--reveal-delay: 360ms;">✳ WordPress</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-limeAccent hover:text-limeAccent" style="--reveal-delay: 405ms;">✳ Meta Business Suite</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-limeAccent hover:text-limeAccent" style="--reveal-delay: 450ms;">✳ TikTok &amp; TikTok Shop</span>
+              <span class="reveal rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-limeAccent hover:text-limeAccent" style="--reveal-delay: 495ms;">✳ Facebook &amp; Google Ads</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications & Soft Skills Bento Card -->
+        <div class="bento-card reveal reveal-right mt-5 grid grid-cols-1 gap-6 rounded-[26px] p-6 sm:p-7 md:grid-cols-2" style="--reveal-delay: 560ms;">
+          <div class="border-b border-white/10 pb-4 md:border-r md:border-b-0 md:pr-6 md:pb-0">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-limeAccent">CHỨNG CHỈ &amp; ĐÀO TẠO</span>
+            <p class="mt-2 text-sm leading-relaxed text-mutedCool">
+              Thực hành xây dựng <span class="font-medium text-white">Landing Page và quảng cáo Google Ads (2024)</span>; <span class="font-medium text-white">Tin học văn phòng</span>, Cao đẳng FPT Polytechnic (2024).
+            </p>
+          </div>
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanAccent">KỸ NĂNG MỀM</span>
+            <p class="mt-2 text-sm leading-relaxed text-mutedCool">
+              Học hỏi nhanh, chủ động, thích nghi tốt với môi trường làm việc nhóm và độc lập.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 07: CONTACT CTA CARD ==================== -->
+    <section id="contact" class="scroll-mt-24 py-16 sm:py-20">
+      <div class="studio-container">
+        <div class="bento-card reveal relative overflow-hidden rounded-[30px] border border-limeAccent/25 p-7 sm:p-10 lg:p-12">
+          <div class="pointer-events-none absolute -right-16 -bottom-20 h-80 w-80 rounded-full bg-limeAccent/15 blur-[90px]"></div>
+
+          <div class="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <!-- Left Callout -->
+            <div class="lg:col-span-5">
+              <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
+                <span>07</span>
+                <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
+                <span class="uppercase tracking-widest text-mutedCool">GET IN TOUCH</span>
+              </div>
+
+              <h2 class="mt-3.5 font-display text-3xl font-extrabold leading-[1.0] tracking-tight text-white sm:text-5xl lg:text-[54px]">
+                LET'S<br />
+                <span class="text-limeAccent">CONNECT.</span>
+              </h2>
+
+              <p class="mt-4 text-sm leading-relaxed text-mutedCool lg:text-[15px]">
+                Tôi luôn sẵn sàng kết nối, lắng nghe và cùng bạn tạo nên những giá trị thực tế, bền vững. Rất mong có cơ hội đồng hành cùng doanh nghiệp.
+              </p>
+
+              <!-- One-Click Copy Buttons -->
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <button type="button" data-action="copy" data-copy-value="nguyenngoctan.1012000@gmail.com" data-copy-message="Đã sao chép Email!" class="touch-target inline-flex items-center gap-2 rounded-full bg-limeAccent px-5 py-2.5 font-display text-xs font-bold text-obsidian transition hover:brightness-110 active:scale-95 sm:text-sm">
+                  <span>📋 Sao chép Email</span>
+                </button>
+                <button type="button" data-action="copy" data-copy-value="0346067854" data-copy-message="Đã sao chép số Zalo!" class="touch-target inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 font-display text-xs font-bold text-white transition hover:border-limeAccent hover:text-limeAccent active:scale-95 sm:text-sm">
+                  <span>💬 Sao chép Zalo</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Direct Contact Cards -->
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7">
+              <a href="https://zalo.me/0346067854" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-limeAccent/50" style="--reveal-delay: 100ms;">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-limeAccent">ZALO</span>
+                <div class="mt-1.5 font-display text-base font-bold text-white group-hover:text-limeAccent lg:text-lg">0346 067 854 ↗</div>
+              </a>
+
+              <a href="mailto:nguyenngoctan.1012000@gmail.com" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-limeAccent/50" style="--reveal-delay: 170ms;">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-limeAccent">EMAIL</span>
+                <div class="mt-1.5 break-all font-display text-sm font-bold text-white group-hover:text-limeAccent lg:text-base">nguyenngoctan.1012000@gmail.com</div>
+              </a>
+
+              <div class="reveal rounded-2xl border border-white/10 bg-obsidian/75 p-5" style="--reveal-delay: 240ms;">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-cyanAccent">LOCATION</span>
+                <div class="mt-1.5 font-display text-base font-bold text-white lg:text-lg">Quận Gò Vấp, TP. Hồ Chí Minh</div>
+              </div>
+
+              <a href="https://linkedin.com/in/nguyenngoctan" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-cyanAccent/50" style="--reveal-delay: 310ms;">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-cyanAccent">LINKEDIN</span>
+                <div class="mt-1.5 font-display text-sm font-bold text-white group-hover:text-cyanAccent lg:text-base">linkedin.com/in/nguyenngoctan ↗</div>
+              </a>
+
+              <a href="https://www.facebook.com/nguyenngoctan05" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-violetAccent/50 sm:col-span-2" style="--reveal-delay: 380ms;">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-violetAccent">FACEBOOK</span>
+                <div class="mt-1.5 font-display text-sm font-bold text-white group-hover:text-violetAccent lg:text-base">facebook.com/nguyenngoctan05 ↗</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 2: DEDICATED PROJECT CASE STUDY PAGE (SPA ROUTE: #project/<slug>)    -->
+  <!-- ========================================================================= -->
+  <section id="project-detail-view" class="relative z-10 hidden min-h-[100dvh] pt-24 pb-16 lg:pt-28">
+    <div class="studio-container">
+
+      <!-- Top Back & Breadcrumb Bar -->
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-surface/90 px-5 py-3 backdrop-blur-xl">
+        <div class="flex items-center gap-3">
+          <a href="#journey" class="touch-target inline-flex items-center gap-2 rounded-full border border-limeAccent/40 bg-limeAccent/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-limeAccent transition hover:bg-limeAccent hover:text-obsidian">
+            <span>←</span>
+            <span>Quay lại Hành trình</span>
+          </a>
+          <nav aria-label="Breadcrumb" class="hidden items-center gap-2 font-mono text-xs text-mutedCool md:flex">
+            <a href="#home" class="hover:text-white">Trang chủ</a>
+            <span>/</span>
+            <a href="#journey" class="hover:text-white">Hành trình</a>
+            <span>/</span>
+            <span id="pd-breadcrumb" class="text-white">Wan2Care Canada</span>
+          </nav>
+        </div>
+
+        <!-- Quick Project Switcher (01 -> 02 -> 03 -> 04) -->
+        <div class="flex items-center gap-1.5 font-mono text-xs">
+          <span class="mr-1 hidden text-[11px] uppercase tracking-wider text-mutedCool md:inline">Chuyển dự án:</span>
+          <button type="button" data-action="open-project" data-slug="wan2care" data-switch="wan2care" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">01</button>
+          <button type="button" data-action="open-project" data-slug="vietcanfresh" data-switch="vietcanfresh" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">02</button>
+          <button type="button" data-action="open-project" data-slug="cloudsgift" data-switch="cloudsgift" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">03</button>
+          <button type="button" data-action="open-project" data-slug="inspireclo" data-switch="inspireclo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">04</button>
+        </div>
+      </div>
+
+      <!-- Full-Width Project Hero Header -->
+      <div class="bento-card relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10">
+        <div class="pointer-events-none absolute -right-14 -bottom-16 h-64 w-64 rounded-full bg-limeAccent/10 blur-[85px]"></div>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2.5">
+          <span id="pd-badge" class="inline-flex items-center gap-2 rounded-full border border-limeAccent/35 bg-limeAccent/10 px-3.5 py-1 font-mono text-[11px] font-semibold text-limeAccent">
+            CASE STUDY / 01 · CANADA MARKET
+          </span>
+          <div class="flex flex-wrap items-center gap-3"><span id="pd-timeline" class="font-mono text-xs text-mutedCool">04/09 — NAY · CÔNG TY TNHH SX-TM VIỆT PHÁT</span></div>
+        </div>
+
+        <h1 id="pd-title" class="relative z-10 mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[54px]">
+          Wan2Care Canada<span class="text-limeAccent">.</span>
+        </h1>
+
+        <p id="pd-role" class="relative z-10 mt-2 font-mono text-xs text-cyanAccent sm:text-sm">
+          Content Creator &amp; Social Media Executive
+        </p>
+
+        <!-- Tags -->
+        <div id="pd-tags" class="relative z-10 mt-4 flex flex-wrap gap-2"></div>
+
+        <!-- 3-4 Highlight KPIs -->
+        <div id="pd-kpis" class="relative z-10 mt-6 grid grid-cols-1 gap-3.5 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+
+      <!-- Context & Execution Bento Grid -->
+      <div class="mt-5 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
+        <!-- Context & Challenge (5 cols) -->
+        <div class="bento-card flex h-full flex-col justify-between rounded-[24px] p-6 sm:p-8 lg:col-span-5">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-limeAccent">01 · BỐI CẢNH &amp; BÀI TOÁN</span>
+            <h2 class="mt-2 font-display text-xl font-bold text-white lg:text-2xl">Mục tiêu thương hiệu</h2>
+            <p id="pd-context" class="mt-3 text-sm leading-relaxed text-mutedCool"></p>
+          </div>
+        </div>
+
+        <!-- Execution & Solutions (7 cols) -->
+        <div class="bento-card flex h-full flex-col justify-between rounded-[24px] p-6 sm:p-8 lg:col-span-7">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanAccent">02 · GIẢI PHÁP TRIỂN KHAI THEO CV</span>
+            <h2 class="mt-2 font-display text-xl font-bold text-white lg:text-2xl">Toàn bộ công việc đã thực hiện</h2>
+            <ul id="pd-solutions" class="mt-3 space-y-2.5 text-sm leading-relaxed text-mutedCool"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== CREATIVE GALLERY SHOWCASE (IMAGES & VIDEOS) ==================== -->
+      <div class="mt-10">
+        <div class="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-limeAccent">03 · CREATIVE GALLERY SHOWCASE</span>
+            <h2 class="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+              SẢN PHẨM HÌNH ẢNH &amp; VIDEO<span class="text-limeAccent">.</span>
+            </h2>
+            <p class="mt-1.5 text-sm text-mutedCool">
+              Nhấp vào bất kỳ hình ảnh hoặc video nào để mở trình xem toàn màn hình.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Clean Media Filter Tabs inside Project Page -->
+            <div class="no-scrollbar flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Bộ lọc sản phẩm sáng tạo">
+              <button type="button" data-action="filter-media" data-media-type="all" data-mfilter="all" class="pd-media-filter touch-target active shrink-0 rounded-full border border-limeAccent bg-limeAccent px-3.5 py-1.5 font-mono text-xs font-semibold text-obsidian transition">
+                Tất cả sản phẩm
+              </button>
+              <button type="button" data-action="filter-media" data-media-type="image" data-mfilter="image" class="pd-media-filter touch-target shrink-0 rounded-full border border-white/10 bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-mutedCool transition hover:border-white/30 hover:text-white">
+                Hình ảnh &amp; Banner
+              </button>
+              <button type="button" data-action="filter-media" data-media-type="video" data-mfilter="video" class="pd-media-filter touch-target shrink-0 rounded-full border border-white/10 bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-mutedCool transition hover:border-white/30 hover:text-white">
+                Video &amp; Reels
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Media Grid -->
+        <div id="pd-gallery-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <!-- Bottom Prev / Next Project Navigation Footer -->
+      <div class="mt-12 grid grid-cols-1 gap-4 border-t border-white/10 pt-7 sm:grid-cols-2">
+        <button id="pd-prev-btn" type="button" class="bento-card touch-target group flex items-center justify-between rounded-2xl p-5 text-left">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-mutedCool">← DỰ ÁN TRƯỚC</span>
+            <div id="pd-prev-title" class="mt-1 font-display text-lg font-bold text-white group-hover:text-limeAccent">InspireClo</div>
+          </div>
+          <span class="font-mono text-lg text-limeAccent">←</span>
+        </button>
+
+        <button id="pd-next-btn" type="button" class="bento-card touch-target group flex items-center justify-between rounded-2xl p-5 text-right">
+          <span class="font-mono text-lg text-limeAccent">→</span>
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-mutedCool">DỰ ÁN TIẾP THEO →</span>
+            <div id="pd-next-title" class="mt-1 font-display text-lg font-bold text-white group-hover:text-limeAccent">VietCanFresh Canada</div>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="reveal relative z-10 border-t border-white/10 bg-[#080A0C] py-7">
+    <div class="studio-container flex flex-col items-center justify-between gap-4 font-mono text-xs tracking-wider text-mutedCool sm:flex-row">
+      <span>© 2026 NGUYỄN NGỌC TÂN®</span>
+      <span>DIGITAL MARKETING · CONTENT · CREATIVE</span>
+      <a href="#home" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- ==================== FULLSCREEN MEDIA LIGHTBOX MODAL ==================== -->
+  <div id="media-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 p-4 backdrop-blur-xl sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#12161C] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+        <div class="min-w-0 pr-3">
+          <span id="lb-format" class="font-mono text-[11px] uppercase tracking-widest text-limeAccent">SOCIAL POST · 1080×1350</span>
+          <h3 id="lb-title" class="truncate font-display text-base font-bold text-white sm:text-lg">Tiêu đề sản phẩm</h3>
+        </div>
+        <button type="button" data-action="close-lightbox" aria-label="Đóng trình xem" class="touch-target flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:border-limeAccent hover:text-limeAccent">
+          ✕
+        </button>
+      </div>
+
+      <div id="lb-media-container" class="flex flex-1 items-center justify-center overflow-auto bg-obsidian p-4 sm:p-6"></div>
+
+      <div class="border-t border-white/10 bg-surface px-5 py-3.5">
+        <p id="lb-desc" class="text-xs leading-relaxed text-mutedCool sm:text-sm"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 translate-y-6 items-center gap-2 rounded-full border border-limeAccent/40 bg-[#12161C] px-5 py-3 font-mono text-xs text-white opacity-0 shadow-2xl transition-all duration-300">
+    <span class="h-2 w-2 rounded-full bg-limeAccent"></span>
+    <span id="toast-message">Đã sao chép!</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT & CV DATA ==================== -->
+  <script id="portfolio-data-script">
+    const projectOrder = ['wan2care', 'vietcanfresh', 'cloudsgift', 'inspireclo'];
+
+    let projectsDatabase = {
+      wan2care: {
+        slug: 'wan2care',
+        number: '01',
+        accent: 'limeAccent',
+        badge: 'CASE STUDY / 01 · CANADA MARKET',
+        timeline: '04/09 — NAY · CÔNG TY TNHH SX-TM VIỆT PHÁT',
+        title: 'Wan2Care Canada',
+        role: 'Content Creator & Social Media Executive',
+        tags: ['Facebook & Reels', 'Spring Cleaning Season', '48-Hour Move-In Cleaning', 'AI Video 9:16', 'Canva', 'CapCut'],
+        kpis: [
+          { label: 'THỊ TRƯỜNG', value: 'CANADA', sub: 'Dịch vụ vệ sinh nhà ở chuyên nghiệp' },
+          { label: 'CHIẾN DỊCH CHÍNH', value: '02 CAMPAIGNS', sub: 'Spring Cleaning & 48h Move-In' },
+          { label: 'SẢN XUẤT AI', value: '9:16 REELS', sub: 'Video ngắn chuẩn CTA tối ưu chuyển đổi' },
+          { label: 'CHỈ SỐ THEO DÕI', value: 'KPI DRIVEN', sub: 'Reach · Engagement · Conversion' }
+        ],
+        context: 'Wan2Care cung cấp dịch vụ vệ sinh nhà ở tại thị trường Canada, đòi hỏi thông điệp truyền thông rõ ràng, tạo niềm tin cao và thúc đẩy hành động đặt lịch nhanh cho khách hàng bận rộn theo từng mùa.',
+        solutions: [
+          'Quản lý nội dung đa nền tảng: Lập kế hoạch và sản xuất nội dung cho Facebook, Reels theo định hướng Marketing hàng tháng.',
+          'Chiến dịch trọng điểm: Chủ trì lên ý tưởng và triển khai truyền thông cho hai dịch vụ chính: Spring Cleaning Season và 48-Hour Move-In Cleaning.',
+          'Thiết kế & Sáng tạo: Thiết kế toàn bộ ấn phẩm truyền thông (social post, banner, thumbnail) và ứng dụng công cụ AI để sản xuất video ngắn (9:16) chuẩn CTA.',
+          'Tối ưu hiệu suất: Đo lường và tối ưu hóa nội dung dựa trên các chỉ số Reach, Engagement và Conversion.'
+        ],
+        media: [
+          {
+            type: 'image',
+            aspect: '4/3',
+            title: 'Campaign Key Visual: Spring Cleaning Season',
+            format: 'SOCIAL POST · 1080×1350',
+            src: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Ấn phẩm mở màn chiến dịch Spring Cleaning Season nhấn mạnh không gian sống tinh tươm, sạch khuẩn cho gia đình tại Canada.'
+          },
+          {
+            type: 'video',
+            aspect: '9/16',
+            title: 'AI Reels 9:16: 48-Hour Move-In Cleaning CTA',
+            format: 'REELS AI VIDEO · 9:16',
+            poster: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=80',
+            videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-woman-cleaning-a-table-with-a-cloth-42874-large.mp4',
+            desc: 'Video ngắn định dạng dọc 9:16 ứng dụng AI Voice & kịch bản hook 3 giây đầu dành cho khách hàng chuẩn bị chuyển nhà trong 48 giờ.'
+          },
+          {
+            type: 'image',
+            aspect: '16/9',
+            title: 'Promo Banner: Gói Vệ Sinh Toàn Diện Căn Hộ',
+            format: 'FACEBOOK BANNER · 1200×628',
+            src: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Banner truyền thông ưu đãi dịch vụ vệ sinh phòng tắm & bếp chuyên sâu, tối ưu tỷ lệ nhấp (CTR) trên Facebook.'
+          },
+          {
+            type: 'video',
+            aspect: '9/16',
+            title: 'Before & After Checklist: Deep Kitchen Cleaning',
+            format: 'SHORT VIDEO · 9:16',
+            poster: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80',
+            videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-woman-cleaning-a-kitchen-counter-42882-large.mp4',
+            desc: 'Video trình bày quy trình kiểm tra 12 bước vệ sinh khu vực bếp giúp tăng độ tin cậy và tỷ lệ inbox tư vấn.'
+          },
+          {
+            type: 'image',
+            aspect: '1/1',
+            title: 'Thumbnail & Carousel: 5 Lý Do Chọn Wan2Care',
+            format: 'CAROUSEL SLIDE · 1080×1080',
+            src: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Bộ ảnh carousel giải đáp thắc mắc về hóa chất an toàn, đội ngũ chuyên nghiệp và cam kết hoàn thiện đúng hẹn.'
+          }
+        ]
+      },
+
+      vietcanfresh: {
+        slug: 'vietcanfresh',
+        number: '02',
+        accent: 'cyanAccent',
+        badge: 'CASE STUDY / 02 · BRAND CONTENT',
+        timeline: '04/09 — NAY · CÔNG TY TNHH SX-TM VIỆT PHÁT',
+        title: 'VietCanFresh Canada',
+        role: 'Content Creator & Social Media Executive',
+        tags: ['Content Planning', 'Copywriting', 'Branding', 'Fanpage & YouTube', 'Canva', 'CapCut'],
+        kpis: [
+          { label: 'KÊNH TRIỂN KHAI', value: '02 KÊNH', sub: 'Fanpage Facebook & YouTube' },
+          { label: 'ĐỊNH HƯỚNG', value: 'BRANDING', sub: 'Chuẩn hóa nhận diện & thông điệp' },
+          { label: 'NỘI DUNG', value: 'ĐA DẠNG', sub: 'Bài viết, Hình ảnh & Video ưu đãi' },
+          { label: 'MỤC TIÊU', value: 'GROWTH', sub: 'Tăng tương tác & chiến dịch Digital' }
+        ],
+        context: 'VietCanFresh hướng đến cộng đồng người tiêu dùng yêu thích thực phẩm tươi sạch, chất lượng tại Canada. Dự án yêu cầu sự đồng nhất về hình ảnh thương hiệu tươi mới, gần gũi và thông tin minh bạch về nguồn gốc sản phẩm trên cả Fanpage lẫn YouTube.',
+        solutions: [
+          'Lên kế hoạch: Xây dựng kế hoạch nội dung tháng theo mục tiêu kinh doanh và định hướng thương hiệu.',
+          'Sáng tạo nội dung: Viết bài và thiết kế hình ảnh, video cho các chiến dịch sản phẩm, chương trình ưu đãi trên Fanpage và YouTube.',
+          'Tối ưu & Hỗ trợ Digital: Theo dõi chỉ số tương tác để cải thiện chất lượng bài viết và phối hợp chạy các chiến dịch Digital Marketing.'
+        ],
+        media: [
+          {
+            type: 'image',
+            aspect: '1/1',
+            title: 'Brand Post: Nguồn Thực Phẩm Tươi Sạch Mỗi Ngày',
+            format: 'SOCIAL VISUAL · 1080×1080',
+            src: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Ấn phẩm truyền thông nhấn mạnh độ tươi ngon tự nhiên của nông sản & thực phẩm phân phối bởi VietCanFresh.'
+          },
+          {
+            type: 'video',
+            aspect: '16/9',
+            title: 'YouTube & Reels Promo: Fresh Harvest Week',
+            format: 'PROMO VIDEO · 16:9',
+            poster: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80',
+            videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-fresh-vegetables-and-fruits-on-a-table-42935-large.mp4',
+            desc: 'Video giới thiệu danh mục thực phẩm tươi mới trong tuần kèm thông tin ưu đãi dành cho khách hàng gia đình.'
+          },
+          {
+            type: 'image',
+            aspect: '16/9',
+            title: 'YouTube Thumbnail: Bí Quyết Chọn Thực Phẩm Chuẩn Tươi',
+            format: 'YOUTUBE THUMBNAIL · 1280×720',
+            src: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Thiết kế thumbnail nổi bật với bố cục rõ chữ, màu sắc tươi sáng giúp cải thiện tỷ lệ nhấp xem trên YouTube.'
+          },
+          {
+            type: 'image',
+            aspect: '16/9',
+            title: 'Campaign Banner: Ưu Đãi Cuối Tuần Cho Gia Đình',
+            format: 'PROMO BANNER · 1200×628',
+            src: 'https://images.unsplash.com/photo-1506617420156-8e4536971650?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Banner chương trình khuyến mãi cuối tuần thu hút tương tác bình luận và inbox đặt hàng.'
+          }
+        ]
+      },
+
+      cloudsgift: {
+        slug: 'cloudsgift',
+        number: '03',
+        accent: 'violetAccent',
+        badge: 'CASE STUDY / 03 · DIGITAL & SEO',
+        timeline: '05/2025 — 08/2025 · DỰ ÁN THƯƠNG HIỆU HANDMADE',
+        title: 'Clouds Gift',
+        role: 'Brand, Website SEO & Social Media',
+        tags: ['SEO Tổng Thể', 'WordPress UI/UX', 'Brand Identity', 'Fanpage & TikTok', 'TikTok Shop'],
+        kpis: [
+          { label: 'THỨ HẠNG GOOGLE', value: '20+ KW', sub: 'Từ khóa mục tiêu vào Top 10 Google' },
+          { label: 'THỜI GIAN ĐẠT MỐC', value: '02 THÁNG', sub: 'Tăng trưởng Organic Traffic bền vững' },
+          { label: 'NỀN TẢNG WEB', value: 'WORDPRESS', sub: 'Chuẩn SEO & Tối ưu UI/UX đa thiết bị' },
+          { label: 'ĐA KÊNH BÁN', value: 'TIKTOK SHOP', sub: 'Quản lý Fanpage, TikTok & Shop' }
+        ],
+        context: 'Clouds Gift là dự án xây dựng thương hiệu quà tặng handmade từ con số 0. Mục tiêu cốt lõi là tạo dựng dấu ấn thương hiệu tinh tế, ấm áp, chiếm lĩnh các từ khóa tìm kiếm quà tặng trên Google và mở rộng kênh bán hàng qua Fanpage, TikTok và TikTok Shop.',
+        solutions: [
+          'Xây dựng và phát triển thương hiệu quà tặng handmade từ giai đoạn ý tưởng đến triển khai thực tế.',
+          'Thiết kế Website chuẩn SEO, tối ưu UI/UX và trải nghiệm khách hàng trên đa thiết bị.',
+          'Triển khai chiến lược SEO tổng thể, đưa hơn 20 từ khóa mục tiêu vào Top 10 Google sau 2 tháng vận hành.',
+          'Xây dựng hệ thống nhận diện thương hiệu và sản xuất toàn bộ ấn phẩm truyền thông phục vụ hoạt động Marketing.',
+          'Quản lý Fanpage, TikTok và TikTok Shop; lập kế hoạch nội dung, sản xuất creative và tối ưu hiệu quả truyền thông.',
+          'Theo dõi và phân tích các chỉ số Digital Marketing nhằm cải thiện mức độ tiếp cận, tương tác và chuyển đổi khách hàng.'
+        ],
+        media: [
+          {
+            type: 'image',
+            aspect: '4/3',
+            title: 'Brand Identity & Packaging: Hộp Quà Handmade Clouds Gift',
+            format: 'BRAND VISUAL · 1200×900',
+            src: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Thiết kế concept hộp quà tặng thủ công mang phong cách nhẹ nhàng, tinh tế, phù hợp các dịp kỷ niệm.'
+          },
+          {
+            type: 'image',
+            aspect: '16/9',
+            title: 'Website UI/UX Showcase: Giao Diện Trang Chủ Chuẩn SEO',
+            format: 'WEB UI/UX · WORDPRESS',
+            src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Cấu trúc danh mục sản phẩm và bài viết blog được tối ưu hóa trải nghiệm người dùng và bot tìm kiếm Google.'
+          },
+          {
+            type: 'video',
+            aspect: '9/16',
+            title: 'TikTok & TikTok Shop: Gói Quà Thủ Công Cá Nhân Hóa',
+            format: 'TIKTOK VIDEO · 9:16',
+            poster: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80',
+            videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-hands-wrapping-a-gift-with-a-red-ribbon-42909-large.mp4',
+            desc: 'Video quay cận cảnh quá trình gói quà thủ công tỉ mỉ gắn giỏ hàng TikTok Shop, thúc đẩy chuyển đổi trực tiếp.'
+          },
+          {
+            type: 'image',
+            aspect: '4/3',
+            title: 'SEO Content Pillar: Cẩm Nang Chọn Quà Tặng Ý Nghĩa',
+            format: 'SEO BLOG · TOP 10 GOOGLE',
+            src: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Hệ thống bài viết chuẩn SEO giải đáp nhu cầu tìm quà tặng theo từng dịp lễ, kéo traffic tự nhiên về website.'
+          }
+        ]
+      },
+
+      inspireclo: {
+        slug: 'inspireclo',
+        number: '04',
+        accent: 'limeAccent',
+        badge: 'CASE STUDY / 04 · E-COMMERCE & PERFORMANCE',
+        timeline: '08/2024 — 12/2024 · DỰ ÁN THƯƠNG HIỆU THỜI TRANG',
+        title: 'InspireClo',
+        role: 'Website UX/UI, Social Media & Performance Ads',
+        tags: ['UX/UI & Lookbook', 'TikTok & Facebook', 'Facebook & Google Ads', '10+ Bài SEO & Backlink'],
+        kpis: [
+          { label: 'LƯỢT XEM VIDEO', value: '100K+', sub: 'Video đạt hơn 100.000+ views' },
+          { label: 'TĂNG TRƯỞNG KÊNH', value: '2.000+', sub: 'Tăng hơn 2.000+ followers tự nhiên' },
+          { label: 'NỘI DUNG SEO', value: '10+ BÀI', sub: 'Bài viết chuẩn SEO & hệ thống Backlink' },
+          { label: 'QUẢNG CÁO', value: 'MULTI-ADS', sub: 'Facebook Ads & Google Ads dòng áo thun' }
+        ],
+        context: 'InspireClo là thương hiệu thời trang hướng đến phong cách sống truyền cảm hứng cho giới trẻ. Thách thức đặt ra là tạo độ phủ nhận diện nhanh chóng trên mạng xã hội qua nội dung video ngắn, đồng thời tối ưu chuyển đổi cho dòng sản phẩm áo thun trên Website và Ads.',
+        solutions: [
+          'Website & Nhận diện: Thiết kế giao diện web tối ưu UX/UI, thực hiện lookbook, banner và bộ nhận diện online.',
+          'Social Media: Xây dựng nội dung "truyền cảm hứng phong cách sống", quản lý kênh TikTok & Facebook (tăng hơn 2.000+ followers, video đạt hơn 100.000+ views).',
+          'Performance: Lên kế hoạch & tối ưu chi phí chạy Facebook Ads, Google Ads cho dòng sản phẩm áo thun.',
+          'SEO: Cải thiện thứ hạng website thông qua việc viết 10+ bài SEO và đi backlink.'
+        ],
+        media: [
+          {
+            type: 'image',
+            aspect: '4/3',
+            title: 'Editorial Lookbook: Bộ Sưu Tập Áo Thun Phong Cách Sống',
+            format: 'LOOKBOOK VISUAL · 1080×1350',
+            src: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Hình ảnh lookbook chủ đạo thể hiện chất liệu vải, phom dáng hiện đại và cá tính thương hiệu InspireClo.'
+          },
+          {
+            type: 'video',
+            aspect: '9/16',
+            title: 'Viral TikTok Video: 3 Cách Phối Đồ Đi Làm & Đi Chơi',
+            format: 'TIKTOK VIRAL · 100K+ VIEWS',
+            poster: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+            videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-light-posing-for-camera-39879-large.mp4',
+            desc: 'Video biến hình phối đồ nhịp độ nhanh trên nền nhạc thịnh hành, đóng góp lớn vào cột mốc 100.000+ lượt xem.'
+          },
+          {
+            type: 'image',
+            aspect: '16/9',
+            title: 'E-Commerce & Ads Banner: Chiến Dịch Dòng Sản Phẩm Áo Thun',
+            format: 'WEB & ADS BANNER · 1200×628',
+            src: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1000&q=80',
+            desc: 'Banner trang chủ website và quảng cáo Facebook Ads, Google Ads giới thiệu bộ sưu tập áo thun mới.'
+          },
+          {
+            type: 'video',
+            aspect: '9/16',
+            title: 'Reels Showcase: Chi Tiết Chất Liệu & Form Dáng',
+            format: 'REELS VIDEO · 9:16',
+            poster: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80',
+            videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-woman-walking-in-a-clothing-store-42925-large.mp4',
+            desc: 'Video cận cảnh chất vải và trải nghiệm mặc thực tế giúp tăng tỷ lệ chốt đơn từ khách hàng xem video.'
+          }
+        ]
+      }
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    }
+
+    function safeMediaUrl(value) {
+      const raw = String(value ?? '').trim();
+      if (!raw || raw.startsWith('//') || /[\u0000-\u001f]/.test(raw)) return '';
+      if (/^data:(image\/(jpeg|png|gif|webp)|video\/(mp4|webm));base64,/i.test(raw)) return raw;
+      const scheme = raw.match(/^([a-z][a-z0-9+.-]*):/i);
+      return scheme && !['http', 'https', 'blob'].includes(scheme[1].toLowerCase()) ? '' : raw;
+    }
+
+    let currentProjectSlug = 'wan2care';
+    let currentMediaFilter = 'all';
+
+    // ==================== MOUSE SPOTLIGHT & 3D PORTRAIT TILT ANIMATIONS ====================
+    document.querySelectorAll('.bento-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+
+    const portraitCard = document.getElementById('hero-portrait-card');
+    if (portraitCard && window.matchMedia('(pointer: fine)').matches) {
+      portraitCard.addEventListener('mousemove', (e) => {
+        const rect = portraitCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        portraitCard.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      }, { passive: true });
+
+      portraitCard.addEventListener('mouseleave', () => {
+        portraitCard.style.transform = '';
+      });
+    }
+
+    // ==================== YOUTUBE URL PARSER ====================
+    function extractYouTubeId(value) {
+      if (!value) return null;
+      try {
+        const parsed = new URL(value, window.location.href);
+        if (!['http:', 'https:'].includes(parsed.protocol)) return null;
+        const host = parsed.hostname.toLowerCase();
+        let id = null;
+        if (['youtu.be', 'www.youtu.be'].includes(host)) id = parsed.pathname.split('/').filter(Boolean)[0];
+        else if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'].includes(host)) {
+          id = parsed.pathname === '/watch' ? parsed.searchParams.get('v') : parsed.pathname.split('/').filter(Boolean).at(-1);
+        }
+        return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+      } catch (e) { return null; }
+    }
+
+    // ==================== INTERACTIVE JOURNEY ACCORDION ====================
+    function toggleJourneyCard(cardEl) {
+      if (!cardEl) return;
+      cardEl.classList.toggle('expanded');
+      syncToggleAllJourneyButton();
+    }
+
+    let allJourneyExpanded = false;
+    function toggleAllJourneyEntries() {
+      const items = document.querySelectorAll('.journey-item:not(.hidden)');
+      allJourneyExpanded = !allJourneyExpanded;
+      items.forEach(item => {
+        item.classList.toggle('expanded', allJourneyExpanded);
+      });
+      syncToggleAllJourneyButton();
+    }
+
+    function syncToggleAllJourneyButton() {
+      const btn = document.getElementById('toggle-all-journey-btn');
+      if (!btn) return;
+      const visibleItems = Array.from(document.querySelectorAll('.journey-item:not(.hidden)'));
+      const expandedCount = visibleItems.filter(el => el.classList.contains('expanded')).length;
+      if (expandedCount === visibleItems.length && visibleItems.length > 0) {
+        allJourneyExpanded = true;
+        btn.textContent = 'Thu gọn tất cả ▴';
+      } else {
+        allJourneyExpanded = false;
+        btn.textContent = 'Mở rộng tất cả ▾';
+      }
+    }
+
+    // ==================== SPA ROUTING & VIEW SWITCHING ====================
+    function openProjectPage(slug, pushHash = true) {
+      const originalProject = projectsDatabase[slug];
+      if (!originalProject) return;
+      const project = { ...originalProject };
+
+      currentProjectSlug = slug;
+      currentMediaFilter = 'all';
+
+      document.getElementById('home-view').classList.add('hidden');
+      const detailView = document.getElementById('project-detail-view');
+      detailView.classList.remove('hidden');
+
+      if (pushHash) {
+        try {
+          history.pushState({ view: 'project', slug: slug }, '', `#project/${slug}`);
+        } catch (e) {}
+      }
+
+      document.getElementById('pd-breadcrumb').textContent = project.title;
+      document.getElementById('pd-badge').textContent = project.badge;
+      document.getElementById('pd-timeline').textContent = project.timeline;
+      document.getElementById('pd-title').innerHTML = `${escapeHtml(project.title)}<span class="text-limeAccent">.</span>`;
+      document.getElementById('pd-role').textContent = project.role;
+
+      document.getElementById('pd-tags').innerHTML = project.tags
+        .map(tag => `<span class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-white/90">${escapeHtml(tag)}</span>`)
+        .join('');
+
+      document.getElementById('pd-kpis').innerHTML = project.kpis
+        .map(kpi => `
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/75 p-4">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-limeAccent">${escapeHtml(kpi.label)}</span>
+            <div class="mt-1.5 font-display text-2xl font-extrabold text-white lg:text-3xl">${escapeHtml(kpi.value)}</div>
+            <p class="mt-1 text-xs text-mutedCool">${escapeHtml(kpi.sub)}</p>
+          </div>
+        `).join('');
+
+      document.getElementById('pd-context').textContent = project.context;
+      document.getElementById('pd-solutions').innerHTML = project.solutions
+        .map(item => `<li class="flex items-start gap-2.5"><span class="mt-0.5 font-mono text-limeAccent">▹</span><span>${escapeHtml(item)}</span></li>`)
+        .join('');
+
+      document.querySelectorAll('.pd-switch').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-switch') === slug;
+        btn.classList.toggle('border-limeAccent', isCurrent);
+        btn.classList.toggle('bg-limeAccent', isCurrent);
+        btn.classList.toggle('text-obsidian', isCurrent);
+        btn.classList.toggle('font-bold', isCurrent);
+        btn.classList.toggle('border-white/10', !isCurrent);
+        btn.classList.toggle('text-mutedCool', !isCurrent);
+      });
+
+      updateMediaFilterButtons('all');
+      renderProjectGallery(project, 'all');
+
+      const idx = projectOrder.indexOf(slug);
+      const prevSlug = projectOrder[(idx - 1 + projectOrder.length) % projectOrder.length];
+      const nextSlug = projectOrder[(idx + 1) % projectOrder.length];
+
+      document.getElementById('pd-prev-title').textContent = projectsDatabase[prevSlug].title;
+      document.getElementById('pd-prev-btn').onclick = () => openProjectPage(prevSlug);
+
+      document.getElementById('pd-next-title').textContent = projectsDatabase[nextSlug].title;
+      document.getElementById('pd-next-btn').onclick = () => openProjectPage(nextSlug);
+
+      scrollPortfolioToTop();
+    }
+
+    function scrollPortfolioToTop() {
+      const root = document.documentElement;
+      const wasSmooth = root.classList.contains('scroll-smooth');
+      root.classList.remove('scroll-smooth');
+      window.scrollTo(0, 0);
+      if (wasSmooth) requestAnimationFrame(() => root.classList.add('scroll-smooth'));
+    }
+
+    window.addEventListener('popstate', handleRouteFromHash);
+    window.addEventListener('hashchange', handleRouteFromHash);
+    window.addEventListener('DOMContentLoaded', () => {
+      handleRouteFromHash(true);
+      syncToggleAllJourneyButton();
+    });
+
+    function handleRouteFromHash(eventOrRestore = false) {
+      const restoreSection = eventOrRestore === true || eventOrRestore?.type === 'popstate';
+      const hash = window.location.hash;
+      if (hash.startsWith('#project/')) {
+        const slug = hash.replace('#project/', '').trim();
+        if (projectsDatabase[slug]) {
+          openProjectPage(slug, false);
+          return;
+        }
+      }
+      const wasInProjectView = !document.getElementById('project-detail-view').classList.contains('hidden');
+      document.getElementById('project-detail-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      const requestedSection = hash.slice(1).trim() || 'home';
+      if (restoreSection || wasInProjectView) {
+        const target = document.getElementById(requestedSection);
+        if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }
+
+    // ==================== CREATIVE GALLERY RENDER & FILTER ====================
+    function filterProjectMedia(type) {
+      currentMediaFilter = type;
+      updateMediaFilterButtons(type);
+      const project = projectsDatabase[currentProjectSlug];
+      if (project) {
+        renderProjectGallery(project, type);
+      }
+    }
+
+    function updateMediaFilterButtons(activeType) {
+      document.querySelectorAll('.pd-media-filter').forEach(btn => {
+        const isMatch = btn.getAttribute('data-mfilter') === activeType;
+        btn.classList.toggle('active', isMatch);
+        btn.classList.toggle('border-limeAccent', isMatch);
+        btn.classList.toggle('bg-limeAccent', isMatch);
+        btn.classList.toggle('text-obsidian', isMatch);
+        btn.classList.toggle('font-semibold', isMatch);
+        btn.classList.toggle('border-white/10', !isMatch);
+        btn.classList.toggle('bg-surface', !isMatch);
+        btn.classList.toggle('text-mutedCool', !isMatch);
+        btn.classList.toggle('font-medium', !isMatch);
+      });
+    }
+
+    function getAspectClass(aspect) {
+      if (aspect === '9/16') return 'aspect-[9/16] max-h-[380px]';
+      if (aspect === '16/9') return 'aspect-video';
+      if (aspect === '1/1') return 'aspect-square';
+      return 'aspect-[4/3]';
+    }
+
+    function renderProjectGallery(project, filterType) {
+      const grid = document.getElementById('pd-gallery-grid');
+      const items = project.media
+        .map((item, originalIndex) => ({ ...item, originalIndex }))
+        .filter(item => {
+          if (filterType === 'all') return true;
+          if (filterType === 'video') return item.type === 'video' || item.type === 'youtube';
+          return item.type === filterType;
+        });
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-3xl border border-white/10 bg-surface/60 p-8 text-center text-sm text-mutedCool">Chưa có sản phẩm nào trong mục này.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const isVideo = item.type === 'video' || item.type === 'youtube';
+        let thumbSrc = item.src;
+        if (item.type === 'video') {
+          thumbSrc = item.poster || 'https://placehold.co/800x600/12161C/C8FF32?text=VIDEO+PREVIEW';
+        } else if (item.type === 'youtube') {
+          const ytId = extractYouTubeId(item.videoUrl);
+          thumbSrc = item.poster || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'https://placehold.co/800x600/12161C/38BDF8?text=YOUTUBE+VIDEO');
+        }
+
+        const aspectClass = getAspectClass(item.aspect);
+
+        return `
+          <article data-action="open-media" data-index="${item.originalIndex}" class="bento-card reveal in group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[24px]">
+            <div class="relative ${aspectClass} w-full overflow-hidden bg-obsidian">
+              <img src="${escapeHtml(safeMediaUrl(thumbSrc))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/800x600/12161C/C8FF32?text=CREATIVE+ASSET'" class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#12161C] via-transparent to-black/30"></div>
+
+              <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-obsidian/85 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-white backdrop-blur-md">
+                ${escapeHtml(item.format || (isVideo ? 'VIDEO' : 'IMAGE'))}
+              </span>
+
+              ${isVideo ? `
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="flex h-14 w-14 items-center justify-center rounded-full border border-limeAccent bg-obsidian/85 text-limeAccent shadow-[0_0_20px_rgba(200,255,50,0.45)] backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:bg-limeAccent group-hover:text-obsidian">
+                    <svg class="ml-0.5 h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+              ` : `
+                <div class="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/80 text-xs text-white opacity-0 backdrop-blur-md transition group-hover:opacity-100">
+                  ⤢
+                </div>
+              `}
+            </div>
+
+            <div class="p-5">
+              <h3 class="font-display text-base font-bold leading-snug text-white transition group-hover:text-limeAccent lg:text-lg">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-mutedCool sm:text-sm">
+                ${escapeHtml(item.desc || '')}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== MEDIA LIGHTBOX (IMAGE, MP4 & YOUTUBE EMBED) ====================
+    function openMediaLightbox(mediaIndex) {
+      const project = projectsDatabase[currentProjectSlug];
+      if (!project || !project.media[mediaIndex]) return;
+
+      const item = project.media[mediaIndex];
+      document.getElementById('lb-format').textContent = item.format || '';
+      document.getElementById('lb-title').textContent = item.title;
+      document.getElementById('lb-desc').textContent = item.desc || '';
+
+      const container = document.getElementById('lb-media-container');
+      if (item.type === 'youtube') {
+        const ytId = extractYouTubeId(item.videoUrl);
+        if (ytId) {
+          container.innerHTML = `
+            <div class="aspect-video w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+              <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0" title="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `<p class="text-sm text-mutedCool">Link YouTube không hợp lệ.</p>`;
+        }
+      } else if (item.type === 'video') {
+        container.innerHTML = `
+          <video controls autoplay playsinline poster="${escapeHtml(safeMediaUrl(item.poster))}" class="max-h-[70dvh] w-auto max-w-full rounded-2xl border border-white/10 shadow-2xl">
+            <source src="${escapeHtml(safeMediaUrl(item.videoUrl))}" type="${escapeHtml(item.mimeType || 'video/mp4')}" />
+            Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
+          </video>
+        `;
+      } else {
+        container.innerHTML = `
+          <img src="${escapeHtml(safeMediaUrl(item.src))}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/1000x750/12161C/C8FF32?text=CREATIVE+ASSET'" class="max-h-[70dvh] w-auto max-w-full rounded-2xl border border-white/10 object-contain shadow-2xl" />
+        `;
+      }
+
+      const lightbox = document.getElementById('media-lightbox');
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMediaLightbox() {
+      const lightbox = document.getElementById('media-lightbox');
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.getElementById('lb-media-container').innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('media-lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'media-lightbox') closeMediaLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('media-lightbox').classList.contains('hidden')) closeMediaLightbox();
+      }
+    });
+
+    // ==================== MOBILE MENU, SCROLL REVEAL & FILTERS ====================
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileDrawer.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      document.body.style.overflow = isHidden ? '' : 'hidden';
+    });
+
+    mobileDrawer.addEventListener('click', (event) => {
+      const origin = event.target instanceof Element ? event.target : event.target?.parentElement;
+      if (!origin?.closest('a[href^="#"]')) return;
+      mobileDrawer.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+
+    // ==================== UNIFIED SCROLL REVEAL + IFRAME FALLBACK ====================
+    const revealElements = Array.from(document.querySelectorAll('.reveal'));
+
+    function triggerRevealElement(el) {
+      if (!el || el.classList.contains('in')) return;
+      el.classList.add('in');
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          triggerRevealElement(entry.target);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.06,
+      rootMargin: '0px 0px -30px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Scroll & Resize Viewport Check Fallback (Ensures smooth reveal inside Google Sites iframe)
+    let revealTicking = false;
+    function updateScrollProgressAndReveal() {
+      revealTicking = false;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+      ) - (window.innerHeight || document.documentElement.clientHeight);
+      const progressBar = document.getElementById('scroll-progress-bar');
+      if (progressBar && docHeight > 0) {
+        const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        progressBar.style.width = `${pct}%`;
+      }
+
+      const viewHeight = window.innerHeight || document.documentElement.clientHeight;
+      for (let i = 0; i < revealElements.length; i++) {
+        const el = revealElements[i];
+        if (el.classList.contains('in') || el.offsetParent === null) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewHeight * 0.94 && rect.bottom >= 0) {
+          triggerRevealElement(el);
+          revealObserver.unobserve(el);
+        }
+      }
+    }
+
+    function requestRevealCheck() {
+      if (!revealTicking) {
+        revealTicking = true;
+        requestAnimationFrame(updateScrollProgressAndReveal);
+      }
+    }
+
+    window.addEventListener('scroll', requestRevealCheck, { passive: true });
+    window.addEventListener('resize', requestRevealCheck, { passive: true });
+    window.addEventListener('load', () => {
+      setTimeout(updateScrollProgressAndReveal, 80);
+    });
+    setTimeout(updateScrollProgressAndReveal, 120);
+
+    // Impact Number Counter Animation
+    const dashboardEl = document.getElementById('impact-dashboard');
+    let countersStarted = false;
+
+    function animateImpactCounters() {
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = Number(counter.getAttribute('data-target') || 0);
+        const format = counter.getAttribute('data-format') || 'plain';
+        const duration = 1200;
+        const startTime = performance.now();
+
+        function updateCounter(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(eased * target);
+          counter.textContent = format === 'dot' ? current.toLocaleString('vi-VN') : current;
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = format === 'dot' ? target.toLocaleString('vi-VN') : target;
+          }
+        }
+        requestAnimationFrame(updateCounter);
+      });
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          animateImpactCounters();
+        }
+      });
+    }, { threshold: 0.25 });
+
+    if (dashboardEl) counterObserver.observe(dashboardEl);
+
+    // Active Section Highlight in Floating Nav
+    const sections = document.querySelectorAll('#home-view section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      if (document.getElementById('home-view').classList.contains('hidden')) return;
+      let currentId = '';
+      sections.forEach(sec => {
+        if (sec.hidden) return;
+        const top = sec.offsetTop - 160;
+        if (window.scrollY >= top) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute('data-nav') === currentId;
+        link.classList.toggle('bg-white/10', isActive);
+        link.classList.toggle('text-limeAccent', isActive);
+        link.classList.toggle('text-mutedCool', !isActive);
+      });
+    }, { passive: true });
+
+    // Journey Timeline Filter
+    const jFilterBtns = document.querySelectorAll('.journey-filter');
+    const jItems = document.querySelectorAll('.journey-item');
+
+    jFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-jfilter');
+
+        jFilterBtns.forEach(b => {
+          b.classList.remove('active', 'border-limeAccent', 'bg-limeAccent', 'text-obsidian', 'font-semibold');
+          b.classList.add('border-white/10', 'bg-surface', 'text-mutedCool', 'font-medium');
+        });
+        btn.classList.add('active', 'border-limeAccent', 'bg-limeAccent', 'text-obsidian', 'font-semibold');
+        btn.classList.remove('border-white/10', 'bg-surface', 'text-mutedCool', 'font-medium');
+
+        jItems.forEach(item => {
+          const type = item.getAttribute('data-jtype');
+          if (filter === 'all' || type === filter) {
+            item.classList.remove('hidden');
+            triggerRevealElement(item);
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        syncToggleAllJourneyButton();
+      });
+    });
+
+    // One-Click Copy with Toast Feedback
+    let toastTimeout;
+    function copyToClipboard(text, message) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('Không thể sao chép tự động');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-6');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-6');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // Delegated handlers keep controls working in Google Sites embeds,
+    // where inline onclick attributes may be restricted.
+    document.addEventListener('click', (event) => {
+      const origin = event.target instanceof Element ? event.target : event.target?.parentElement;
+      if (!origin) return;
+
+      const actionEl = origin.closest('[data-action]');
+      if (!actionEl) return;
+
+      const stopBoundary = origin.closest('[data-stop-propagation]');
+      if (stopBoundary && !stopBoundary.contains(actionEl)) return;
+
+      const action = actionEl.dataset.action;
+      if (action === 'toggle-all-journey') {
+        toggleAllJourneyEntries();
+      } else if (action === 'toggle-journey') {
+        toggleJourneyCard(actionEl);
+      } else if (action === 'open-project') {
+        openProjectPage(actionEl.dataset.slug);
+      } else if (action === 'copy') {
+        copyToClipboard(actionEl.dataset.copyValue || '', actionEl.dataset.copyMessage || 'Đã sao chép!');
+      } else if (action === 'filter-media') {
+        filterProjectMedia(actionEl.dataset.mediaType || 'all');
+      } else if (action === 'open-media') {
+        openMediaLightbox(Number(actionEl.dataset.index));
+      } else if (action === 'close-lightbox') {
+        closeMediaLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
