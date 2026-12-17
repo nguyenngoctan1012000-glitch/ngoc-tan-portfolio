@@ -1,0 +1,39 @@
+[
+  {
+    "type": "image",
+    "aspect": "4/3",
+    "title": "Editorial Lookbook: Bộ Sưu Tập Áo Thun Phong Cách Sống",
+    "format": "LOOKBOOK VISUAL · 1080×1350",
+    "src": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1000&q=80",
+    "desc": "Hình ảnh lookbook chủ đạo thể hiện chất liệu vải, phom dáng hiện đại và cá tính thương hiệu InspireClo."
+  },
+  {
+    "type": "video",
+    "aspect": "9/16",
+    "title": "Viral TikTok Video: 3 Cách Phối Đồ Đi Làm & Đi Chơi",
+    "format": "TIKTOK VIRAL · 100K+ VIEWS",
+    "poster": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+    "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-light-posing-for-camera-39879-large.mp4",
+    "desc": "Video biến hình phối đồ nhịp độ nhanh trên nền nhạc thịnh hành, đóng góp lớn vào cột mốc 100.000+ lượt xem.",
+    "videoFile": ""
+  },
+  {
+    "type": "image",
+    "aspect": "16/9",
+    "title": "E-Commerce & Ads Banner: Chiến Dịch Dòng Sản Phẩm Áo Thun",
+    "format": "WEB & ADS BANNER · 1200×628",
+    "src": "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1000&q=80",
+    "desc": "Banner trang chủ website và quảng cáo Facebook Ads, Google Ads giới thiệu bộ sưu tập áo thun mới."
+  },
+  {
+    "type": "video",
+    "aspect": "9/16",
+    "title": "Reels Showcase: Chi Tiết Chất Liệu & Form Dáng",
+    "format": "REELS VIDEO · 9:16",
+    "poster": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
+    "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-woman-walking-in-a-clothing-store-42925-large.mp4",
+    "desc": "Video cận cảnh chất vải và trải nghiệm mặc thực tế giúp tăng tỷ lệ chốt đơn từ khách hàng xem video.",
+    "videoFile": ""
+  }
+]
+

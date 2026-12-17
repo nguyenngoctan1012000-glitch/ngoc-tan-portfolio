@@ -1670,6 +1670,7 @@
     <div class="studio-container flex flex-col items-center justify-between gap-4 font-mono text-xs tracking-wider text-mutedCool sm:flex-row">
       <span>© 2026 NGUYỄN NGỌC TÂN®</span>
       <span>DIGITAL MARKETING · CONTENT · CREATIVE</span>
+      <a href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer" title="Đăng nhập Pages CMS bằng GitHub để quản trị nội dung" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">QUẢN TRỊ ↗</a>
       <a href="#home" data-action="navigate" data-section="home" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">BACK TO TOP ↑</a>
     </div>
   </footer>
@@ -2306,10 +2307,31 @@
       }
     }
 
+    async function loadManagedGalleryContent() {
+      if (window.location.protocol === 'file:') return;
+      const galleryFiles = {
+        wan2care: './data/gallery/wan2care.json',
+        vietcanfresh: './data/gallery/vietcanfresh.json',
+        cloudsgift: './data/gallery/cloudsgift.json',
+        inspireclo: './data/gallery/inspireclo.json'
+      };
+      await Promise.all(Object.entries(galleryFiles).map(async ([slug, file]) => {
+        try {
+          const response = await fetch(new URL(file, window.location.href), { cache: 'no-store' });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const media = await response.json();
+          if (Array.isArray(media) && projectsDatabase[slug]) projectsDatabase[slug].media = media;
+        } catch (error) {
+          console.warn(`Không tải được nội dung thư viện ${slug}; dùng dữ liệu dự phòng.`, error);
+        }
+      }));
+    }
+
     window.addEventListener('popstate', handleRouteFromHash);
     // Fallback for Google Sites embeds when an anchor click is not delegated.
     window.addEventListener('hashchange', handleRouteFromHash);
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadManagedGalleryContent();
       handleRouteFromHash();
       syncToggleAllJourneyButton();
     });
@@ -2457,9 +2479,12 @@
           container.innerHTML = `<p class="text-sm text-mutedCool">Link YouTube không hợp lệ.</p>`;
         }
       } else if (item.type === 'video') {
+        const videoSrc = item.videoFile || item.videoUrl;
+        const videoPath = String(videoSrc || '').split(/[?#]/)[0].toLowerCase();
+        const videoMime = item.mimeType || (videoPath.endsWith('.webm') ? 'video/webm' : 'video/mp4');
         container.innerHTML = `
           <video controls autoplay playsinline poster="${escapeHtml(safeMediaUrl(item.poster))}" class="max-h-[70dvh] w-auto max-w-full rounded-2xl border border-white/10 shadow-2xl">
-            <source src="${escapeHtml(safeMediaUrl(item.videoUrl))}" type="${escapeHtml(item.mimeType || 'video/mp4')}" />
+            <source src="${escapeHtml(safeMediaUrl(videoSrc))}" type="${escapeHtml(videoMime)}" />
             Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
           </video>
         `;

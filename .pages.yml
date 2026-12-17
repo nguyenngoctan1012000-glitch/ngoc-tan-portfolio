@@ -1,0 +1,91 @@
+media:
+  - name: gallery_images
+    label: Ảnh thư viện
+    input: assets/gallery/images
+    output: assets/gallery/images
+    categories: [image]
+    rename: safe
+  - name: gallery_videos
+    label: Video thư viện
+    input: assets/gallery/videos
+    output: assets/gallery/videos
+    categories: [video]
+    extensions: [mp4, webm]
+    maxsize: 25MB
+    rename: safe
+
+content:
+  - name: wan2care_gallery
+    label: Thư viện — Wan2Care
+    type: file
+    path: data/gallery/wan2care.json
+    list: true
+    fields: &gallery_fields
+      - name: type
+        label: Loại nội dung
+        type: select
+        options:
+          values:
+            - { value: image, label: Hình ảnh }
+            - { value: video, label: Video MP4 / WebM }
+            - { value: youtube, label: Video YouTube }
+      - name: aspect
+        label: Tỷ lệ khung
+        type: select
+        options:
+          values: ['4/3', '16/9', '9/16', '1/1']
+      - name: title
+        label: Tiêu đề
+        type: string
+        required: true
+      - name: format
+        label: Nhãn trên ảnh
+        type: string
+      - name: src
+        label: Ảnh sản phẩm
+        type: image
+        options:
+          media: gallery_images
+      - name: poster
+        label: Ảnh bìa video
+        type: image
+        options:
+          media: gallery_images
+      - name: videoUrl
+        label: Link video / YouTube (nếu không tải tệp)
+        type: string
+      - name: videoFile
+        label: Tệp video tải lên
+        type: file
+        options:
+          media: gallery_videos
+          extensions: [mp4, webm]
+      - name: desc
+        label: Mô tả
+        type: text
+
+  - name: vietcanfresh_gallery
+    label: Thư viện — VietCanFresh
+    type: file
+    path: data/gallery/vietcanfresh.json
+    list: true
+    fields: *gallery_fields
+
+  - name: cloudsgift_gallery
+    label: Thư viện — Clouds Gift
+    type: file
+    path: data/gallery/cloudsgift.json
+    list: true
+    fields: *gallery_fields
+
+  - name: inspireclo_gallery
+    label: Thư viện — InspireClo
+    type: file
+    path: data/gallery/inspireclo.json
+    list: true
+    fields: *gallery_fields
+
+settings:
+  content:
+    merge: true
+
