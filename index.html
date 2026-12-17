@@ -1734,7 +1734,7 @@
         </div>
 
         <!-- Media Grid -->
-        <div id="pd-gallery-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="pd-gallery-grid" class="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
 
       <!-- Bottom Prev / Next Project Navigation Footer -->
@@ -2643,7 +2643,7 @@
           : `<img src="${escapeHtml(safeMediaUrl(thumbSrc))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/800x600/12161C/C8FF32?text=CREATIVE+ASSET'" class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105" />`;
 
         return `
-          <article data-action="open-media" data-index="${item.originalIndex}" class="bento-card reveal in group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[24px]">
+          <article data-action="open-media" data-index="${item.originalIndex}" class="bento-card reveal in group flex h-fit cursor-pointer flex-col overflow-hidden rounded-[24px]">
             <div class="relative ${aspectClass} w-full overflow-hidden bg-obsidian">
               ${previewMarkup}
               <div class="absolute inset-0 bg-gradient-to-t from-[#12161C] via-transparent to-black/30"></div>
