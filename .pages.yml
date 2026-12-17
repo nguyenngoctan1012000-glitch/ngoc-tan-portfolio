@@ -67,6 +67,102 @@ content:
         label: Nhóm chuyên môn
         type: string
 
+  - name: impact_metrics
+    label: Số liệu tổng quan
+    type: file
+    path: data/impact.json
+    list: true
+    fields: &impact_fields
+      - name: label
+        label: Nhãn chỉ số
+        type: string
+        required: true
+      - name: value
+        label: Giá trị số
+        type: string
+        required: true
+      - name: suffix
+        label: Hậu tố (ví dụ +, M+)
+        type: string
+      - name: format
+        label: Cách hiển thị số
+        type: select
+        options:
+          values:
+            - { value: plain, label: Số thường }
+            - { value: dot, label: Có dấu phân cách hàng nghìn }
+      - name: description
+        label: Mô tả chỉ số
+        type: text
+      - name: meter
+        label: Độ dài thanh nhấn mạnh (0–100)
+        type: string
+
+  - name: wan2care_project
+    label: Dự án — Wan2Care
+    type: file
+    path: data/projects/wan2care.json
+    fields: &project_fields
+      - name: logo
+        label: Logo dự án
+        type: image
+        options:
+          media: gallery_images
+      - name: kpi1Label
+        label: Chỉ số 1 — nhãn
+        type: string
+      - name: kpi1Value
+        label: Chỉ số 1 — giá trị
+        type: string
+      - name: kpi1Sub
+        label: Chỉ số 1 — mô tả
+        type: string
+      - name: kpi2Label
+        label: Chỉ số 2 — nhãn
+        type: string
+      - name: kpi2Value
+        label: Chỉ số 2 — giá trị
+        type: string
+      - name: kpi2Sub
+        label: Chỉ số 2 — mô tả
+        type: string
+      - name: kpi3Label
+        label: Chỉ số 3 — nhãn
+        type: string
+      - name: kpi3Value
+        label: Chỉ số 3 — giá trị
+        type: string
+      - name: kpi3Sub
+        label: Chỉ số 3 — mô tả
+        type: string
+      - name: kpi4Label
+        label: Chỉ số 4 — nhãn
+        type: string
+      - name: kpi4Value
+        label: Chỉ số 4 — giá trị
+        type: string
+      - name: kpi4Sub
+        label: Chỉ số 4 — mô tả
+        type: string
+
+  - name: vietcanfresh_project
+    label: Dự án — VietCanFresh
+    type: file
+    path: data/projects/vietcanfresh.json
+    fields: *project_fields
+
+  - name: cloudsgift_project
+    label: Dự án — Clouds Gift
+    type: file
+    path: data/projects/cloudsgift.json
+    fields: *project_fields
+
+  - name: inspireclo_project
+    label: Dự án — InspireClo
+    type: file
+    path: data/projects/inspireclo.json
+    fields: *project_fields
+
   - name: wan2care_gallery
     label: Thư viện — Wan2Care
     type: file
