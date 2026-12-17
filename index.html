@@ -443,6 +443,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      @keyframes reducedRouteFade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
       .reveal, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .hero-stagger-5 {
         opacity: 1 !important;
         transform: none !important;
@@ -453,11 +458,16 @@
         animation: none !important;
       }
       .route-view-enter, .route-text-enter {
-        animation: none !important;
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
         will-change: auto;
+      }
+      .route-view-enter {
+        animation: reducedRouteFade 0.38s ease-out both !important;
+      }
+      .route-text-enter {
+        animation: reducedRouteFade 0.32s ease-out var(--route-text-delay, 0ms) both !important;
       }
     }
   </style>
