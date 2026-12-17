@@ -4,7 +4,6 @@
     "aspect": "4/3",
     "title": "Campaign Key Visual: Spring Cleaning Season",
     "format": "SOCIAL POST · 1080×1350",
-    "src": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80",
     "desc": "Ấn phẩm mở màn chiến dịch Spring Cleaning Season nhấn mạnh không gian sống tinh tươm, sạch khuẩn cho gia đình tại Canada."
   },
   {
@@ -12,17 +11,14 @@
     "aspect": "9/16",
     "title": "AI Reels 9:16: 48-Hour Move-In Cleaning CTA",
     "format": "REELS AI VIDEO · 9:16",
-    "poster": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=80",
     "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-woman-cleaning-a-table-with-a-cloth-42874-large.mp4",
-    "desc": "Video ngắn định dạng dọc 9:16 ứng dụng AI Voice & kịch bản hook 3 giây đầu dành cho khách hàng chuẩn bị chuyển nhà trong 48 giờ.",
-    "videoFile": ""
+    "desc": "Video ngắn định dạng dọc 9:16 ứng dụng AI Voice & kịch bản hook 3 giây đầu dành cho khách hàng chuẩn bị chuyển nhà trong 48 giờ."
   },
   {
     "type": "image",
     "aspect": "16/9",
     "title": "Promo Banner: Gói Vệ Sinh Toàn Diện Căn Hộ",
     "format": "FACEBOOK BANNER · 1200×628",
-    "src": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80",
     "desc": "Banner truyền thông ưu đãi dịch vụ vệ sinh phòng tắm & bếp chuyên sâu, tối ưu tỷ lệ nhấp (CTR) trên Facebook."
   },
   {
@@ -30,18 +26,21 @@
     "aspect": "9/16",
     "title": "Before & After Checklist: Deep Kitchen Cleaning",
     "format": "SHORT VIDEO · 9:16",
-    "poster": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80",
     "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-woman-cleaning-a-kitchen-counter-42882-large.mp4",
-    "desc": "Video trình bày quy trình kiểm tra 12 bước vệ sinh khu vực bếp giúp tăng độ tin cậy và tỷ lệ inbox tư vấn.",
-    "videoFile": ""
+    "desc": "Video trình bày quy trình kiểm tra 12 bước vệ sinh khu vực bếp giúp tăng độ tin cậy và tỷ lệ inbox tư vấn."
   },
   {
     "type": "image",
     "aspect": "1/1",
     "title": "Thumbnail & Carousel: 5 Lý Do Chọn Wan2Care",
     "format": "CAROUSEL SLIDE · 1080×1080",
-    "src": "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=1000&q=80",
     "desc": "Bộ ảnh carousel giải đáp thắc mắc về hóa chất an toàn, đội ngũ chuyên nghiệp và cam kết hoàn thiện đúng hẹn."
+  },
+  {
+    "type": "youtube",
+    "aspect": "9/16",
+    "title": "fdgfgfdg",
+    "format": "dfgfdgfdg",
+    "videoUrl": "https://www.youtube.com/watch?v=dzxbRn3sxIg&list=RDdzxbRn3sxIg&start_radio=1"
   }
 ]
-
