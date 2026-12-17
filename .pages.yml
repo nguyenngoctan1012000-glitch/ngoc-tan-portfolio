@@ -15,6 +15,58 @@ media:
     rename: safe
 
 content:
+  - name: personal_profile
+    label: Hồ sơ & ảnh đại diện
+    type: file
+    path: data/profile.json
+    fields:
+      - name: kicker
+        label: Nhãn đầu trang
+        type: string
+      - name: nameFirst
+        label: Tên dòng 1
+        type: string
+        required: true
+      - name: nameSecond
+        label: Tên dòng 2
+        type: string
+        required: true
+      - name: roleFirst
+        label: Chức danh 1
+        type: string
+      - name: roleSecond
+        label: Chức danh 2
+        type: string
+      - name: summary
+        label: Giới thiệu ngắn
+        type: text
+      - name: aboutTitle
+        label: Tiêu đề phần giới thiệu
+        type: string
+      - name: about
+        label: Một chút về tôi
+        type: text
+      - name: avatar
+        label: Ảnh đại diện
+        type: image
+        options:
+          media: gallery_images
+      - name: skills
+        label: Kỹ năng (mỗi kỹ năng một dòng)
+        type: text
+      - name: interests
+        label: Sở thích
+        type: text
+      - name: availability
+        label: Trạng thái
+        type: string
+      - name: location
+        label: Khu vực
+        type: string
+      - name: category
+        label: Nhóm chuyên môn
+        type: string
+
   - name: wan2care_gallery
     label: Thư viện — Wan2Care
     type: file
@@ -29,6 +81,7 @@ content:
             - { value: image, label: Hình ảnh }
             - { value: video, label: Video MP4 / WebM }
             - { value: youtube, label: Video YouTube }
+            - { value: embed, label: Link nền tảng video }
       - name: aspect
         label: Tỷ lệ khung
         type: select
@@ -52,7 +105,7 @@ content:
         options:
           media: gallery_images
       - name: videoUrl
-        label: Link video / YouTube (nếu không tải tệp)
+        label: Link nền tảng hoặc video MP4 trực tiếp (YouTube, TikTok, Instagram, Vimeo, Facebook, Drive)
         type: string
       - name: videoFile
         label: Tệp video tải lên
@@ -88,4 +141,3 @@ content:
 settings:
   content:
     merge: true
-

@@ -575,7 +575,7 @@
             <div class="flex flex-col justify-center lg:col-span-7">
               <div class="hero-stagger-1 inline-flex w-fit items-center gap-2.5 rounded-full border border-limeAccent/25 bg-[#171D18]/90 px-4 py-1.5 font-mono text-[11px] font-medium tracking-[0.14em] text-limeAccent shadow-[0_0_24px_-6px_rgba(200,255,50,0.35)]">
                 <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span>
-                <span>DIGITAL MARKETING PORTFOLIO · 2026</span>
+                <span id="profile-kicker">DIGITAL MARKETING PORTFOLIO · 2026</span>
               </div>
 
               <h1 class="hero-stagger-2 hero-display-title mt-8 font-display font-extrabold uppercase sm:mt-10">
@@ -621,17 +621,17 @@
                         <span class="h-1.5 w-1.5 rounded-full bg-limeAccent"></span>
                         <span>A LITTLE ABOUT ME</span>
                       </div>
-                      <h2 class="mt-4 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Một chút về tôi<span class="text-limeAccent">.</span></h2>
+                      <h2 id="profile-about-title" class="mt-4 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Một chút về tôi<span class="text-limeAccent">.</span></h2>
                     </div>
-                    <div class="hero-profile-photo-frame" aria-label="Ảnh chân dung Nguyễn Ngọc Tân">
-                      <img class="hero-profile-photo" src="./assets/profile-nguyen-ngoc-tan-sharp.jpg" alt="Chân dung Nguyễn Ngọc Tân" loading="eager" decoding="async" />
+                    <div id="hero-profile-photo-frame" class="hero-profile-photo-frame" aria-label="Ảnh chân dung Nguyễn Ngọc Tân">
+                      <img id="profile-avatar" class="hero-profile-photo" src="./assets/profile-nguyen-ngoc-tan-sharp.jpg" alt="Chân dung Nguyễn Ngọc Tân" loading="eager" decoding="async" />
                     </div>
                   </div>
-                  <p class="mt-3 text-sm leading-relaxed text-mutedCool">Tôi thích tìm hiểu insight và biến ý tưởng thành nội dung truyền thông. Tôi chủ động học hỏi, làm việc tốt cùng đội nhóm hoặc độc lập, và luôn sẵn sàng thử cách làm mới.</p>
+                  <p id="profile-about" class="mt-3 text-sm leading-relaxed text-mutedCool">Tôi thích tìm hiểu insight và biến ý tưởng thành nội dung truyền thông. Tôi chủ động học hỏi, làm việc tốt cùng đội nhóm hoặc độc lập, và luôn sẵn sàng thử cách làm mới.</p>
 
                   <div class="mt-5 border-t border-white/10 pt-4">
                     <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cyanAccent">KỸ NĂNG</span>
-                    <div class="mt-2.5 flex flex-wrap gap-2">
+                    <div id="profile-skills" class="mt-2.5 flex flex-wrap gap-2">
                       <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white">Content Marketing</span>
                       <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white">Social Media &amp; SEO</span>
                       <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white">Canva · Photoshop · CapCut</span>
@@ -641,12 +641,12 @@
 
                   <div class="mt-5 border-t border-white/10 pt-4">
                     <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-violetAccent">SỞ THÍCH</span>
-                    <p class="mt-2 text-sm leading-relaxed text-mutedCool">Nghiên cứu, sáng tạo nội dung bằng AI; nghe truyện kinh dị và xem phim kinh dị, khoa học viễn tưởng.</p>
+                    <p id="profile-interests" class="mt-2 text-sm leading-relaxed text-mutedCool">Nghiên cứu, sáng tạo nội dung bằng AI; nghe truyện kinh dị và xem phim kinh dị, khoa học viễn tưởng.</p>
                   </div>
 
                   <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4 font-mono text-[10px] font-semibold tracking-wider text-white/80">
-                    <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#12161C]/80 px-3 py-1.5"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span>AVAILABLE · HCMC</span>
-                    <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">DIGITAL MARKETING</span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#12161C]/80 px-3 py-1.5"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span><span id="profile-availability">AVAILABLE</span><span>·</span><span id="profile-location">HCMC</span></span>
+                    <span id="profile-category" class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">DIGITAL MARKETING</span>
                   </div>
                 </div>
               </div>
@@ -2010,6 +2010,56 @@
       } catch (e) { return null; }
     }
 
+    // Convert common public video links into provider-approved iframe URLs.
+    function getVideoEmbedInfo(value) {
+      if (!value) return null;
+      try {
+        const url = new URL(value, window.location.href);
+        if (!['http:', 'https:'].includes(url.protocol)) return null;
+        const host = url.hostname.toLowerCase();
+        const path = url.pathname;
+        const youtubeId = extractYouTubeId(url.href);
+        if (youtubeId) return {
+          provider: 'youtube',
+          embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`,
+          thumbnail: `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`,
+          aspect: '16/9'
+        };
+
+        if (host === 'vimeo.com' || host.endsWith('.vimeo.com')) {
+          const ids = path.match(/\d+/g);
+          const id = ids && ids.at(-1);
+          if (id) return { provider: 'vimeo', embedUrl: `https://player.vimeo.com/video/${id}`, aspect: '16/9' };
+        }
+
+        if (host === 'drive.google.com') {
+          const match = path.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+          const id = match?.[1] || url.searchParams.get('id');
+          if (id && /^[a-zA-Z0-9_-]+$/.test(id)) return { provider: 'drive', embedUrl: `https://drive.google.com/file/d/${id}/preview`, aspect: '16/9' };
+        }
+
+        if (host === 'tiktok.com' || host.endsWith('.tiktok.com')) {
+          const id = path.match(/\/video\/(\d+)/)?.[1];
+          if (id) return { provider: 'tiktok', embedUrl: `https://www.tiktok.com/player/v1/${id}`, aspect: '9/16' };
+        }
+
+        if (host === 'instagram.com' || host.endsWith('.instagram.com')) {
+          const match = path.match(/^\/(reel|p|tv)\/([a-zA-Z0-9_-]+)/);
+          if (match) return { provider: 'instagram', embedUrl: `https://www.instagram.com/${match[1]}/${match[2]}/embed`, aspect: '9/16' };
+        }
+
+        if (host === 'facebook.com' || host.endsWith('.facebook.com') || host === 'fb.watch') {
+          return { provider: 'facebook', embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.href)}&show_text=0`, aspect: '16/9' };
+        }
+
+        if (host === 'dailymotion.com' || host.endsWith('.dailymotion.com') || host === 'dai.ly') {
+          const id = host === 'dai.ly' ? path.split('/').filter(Boolean)[0] : path.match(/\/video\/([a-zA-Z0-9]+)/)?.[1];
+          if (id) return { provider: 'dailymotion', embedUrl: `https://www.dailymotion.com/embed/video/${id}`, thumbnail: `https://www.dailymotion.com/thumbnail/video/${id}`, aspect: '16/9' };
+        }
+      } catch (e) { return null; }
+      return null;
+    }
+
     // ==================== INTERACTIVE JOURNEY ACCORDION ====================
     function toggleJourneyCard(cardEl) {
       if (!cardEl) return;
@@ -2307,6 +2357,64 @@
       }
     }
 
+    async function loadManagedProfileContent() {
+      if (window.location.protocol === 'file:') return;
+      try {
+        const response = await fetch(new URL('./data/profile.json', window.location.href), { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const profile = await response.json();
+        const setText = (id, value) => {
+          const element = document.getElementById(id);
+          if (element && typeof value === 'string' && value.trim()) element.textContent = value.trim();
+        };
+
+        setText('profile-kicker', profile.kicker);
+        setText('profile-name-first', profile.nameFirst);
+        setText('profile-name-second', profile.nameSecond);
+        setText('profile-role-first', profile.roleFirst);
+        setText('profile-role-second', profile.roleSecond);
+        setText('profile-summary', profile.summary);
+        setText('profile-about', profile.about);
+        setText('profile-interests', profile.interests);
+        setText('profile-availability', profile.availability);
+        setText('profile-location', profile.location);
+        setText('profile-category', profile.category);
+
+        const title = document.getElementById('profile-about-title');
+        if (title && typeof profile.aboutTitle === 'string' && profile.aboutTitle.trim()) {
+          const accentDot = title.querySelector('span');
+          title.textContent = profile.aboutTitle.trim();
+          if (accentDot) {
+            accentDot.textContent = '.';
+            title.append(accentDot);
+          }
+        }
+
+        if (typeof profile.avatar === 'string' && profile.avatar.trim()) {
+          const avatar = document.getElementById('profile-avatar');
+          if (avatar) {
+            avatar.src = new URL(profile.avatar.trim(), window.location.href).href;
+            avatar.alt = 'Chân dung ' + ([profile.nameFirst, profile.nameSecond].filter(Boolean).join(' ') || 'Nguyễn Ngọc Tân');
+            const frame = document.getElementById('hero-profile-photo-frame');
+            if (frame) frame.setAttribute('aria-label', avatar.alt);
+          }
+        }
+
+        const skillsElement = document.getElementById('profile-skills');
+        const skills = Array.isArray(profile.skills) ? profile.skills : String(profile.skills || '').split(/\r?\n/);
+        if (skillsElement && skills.length) {
+          const pillClass = skillsElement.firstElementChild?.className || 'rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white';
+          skillsElement.replaceChildren(...skills.map(skill => {
+            const pill = document.createElement('span');
+            pill.className = pillClass;
+            pill.textContent = String(skill).trim();
+            return pill;
+          }).filter(pill => pill.textContent));
+        }
+      } catch (error) {
+        console.warn('Không tải được hồ sơ; dùng nội dung mặc định.', error);
+      }
+    }
     async function loadManagedGalleryContent() {
       if (window.location.protocol === 'file:') return;
       const galleryFiles = {
@@ -2331,7 +2439,7 @@
     // Fallback for Google Sites embeds when an anchor click is not delegated.
     window.addEventListener('hashchange', handleRouteFromHash);
     window.addEventListener('DOMContentLoaded', async () => {
-      await loadManagedGalleryContent();
+      await Promise.all([loadManagedProfileContent(), loadManagedGalleryContent()]);
       handleRouteFromHash();
       syncToggleAllJourneyButton();
     });
@@ -2399,7 +2507,7 @@
         .map((item, originalIndex) => ({ ...item, originalIndex }))
         .filter(item => {
           if (filterType === 'all') return true;
-          if (filterType === 'video') return item.type === 'video' || item.type === 'youtube';
+          if (filterType === 'video') return item.type === 'video' || item.type === 'youtube' || item.type === 'embed' || Boolean(getVideoEmbedInfo(item.videoUrl));
           return item.type === filterType;
         });
 
@@ -2409,13 +2517,14 @@
       }
 
       grid.innerHTML = items.map(item => {
-        const isVideo = item.type === 'video' || item.type === 'youtube';
+        const embedInfo = item.videoFile ? null : getVideoEmbedInfo(item.videoUrl);
+        const isVideo = item.type === 'video' || item.type === 'youtube' || item.type === 'embed' || Boolean(embedInfo);
         let thumbSrc = item.src;
-        if (item.type === 'video') {
-          thumbSrc = item.poster || 'https://placehold.co/800x600/12161C/C8FF32?text=VIDEO+PREVIEW';
+        if (item.type === 'video' || item.type === 'embed') {
+          thumbSrc = item.poster || embedInfo?.thumbnail || 'https://placehold.co/800x600/12161C/C8FF32?text=VIDEO+PREVIEW';
         } else if (item.type === 'youtube') {
           const ytId = extractYouTubeId(item.videoUrl);
-          thumbSrc = item.poster || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'https://placehold.co/800x600/12161C/38BDF8?text=YOUTUBE+VIDEO');
+          thumbSrc = item.poster || embedInfo?.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'https://placehold.co/800x600/12161C/38BDF8?text=YOUTUBE+VIDEO');
         }
 
         const aspectClass = getAspectClass(item.aspect);
@@ -2467,7 +2576,15 @@
       document.getElementById('lb-desc').textContent = item.desc || '';
 
       const container = document.getElementById('lb-media-container');
-      if (item.type === 'youtube') {
+      const embedInfo = item.videoFile ? null : getVideoEmbedInfo(item.videoUrl);
+      if (embedInfo) {
+        const embedAspect = embedInfo.aspect === '9/16' ? 'aspect-[9/16] w-full max-w-sm' : 'aspect-video w-full max-w-4xl';
+        container.innerHTML = `
+          <div class="${embedAspect} overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+            <iframe class="h-full w-full" src="${escapeHtml(embedInfo.embedUrl)}" title="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
+        `;
+      } else if (item.type === 'youtube') {
         const ytId = extractYouTubeId(item.videoUrl);
         if (ytId) {
           container.innerHTML = `
@@ -2478,9 +2595,12 @@
         } else {
           container.innerHTML = `<p class="text-sm text-mutedCool">Link YouTube không hợp lệ.</p>`;
         }
-      } else if (item.type === 'video') {
+      } else if (item.type === 'video' || item.videoFile) {
         const videoSrc = item.videoFile || item.videoUrl;
         const videoPath = String(videoSrc || '').split(/[?#]/)[0].toLowerCase();
+        if (!item.videoFile && !/\.(mp4|webm|ogg|mov|m4v)$/.test(videoPath)) {
+          container.innerHTML = `<a class="rounded-full border border-limeAccent/40 px-5 py-3 text-sm font-bold text-limeAccent hover:bg-limeAccent hover:text-obsidian" href="${escapeHtml(safeMediaUrl(videoSrc))}" target="_blank" rel="noopener noreferrer">Mở video trên nền tảng ↗</a>`;
+        } else {
         const videoMime = item.mimeType || (videoPath.endsWith('.webm') ? 'video/webm' : 'video/mp4');
         container.innerHTML = `
           <video controls autoplay playsinline poster="${escapeHtml(safeMediaUrl(item.poster))}" class="max-h-[70dvh] w-auto max-w-full rounded-2xl border border-white/10 shadow-2xl">
@@ -2488,6 +2608,9 @@
             Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
           </video>
         `;
+        }
+      } else if (item.type === 'embed') {
+        container.innerHTML = `<a class="rounded-full border border-limeAccent/40 px-5 py-3 text-sm font-bold text-limeAccent hover:bg-limeAccent hover:text-obsidian" href="${escapeHtml(safeMediaUrl(item.videoUrl))}" target="_blank" rel="noopener noreferrer">Mở video trên nền tảng ↗</a>`;
       } else {
         container.innerHTML = `
           <img src="${escapeHtml(safeMediaUrl(item.src))}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/1000x750/12161C/C8FF32?text=CREATIVE+ASSET'" class="max-h-[70dvh] w-auto max-w-full rounded-2xl border border-white/10 object-contain shadow-2xl" />
@@ -2750,4 +2873,3 @@
   </script>
 </body>
 </html>
-
