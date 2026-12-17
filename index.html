@@ -567,6 +567,7 @@
     html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #AAB5B0; }
 
     html[data-theme="light"] .gallery-description { color: #46545C !important; opacity: 1 !important; }
+    #portfolio-marquee:hover .animate-marquee-slow { animation-play-state: paused; }
     html[data-theme="light"] .facebook-preview {
       background: linear-gradient(135deg, #EAF3F4 0%, #EEF4E7 100%) !important;
     }
@@ -593,7 +594,8 @@
         animation: none !important;
         transition: none !important;
       }
-      .animate-marquee-slow, .animate-float-slow, .animate-glow-breathe {
+      /* Keep the portfolio ticker moving on desktop and mobile. */
+      .animate-float-slow, .animate-glow-breathe {
         animation: none !important;
       }
       .route-view-enter, .route-text-enter {
