@@ -550,6 +550,7 @@
     html[data-theme="light"] ::-webkit-scrollbar-track { background: #E5EAE8; }
     html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #AAB5B0; }
 
+    html[data-theme="light"] .gallery-description { color: #46545C !important; opacity: 1 !important; }
     html[data-theme="light"] .facebook-preview {
       background: linear-gradient(135deg, #EAF3F4 0%, #EEF4E7 100%) !important;
     }
@@ -2677,7 +2678,7 @@
               <h3 class="min-h-[3.5rem] font-display text-base font-bold leading-snug text-white transition group-hover:text-limeAccent lg:text-lg">
                 ${escapeHtml(item.title)}
               </h3>
-              <p class="mt-2 min-h-[2.75rem] line-clamp-2 text-xs leading-relaxed text-mutedCool sm:text-sm">
+              <p class="gallery-description mt-2 min-h-[2.75rem] line-clamp-2 text-xs leading-relaxed text-mutedCool sm:text-sm">
                 ${escapeHtml(item.desc || '')}
               </p>
             </div>
