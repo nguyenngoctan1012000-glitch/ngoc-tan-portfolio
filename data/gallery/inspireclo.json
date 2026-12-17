@@ -21,7 +21,6 @@
     "type": "image",
     "aspect": "9/16",
     "title": "Áo Thun InspireClo Ước Mơ Của Bé",
-    "format": "REELS VIDEO · 9:16",
     "src": "assets/gallery/images/gemini-generated-image-2e2b1dcb5abf691f-1.png"
   },
   {
@@ -31,6 +30,8 @@
     "src": "assets/gallery/images/gemini-generated-image-2e2b1dcb5abf691f.png"
   },
   {
+    "type": "image",
+    "aspect": "9/16",
     "title": "Áo Thun InspireClo Story To Tell",
     "src": "assets/gallery/images/gemini-generated-image-e948b4d44f9a709b.png"
   }
