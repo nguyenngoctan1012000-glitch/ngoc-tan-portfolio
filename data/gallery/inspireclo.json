@@ -1,25 +1,21 @@
 [
   {
     "type": "image",
-    "aspect": "4/3",
-    "title": "Editorial Lookbook: Bộ Sưu Tập Áo Thun Phong Cách Sống",
-    "format": "LOOKBOOK VISUAL ",
+    "aspect": "16/9",
+    "title": "Áo Thun InspireClo Abstract Line Tee",
     "src": "assets/gallery/images/gemini-generated-image-b53795c8157d3f9b.png"
   },
   {
-    "type": "video",
+    "type": "image",
     "aspect": "9/16",
-    "title": "Viral TikTok Video: 3 Cách Phối Đồ Đi Làm & Đi Chơi",
-    "format": "TIKTOK VIRAL · 100K+ VIEWS",
-    "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-light-posing-for-camera-39879-large.mp4",
-    "desc": "Video biến hình phối đồ nhịp độ nhanh trên nền nhạc thịnh hành, đóng góp lớn vào cột mốc 100.000+ lượt xem."
+    "title": "Áo Hoodie InspireClo Est. 2024",
+    "src": "assets/gallery/images/gemini-generated-image-73cca90e4b75aa5e.png"
   },
   {
     "type": "image",
     "aspect": "16/9",
-    "title": "E-Commerce & Ads Banner: Chiến Dịch Dòng Sản Phẩm Áo Thun",
-    "format": "WEB & ADS BANNER · 1200×628",
-    "desc": "Banner trang chủ website và quảng cáo Facebook Ads, Google Ads giới thiệu bộ sưu tập áo thun mới."
+    "title": "Áo Thun InspireClo Compass Tee",
+    "src": "assets/gallery/images/252e4467-efce-4b7c-9c25-22e24b7d34a7.webp"
   },
   {
     "type": "video",
