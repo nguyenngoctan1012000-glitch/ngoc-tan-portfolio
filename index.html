@@ -2143,7 +2143,12 @@
         }
 
         if (host === 'facebook.com' || host.endsWith('.facebook.com') || host === 'fb.watch') {
-          return { provider: 'facebook', embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.href)}&show_text=0`, aspect: '16/9' };
+          const isReel = /\/(reel|reels)\//i.test(path);
+          return {
+            provider: 'facebook',
+            embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.href)}&show_text=0`,
+            aspect: isReel ? '9/16' : '16/9'
+          };
         }
 
         if (host === 'dailymotion.com' || host.endsWith('.dailymotion.com') || host === 'dai.ly') {
@@ -2589,7 +2594,7 @@
     }
 
     function getAspectClass(aspect) {
-      if (aspect === '9/16') return 'aspect-[9/16] max-h-[380px]';
+      if (aspect === '9/16') return 'aspect-[9/16] max-h-[380px] max-w-[214px] mx-auto';
       if (aspect === '16/9') return 'aspect-video';
       if (aspect === '1/1') return 'aspect-square';
       return 'aspect-[4/3]';
@@ -2622,11 +2627,15 @@
         }
 
         const aspectClass = getAspectClass(item.aspect);
+        const showFacebookPreview = embedInfo?.provider === 'facebook' && !item.poster;
+        const previewMarkup = showFacebookPreview
+          ? `<iframe class="pointer-events-none absolute inset-0 h-full w-full" src="${escapeHtml(embedInfo.embedUrl)}" title="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen aria-hidden="true" tabindex="-1"></iframe>`
+          : `<img src="${escapeHtml(safeMediaUrl(thumbSrc))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/800x600/12161C/C8FF32?text=CREATIVE+ASSET'" class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105" />`;
 
         return `
           <article data-action="open-media" data-index="${item.originalIndex}" class="bento-card reveal in group flex cursor-pointer flex-col justify-between overflow-hidden rounded-[24px]">
             <div class="relative ${aspectClass} w-full overflow-hidden bg-obsidian">
-              <img src="${escapeHtml(safeMediaUrl(thumbSrc))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/800x600/12161C/C8FF32?text=CREATIVE+ASSET'" class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105" />
+              ${previewMarkup}
               <div class="absolute inset-0 bg-gradient-to-t from-[#12161C] via-transparent to-black/30"></div>
 
               <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-obsidian/85 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-white backdrop-blur-md">
@@ -2672,7 +2681,9 @@
       const container = document.getElementById('lb-media-container');
       const embedInfo = item.videoFile ? null : getVideoEmbedInfo(item.videoUrl);
       if (embedInfo) {
-        const embedAspect = embedInfo.aspect === '9/16' ? 'aspect-[9/16] w-full max-w-sm' : 'aspect-video w-full max-w-4xl';
+        const embedAspect = embedInfo.aspect === '9/16'
+          ? 'aspect-[9/16] h-[min(70dvh,640px)] w-auto max-w-full'
+          : 'aspect-video w-full max-w-4xl';
         container.innerHTML = `
           <div class="${embedAspect} overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
             <iframe class="h-full w-full" src="${escapeHtml(embedInfo.embedUrl)}" title="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
