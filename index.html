@@ -388,6 +388,44 @@
       will-change: opacity, transform;
     }
 
+    /* Stronger route changes: page panel first, then its text in a staggered cascade. */
+    @keyframes routeViewReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 38px, 0) scale(0.985);
+        filter: blur(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes routeTextReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+      }
+    }
+
+    .route-view-enter {
+      animation: routeViewReveal 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transform-origin: 50% 15%;
+      will-change: opacity, transform, filter;
+    }
+
+    .route-text-enter {
+      animation: routeTextReveal 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--route-text-delay, 0ms) both;
+      will-change: opacity, transform, filter;
+    }
+
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
@@ -413,6 +451,13 @@
       }
       .animate-marquee-slow, .animate-float-slow, .animate-glow-breathe {
         animation: none !important;
+      }
+      .route-view-enter, .route-text-enter {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        will-change: auto;
       }
     }
   </style>
@@ -2031,6 +2076,8 @@
       document.getElementById('pd-next-title').textContent = projectsDatabase[nextSlug].title;
       document.getElementById('pd-next-btn').onclick = () => openProjectPage(nextSlug);
 
+      animateRouteEntrance(detailView);
+
       if (focusGallery) {
         scrollProjectGalleryIntoView();
       } else {
@@ -2073,6 +2120,42 @@
       const top = gallery.getBoundingClientRect().top + window.scrollY - 96;
       window.scrollTo(0, Math.max(0, top));
       if (wasSmooth) requestAnimationFrame(() => root.classList.add('scroll-smooth'));
+    }
+
+    function animateRouteEntrance(view) {
+      if (!view) return;
+
+      if (view._routeAnimationTimer) clearTimeout(view._routeAnimationTimer);
+      (view._routeTextTargets || []).forEach(el => {
+        el.classList.remove('route-text-enter');
+        el.style.removeProperty('--route-text-delay');
+      });
+
+      view.classList.remove('route-view-enter');
+      void view.offsetWidth;
+      view.classList.add('route-view-enter');
+
+      const textTargets = Array.from(view.querySelectorAll(
+        'h1, h2, h3, p, .pd-tags > span, .pd-kpis > div, .pd-solutions > li, #pd-gallery-grid article'
+      )).filter(el => el.getClientRects().length && !el.matches('.hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .hero-stagger-5'));
+
+      textTargets.forEach((el, index) => {
+        el.classList.remove('route-text-enter');
+        el.style.setProperty('--route-text-delay', `${Math.min(index * 75, 825)}ms`);
+      });
+      void view.offsetWidth;
+      textTargets.forEach(el => el.classList.add('route-text-enter'));
+      view._routeTextTargets = textTargets;
+
+      view._routeAnimationTimer = setTimeout(() => {
+        view.classList.remove('route-view-enter');
+        textTargets.forEach(el => {
+          el.classList.remove('route-text-enter');
+          el.style.removeProperty('--route-text-delay');
+        });
+        view._routeTextTargets = [];
+        view._routeAnimationTimer = null;
+      }, 1900);
     }
 
     function navigateToHome(event, sectionId = 'home', pushHash = true) {
@@ -2121,6 +2204,7 @@
         scrollPortfolioToTop();
         setTimeout(() => {
           replaySectionEntrance(targetEl);
+          animateRouteEntrance(targetEl);
         }, 120);
       } else {
         scrollPortfolioToTop();
