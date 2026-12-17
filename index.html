@@ -2652,17 +2652,11 @@
                 ${escapeHtml(item.format || (isVideo ? 'VIDEO' : 'IMAGE'))}
               </span>
 
-              ${isVideo ? `
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="flex h-14 w-14 items-center justify-center rounded-full border border-limeAccent bg-obsidian/85 text-limeAccent shadow-[0_0_20px_rgba(200,255,50,0.45)] backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:bg-limeAccent group-hover:text-obsidian">
-                    <svg class="ml-0.5 h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  </div>
-                </div>
-              ` : `
+              ${!isVideo ? `
                 <div class="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-obsidian/80 text-xs text-white opacity-0 backdrop-blur-md transition group-hover:opacity-100">
                   ⤢
                 </div>
-              `}
+              ` : ''}
             </div>
 
             <div class="p-5">
