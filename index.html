@@ -2680,12 +2680,18 @@
 
       const container = document.getElementById('lb-media-container');
       const embedInfo = item.videoFile ? null : getVideoEmbedInfo(item.videoUrl);
+      // The CMS aspect is the display instruction; provider detection is only a fallback.
+      const aspectOptions = ['16/9', '4/3', '9/16', '1/1'];
+      const frameAspect = aspectOptions.includes(String(item.aspect))
+        ? String(item.aspect)
+        : (embedInfo?.aspect || '16/9');
+      const [frameWidth, frameHeight] = frameAspect.split('/').map(Number);
+      const frameMaxHeight = 66;
+      const frameMaxWidth = (frameMaxHeight * frameWidth / frameHeight).toFixed(2);
+      const frameStyle = `aspect-ratio:${frameWidth}/${frameHeight};width:min(100%, 64rem, ${frameMaxWidth}dvh);max-height:${frameMaxHeight}dvh;`;
       if (embedInfo) {
-        const embedAspect = embedInfo.aspect === '9/16'
-          ? 'aspect-[9/16] h-[min(70dvh,640px)] w-auto max-w-full'
-          : 'aspect-video w-full max-w-4xl';
         container.innerHTML = `
-          <div class="${embedAspect} overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+          <div style="${frameStyle}" class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
             <iframe class="h-full w-full" src="${escapeHtml(embedInfo.embedUrl)}" title="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
           </div>
         `;
@@ -2693,7 +2699,7 @@
         const ytId = extractYouTubeId(item.videoUrl);
         if (ytId) {
           container.innerHTML = `
-            <div class="aspect-video w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+            <div style="${frameStyle}" class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
               <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0" title="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
           `;
@@ -2708,10 +2714,12 @@
         } else {
         const videoMime = item.mimeType || (videoPath.endsWith('.webm') ? 'video/webm' : 'video/mp4');
         container.innerHTML = `
-          <video controls autoplay playsinline poster="${escapeHtml(safeMediaUrl(item.poster))}" class="max-h-[70dvh] w-auto max-w-full rounded-2xl border border-white/10 shadow-2xl">
-            <source src="${escapeHtml(safeMediaUrl(videoSrc))}" type="${escapeHtml(videoMime)}" />
-            Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
-          </video>
+          <div style="${frameStyle}" class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+            <video controls autoplay playsinline poster="${escapeHtml(safeMediaUrl(item.poster))}" class="h-full w-full object-contain">
+              <source src="${escapeHtml(safeMediaUrl(videoSrc))}" type="${escapeHtml(videoMime)}" />
+              Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
+            </video>
+          </div>
         `;
         }
       } else if (item.type === 'embed') {
