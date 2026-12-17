@@ -2711,7 +2711,9 @@
       const item = project.media[mediaIndex];
       document.getElementById('lb-format').textContent = item.format || '';
       document.getElementById('lb-title').textContent = item.title;
-      document.getElementById('lb-desc').textContent = item.desc || '';
+      const description = document.getElementById('lb-desc');
+      description.textContent = item.desc || '';
+      description.parentElement.classList.remove('hidden');
 
       const container = document.getElementById('lb-media-container');
       const embedInfo = item.videoFile ? null : getVideoEmbedInfo(item.videoUrl);
@@ -2777,7 +2779,9 @@
 
       document.getElementById('lb-format').textContent = 'PROFILE PHOTO';
       document.getElementById('lb-title').textContent = 'Nguyễn Ngọc Tân';
-      document.getElementById('lb-desc').textContent = '';
+      const description = document.getElementById('lb-desc');
+      description.textContent = '';
+      description.parentElement.classList.add('hidden');
 
       const imageUrl = safeMediaUrl(photo.currentSrc || photo.src);
       document.getElementById('lb-media-container').innerHTML = `
