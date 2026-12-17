@@ -93,6 +93,12 @@
       flex: 1 0 auto;
     }
 
+    /* Route visibility must win over layout display rules above. */
+    #home-view[hidden],
+    #project-detail-view[hidden] {
+      display: none !important;
+    }
+
     #home-view {
       display: flex;
       flex-direction: column;
@@ -1447,7 +1453,7 @@
   <!-- ========================================================================= -->
   <!-- VIEW 2: DEDICATED PROJECT CASE STUDY PAGE (SPA ROUTE: #project/<slug>)    -->
   <!-- ========================================================================= -->
-  <section id="project-detail-view" class="relative z-10 hidden min-h-[100dvh] pt-24 pb-16 lg:pt-28">
+  <section id="project-detail-view" hidden aria-hidden="true" class="relative z-10 hidden min-h-[100dvh] pt-24 pb-16 lg:pt-28">
     <div class="studio-container">
 
       <!-- Top Back & Breadcrumb Bar -->
@@ -1962,8 +1968,14 @@
       currentProjectSlug = slug;
       currentMediaFilter = 'all';
 
-      document.getElementById('home-view').classList.add('hidden');
+      const homeView = document.getElementById('home-view');
+      homeView.hidden = true;
+      homeView.setAttribute('aria-hidden', 'true');
+      homeView.inert = true;
       const detailView = document.getElementById('project-detail-view');
+      detailView.hidden = false;
+      detailView.setAttribute('aria-hidden', 'false');
+      detailView.inert = false;
       detailView.classList.remove('hidden');
 
       if (pushHash) {
@@ -2058,8 +2070,17 @@
         document.body.style.overflow = '';
       }
 
-      document.getElementById('project-detail-view').classList.add('hidden');
-      document.getElementById('home-view').classList.remove('hidden');
+      const detailView = document.getElementById('project-detail-view');
+      detailView.hidden = true;
+      detailView.setAttribute('aria-hidden', 'true');
+      detailView.inert = true;
+      detailView.classList.add('hidden');
+
+      const homeView = document.getElementById('home-view');
+      homeView.hidden = false;
+      homeView.setAttribute('aria-hidden', 'false');
+      homeView.inert = false;
+      homeView.classList.remove('hidden');
 
       const targetEl = showPortfolioSection(sectionId);
       sectionId = targetEl ? targetEl.id : 'home';
@@ -2166,8 +2187,16 @@
           return;
         }
       }
-      document.getElementById('project-detail-view').classList.add('hidden');
-      document.getElementById('home-view').classList.remove('hidden');
+      const detailView = document.getElementById('project-detail-view');
+      detailView.hidden = true;
+      detailView.setAttribute('aria-hidden', 'true');
+      detailView.inert = true;
+      detailView.classList.add('hidden');
+      const homeView = document.getElementById('home-view');
+      homeView.hidden = false;
+      homeView.setAttribute('aria-hidden', 'false');
+      homeView.inert = false;
+      homeView.classList.remove('hidden');
       const requestedSection = hash.slice(1).trim() || 'home';
       navigateToHome(null, requestedSection, false);
     }
