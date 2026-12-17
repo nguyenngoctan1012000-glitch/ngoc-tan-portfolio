@@ -6,6 +6,13 @@
   <meta name="theme-color" content="#0B0D10" />
   <meta name="description" content="Nguyễn Ngọc Tân — Digital Marketing Executive & Content Creator." />
   <title>Nguyễn Ngọc Tân® — Digital Marketing Studio Portfolio</title>
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch (_) {}
+  </script>
 
   <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -461,6 +468,88 @@
       background: #C8FF32;
     }
 
+
+    /* Responsive layout refinements for phones and tablets. */
+    @media (max-width: 639px) {
+      .studio-container { padding-left: 0.875rem; padding-right: 0.875rem; }
+      #home-view > section:not([hidden]) { flex-grow: 0; justify-content: flex-start; }
+      header .studio-container { padding-left: 0.5rem; padding-right: 0.5rem; }
+      header nav { gap: 0.35rem; padding-left: 0.65rem; padding-right: 0.65rem; }
+      header nav > a:first-child { gap: 0.4rem; font-size: 0.76rem; white-space: nowrap; }
+      header nav > div:last-child { gap: 0.35rem; }
+      #header-contact-link {
+        padding-left: 0.65rem; padding-right: 0.65rem; font-size: 0.6rem;
+        letter-spacing: 0.015em; white-space: nowrap;
+      }
+      #theme-toggle, #mobile-menu-btn {
+        width: 2.4rem; height: 2.4rem; min-height: 2.4rem; flex: 0 0 auto;
+      }
+      #home > .studio-container > .bento-card { padding: 1rem; border-radius: 1.4rem; }
+      .hero-display-title { font-size: clamp(2.35rem, 11vw, 3.25rem); }
+      #profile-kicker { font-size: 0.58rem; letter-spacing: 0.08em; }
+      #hero-about-card { padding: 1rem; border-radius: 1.25rem; }
+      .hero-profile-photo-frame { width: 5.25rem; height: 7rem; border-radius: 0.85rem; }
+      #mobile-drawer { padding: 0.85rem; }
+      #mobile-drawer > div:last-child { grid-template-columns: minmax(0, 1fr); }
+      #mobile-drawer a { min-height: 44px; }
+      #project-detail-view { padding-top: 5.75rem; padding-bottom: 2.5rem; }
+      #media-lightbox { padding: 0.65rem; }
+      #media-lightbox > div { max-height: 96dvh; border-radius: 1.2rem; }
+      #lb-media-container { padding: 0.75rem; }
+    }
+
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .studio-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+
+    @media (hover: none) {
+      .bento-hover-lift:hover { transform: none; }
+    }
+
+    /* Light mode is optional; the existing dark theme remains the default. */
+    html[data-theme="light"] body {
+      background-color: #F1F4F2 !important;
+      color: #182127;
+      background-image:
+        linear-gradient(to right, rgba(22, 34, 40, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 34, 40, 0.055) 1px, transparent 1px);
+    }
+    html[data-theme="light"] .bento-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(244,247,246,0.98));
+      border-color: rgba(24,36,43,0.12);
+      color: #182127;
+      box-shadow: 0 16px 38px -28px rgba(20,32,38,0.4);
+    }
+    html[data-theme="light"] [class*="bg-obsidian"],
+    html[data-theme="light"] [class*="bg-surface"],
+    html[data-theme="light"] [class*="bg-[#12161C]"],
+    html[data-theme="light"] [class*="bg-[#0E1217]"],
+    html[data-theme="light"] [class*="bg-[#080A0C]"] {
+      background-color: #FFFFFF !important;
+    }
+    html[data-theme="light"] [class*="bg-[#171D18]"] { background-color: #F0F5E5 !important; }
+    html[data-theme="light"] [class*="bg-white/"] { background-color: rgba(24,36,43,0.035) !important; }
+    html[data-theme="light"] [class*="border-white/"] { border-color: rgba(24,36,43,0.13) !important; }
+    html[data-theme="light"] .text-white,
+    html[data-theme="light"] .text-inkLight { color: #1A242B !important; }
+    html[data-theme="light"] [class~="text-white/40"] { color: rgba(26,36,43,0.48) !important; }
+    html[data-theme="light"] [class~="text-white/80"],
+    html[data-theme="light"] [class~="text-white/90"] { color: #3E4A51 !important; }
+    html[data-theme="light"] .text-mutedCool { color: #5C6870 !important; }
+    html[data-theme="light"] .text-limeAccent { color: #5A7900 !important; }
+    html[data-theme="light"] .text-cyanAccent { color: #087CA6 !important; }
+    html[data-theme="light"] .text-violetAccent { color: #7049B5 !important; }
+    html[data-theme="light"] #hero-about-card {
+      background: linear-gradient(145deg, #F9FBF6, #EFF4EC) !important;
+    }
+    html[data-theme="light"] #media-lightbox { color: #F3F5F7; }
+    html[data-theme="light"] #media-lightbox [class*="bg-obsidian"] { background-color: #0B0D10 !important; }
+    html[data-theme="light"] #media-lightbox [class*="bg-[#12161C]"] { background-color: #12161C !important; }
+    html[data-theme="light"] #media-lightbox .text-white { color: #F3F5F7 !important; }
+    html[data-theme="light"] #media-lightbox .text-mutedCool { color: #AAB3BC !important; }
+    html[data-theme="light"] ::-webkit-scrollbar-track { background: #E5EAE8; }
+    html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #AAB5B0; }
+
     @media (prefers-reduced-motion: reduce) {
       @keyframes reducedRouteFade {
         from { opacity: 0; }
@@ -523,14 +612,19 @@
         </div>
 
         <!-- Right Status + CTA + Mobile Hamburger -->
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
           <div class="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-mutedCool xl:flex">
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span>
             <span>AVAILABLE · HCMC</span>
           </div>
-          <a href="#contact" data-action="navigate" data-section="contact" class="touch-target inline-flex items-center rounded-full bg-limeAccent px-4 py-2 font-display text-xs font-bold tracking-wide text-obsidian shadow-[0_0_20px_-4px_rgba(200,255,50,0.45)] transition hover:brightness-110 active:scale-95 lg:px-5">
-            LET'S CONNECT ↗
+          <a id="header-contact-link" href="#contact" data-action="navigate" data-section="contact" class="touch-target inline-flex items-center rounded-full bg-limeAccent px-4 py-2 font-display text-xs font-bold tracking-wide text-obsidian shadow-[0_0_20px_-4px_rgba(200,255,50,0.45)] transition hover:brightness-110 active:scale-95 lg:px-5">
+            <span class="sm:hidden">KẾT NỐI ↗</span>
+            <span class="hidden sm:inline">LET'S CONNECT ↗</span>
           </a>
+          <button id="theme-toggle" type="button" data-action="toggle-theme" aria-label="Chuyển sang giao diện sáng" title="Chuyển sang giao diện sáng" class="touch-target flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:border-limeAccent/40 hover:bg-white/10">
+            <svg data-theme-icon="sun" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m14.3 14.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m14.3-14.3 1.42-1.42"/></svg>
+            <svg data-theme-icon="moon" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.5 8.5 0 1 0 20.5 15.4Z"/></svg>
+          </button>
           <button id="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-controls="mobile-drawer" aria-expanded="false" class="touch-target flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10 lg:hidden">
             <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
             <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -2646,11 +2740,28 @@
     const mobileDrawer = document.getElementById('mobile-drawer');
     const iconOpen = document.getElementById('icon-open');
     const iconClose = document.getElementById('icon-close');
+    const themeToggle = document.getElementById('theme-toggle');
+
+    function applyPortfolioTheme(theme, persist = false) {
+      const activeTheme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = activeTheme;
+      const nextTheme = activeTheme === 'dark' ? 'sáng' : 'tối';
+      themeToggle.setAttribute('aria-label', 'Chuyển sang giao diện ' + nextTheme);
+      themeToggle.setAttribute('title', 'Chuyển sang giao diện ' + nextTheme);
+      themeToggle.querySelector('[data-theme-icon="sun"]').classList.toggle('hidden', activeTheme !== 'dark');
+      themeToggle.querySelector('[data-theme-icon="moon"]').classList.toggle('hidden', activeTheme !== 'light');
+      if (persist) {
+        try { localStorage.setItem('portfolio-theme', activeTheme); } catch (_) {}
+      }
+    }
+
+    applyPortfolioTheme(document.documentElement.dataset.theme || 'dark');
 
     mobileBtn.addEventListener('click', () => {
       const isHidden = mobileDrawer.classList.toggle('hidden');
       iconOpen.classList.toggle('hidden', !isHidden);
       iconClose.classList.toggle('hidden', isHidden);
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
       document.body.style.overflow = isHidden ? '' : 'hidden';
     });
 
@@ -2853,7 +2964,16 @@
       const action = actionEl.dataset.action;
       if (action === 'navigate') {
         event.preventDefault();
+        if (!mobileDrawer.classList.contains('hidden')) {
+          mobileDrawer.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
         navigateToHome(null, actionEl.dataset.section || 'home');
+      } else if (action === 'toggle-theme') {
+        applyPortfolioTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true);
       } else if (action === 'toggle-all-journey') {
         toggleAllJourneyEntries();
       } else if (action === 'toggle-journey') {
