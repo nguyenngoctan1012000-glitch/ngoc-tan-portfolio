@@ -1,10 +1,4 @@
 media:
-  - name: gallery_images
-    label: Ảnh thư viện
-    input: assets/gallery/images
-    output: assets/gallery/images
-    categories: [image]
-    rename: safe
   - name: gallery_videos
     label: Video thư viện
     input: assets/gallery/videos
@@ -46,13 +40,8 @@ content:
       - name: about
         label: Một chút về tôi
         type: text
-      - name: avatar
-        label: Ảnh đại diện
-        type: image
-        options:
-          media: gallery_images
       - name: avatarUrl
-        label: Link ảnh đại diện Google Drive hoặc URL ảnh
+        label: Dán link ảnh đại diện Google Drive hoặc URL ảnh
         type: string
       - name: skills
         label: Kỹ năng (mỗi kỹ năng một dòng)
@@ -106,13 +95,8 @@ content:
     type: file
     path: data/projects/wan2care.json
     fields: &project_fields
-      - name: logo
-        label: Logo dự án
-        type: image
-        options:
-          media: gallery_images
       - name: logoUrl
-        label: Link logo Google Drive hoặc URL ảnh
+        label: Dán link logo Google Drive hoặc URL ảnh
         type: string
       - name: kpi1Label
         label: Chỉ số 1 — nhãn
@@ -196,21 +180,11 @@ content:
       - name: format
         label: Nhãn trên ảnh
         type: string
-      - name: src
-        label: Ảnh sản phẩm
-        type: image
-        options:
-          media: gallery_images
       - name: imageUrl
-        label: Link ảnh Google Drive hoặc URL ảnh
+        label: Dán link ảnh Google Drive hoặc URL ảnh
         type: string
-      - name: poster
-        label: Ảnh bìa video
-        type: image
-        options:
-          media: gallery_images
       - name: posterUrl
-        label: Link ảnh bìa Google Drive hoặc URL ảnh
+        label: Dán link ảnh bìa Google Drive hoặc URL ảnh
         type: string
       - name: videoUrl
         label: Link nền tảng hoặc video MP4 trực tiếp (YouTube, TikTok, Instagram, Vimeo, Facebook, Drive)
