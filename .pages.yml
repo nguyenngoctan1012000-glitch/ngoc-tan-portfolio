@@ -51,6 +51,9 @@ content:
         type: image
         options:
           media: gallery_images
+      - name: avatarUrl
+        label: Link ảnh đại diện Google Drive hoặc URL ảnh
+        type: string
       - name: skills
         label: Kỹ năng (mỗi kỹ năng một dòng)
         type: text
@@ -108,6 +111,9 @@ content:
         type: image
         options:
           media: gallery_images
+      - name: logoUrl
+        label: Link logo Google Drive hoặc URL ảnh
+        type: string
       - name: kpi1Label
         label: Chỉ số 1 — nhãn
         type: string
@@ -195,11 +201,17 @@ content:
         type: image
         options:
           media: gallery_images
+      - name: imageUrl
+        label: Link ảnh Google Drive hoặc URL ảnh
+        type: string
       - name: poster
         label: Ảnh bìa video
         type: image
         options:
           media: gallery_images
+      - name: posterUrl
+        label: Link ảnh bìa Google Drive hoặc URL ảnh
+        type: string
       - name: videoUrl
         label: Link nền tảng hoặc video MP4 trực tiếp (YouTube, TikTok, Instagram, Vimeo, Facebook, Drive)
         type: string
