@@ -35,7 +35,7 @@ content:
         label: Giới thiệu ngắn
         type: text
       - name: aboutTitle
-        label: Tiêu đề phần giới thiệu
+        label: 3. Tên nội dung phần giới thiệu
         type: string
       - name: about
         label: Một chút về tôi
@@ -84,7 +84,7 @@ content:
             - { value: plain, label: Số thường }
             - { value: dot, label: Có dấu phân cách hàng nghìn }
       - name: description
-        label: Mô tả chỉ số
+        label: 8. Mô tả (tuỳ chọn) chỉ số
         type: text
       - name: meter
         label: Độ dài thanh nhấn mạnh (0–100)
@@ -160,7 +160,7 @@ content:
     list: true
     fields: &gallery_fields
       - name: type
-        label: Loại nội dung
+        label: 1. Chọn loại nội dung
         type: select
         options:
           values:
@@ -169,7 +169,7 @@ content:
             - { value: youtube, label: Video YouTube }
             - { value: embed, label: Link nền tảng video }
       - name: aspect
-        label: Tỷ lệ khung
+        label: 2. Chọn tỷ lệ khung
         type: select
         options:
           values: ['4/3', '16/9', '9/16', '1/1']
@@ -178,19 +178,16 @@ content:
         type: string
         required: true
       - name: format
-        label: Nhãn trên ảnh
+        label: 4. Nhãn hiển thị (tuỳ chọn)
         type: string
       - name: imageUrl
-        label: Dán link ảnh Google Drive hoặc URL ảnh
-        type: string
-      - name: posterUrl
-        label: Dán link ảnh bìa Google Drive hoặc URL ảnh
+        label: 5. Link ảnh hoặc ảnh bìa Google Drive (tuỳ chọn)
         type: string
       - name: videoUrl
-        label: Link nền tảng hoặc video MP4 trực tiếp (YouTube, TikTok, Instagram, Vimeo, Facebook, Drive)
+        label: 6. Link video (tuỳ chọn)
         type: string
       - name: videoFile
-        label: Tệp video tải lên
+        label: 7. Tệp video MP4/WebM (tuỳ chọn)
         type: file
         options:
           media: gallery_videos
