@@ -2101,6 +2101,15 @@
       return scheme && !['http', 'https', 'blob'].includes(scheme[1].toLowerCase()) ? '' : raw;
     }
 
+    function normalizeImageUrl(value) {
+      const raw = String(value ?? '').trim();
+      if (!raw) return '';
+      const driveMatch = raw.match(/drive\.google\.com\/file\/d\/([^/]+)/i)
+        || raw.match(/[?&]id=([^&]+)/i);
+      if (driveMatch) return `https://drive.google.com/uc?export=view&id=${encodeURIComponent(driveMatch[1])}`;
+      return safeMediaUrl(raw);
+    }
+
     let currentProjectSlug = 'wan2care';
     let currentMediaFilter = 'all';
 
@@ -2276,7 +2285,7 @@
       logoFallback.textContent = logoInitials;
       logoImage.alt = project.title + ' logo';
       if (project.logo) {
-        logoImage.src = new URL(project.logo, window.location.href).href;
+        logoImage.src = normalizeImageUrl(project.logoUrl || project.logo);
       } else {
         logoImage.removeAttribute('src');
         logoImage.classList.add('hidden');
@@ -2617,7 +2626,7 @@
         if (typeof profile.avatar === 'string' && profile.avatar.trim()) {
           const avatar = document.getElementById('profile-avatar');
           if (avatar) {
-            avatar.src = new URL(profile.avatar.trim(), window.location.href).href;
+            avatar.src = normalizeImageUrl(profile.avatarUrl || profile.avatar);
             avatar.alt = 'Chân dung ' + ([profile.nameFirst, profile.nameSecond].filter(Boolean).join(' ') || 'Nguyễn Ngọc Tân');
             const frame = document.getElementById('hero-profile-photo-frame');
             if (frame) frame.setAttribute('aria-label', avatar.alt);
@@ -2765,7 +2774,7 @@
                 <span class="facebook-preview-hint mt-3 font-mono text-[10px] tracking-widest text-mutedCool">NHẤN ĐỂ XEM VIDEO</span>
               </div>
             </div>`
-          : `<img src="${escapeHtml(safeMediaUrl(thumbSrc))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/800x600/12161C/C8FF32?text=CREATIVE+ASSET'" class="h-full w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]" />`;
+          : `<img src="${escapeHtml(normalizeImageUrl(item.imageUrl || thumbSrc))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/800x600/12161C/C8FF32?text=CREATIVE+ASSET'" class="h-full w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]" />`;
 
         return `
           <article data-action="open-media" data-index="${item.originalIndex}" class="bento-card reveal in group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-[24px]">
@@ -2857,7 +2866,7 @@
         container.innerHTML = `<a class="rounded-full border border-limeAccent/40 px-5 py-3 text-sm font-bold text-limeAccent hover:bg-limeAccent hover:text-obsidian" href="${escapeHtml(safeMediaUrl(item.videoUrl))}" target="_blank" rel="noopener noreferrer">Mở video trên nền tảng ↗</a>`;
       } else {
         container.innerHTML = `
-          <img src="${escapeHtml(safeMediaUrl(item.src))}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/1000x750/12161C/C8FF32?text=CREATIVE+ASSET'" class="max-h-[70dvh] w-auto max-w-full rounded-2xl border border-white/10 object-contain shadow-2xl" />
+          <img src="${escapeHtml(normalizeImageUrl(item.imageUrl || item.src))}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/1000x750/12161C/C8FF32?text=CREATIVE+ASSET'" class="max-h-[70dvh] w-auto max-w-full rounded-2xl border border-white/10 object-contain shadow-2xl" />
         `;
       }
 
