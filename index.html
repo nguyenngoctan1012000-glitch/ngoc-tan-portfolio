@@ -2757,14 +2757,14 @@
         const isVideo = item.type === 'video' || item.type === 'youtube' || item.type === 'embed' || Boolean(embedInfo);
         let thumbSrc = item.src;
         if (item.type === 'video' || item.type === 'embed') {
-          thumbSrc = normalizeImageUrl(item.posterUrl || item.poster) || embedInfo?.thumbnail || 'https://placehold.co/800x600/12161C/C8FF32?text=VIDEO+PREVIEW';
+          thumbSrc = normalizeImageUrl(item.imageUrl || item.poster) || embedInfo?.thumbnail || 'https://placehold.co/800x600/12161C/C8FF32?text=VIDEO+PREVIEW';
         } else if (item.type === 'youtube') {
           const ytId = extractYouTubeId(item.videoUrl);
           thumbSrc = item.poster || embedInfo?.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'https://placehold.co/800x600/12161C/38BDF8?text=YOUTUBE+VIDEO');
         }
 
         const aspectClass = "aspect-video";
-        const needsFacebookPoster = embedInfo?.provider === 'facebook' && !(item.posterUrl || item.poster) && !embedInfo.thumbnail;
+        const needsFacebookPoster = embedInfo?.provider === 'facebook' && !item.imageUrl && !item.poster && !embedInfo.thumbnail;
         // Facebook's cross-origin player adds its own controls and blank space, so keep gallery cards static.
         const previewMarkup = needsFacebookPoster
           ? `<div class="facebook-preview absolute inset-0 grid place-items-center overflow-hidden bg-[#0B1118]">
@@ -2858,7 +2858,7 @@
         const videoMime = item.mimeType || (videoPath.endsWith('.webm') ? 'video/webm' : 'video/mp4');
         container.innerHTML = `
           <div style="${frameStyle}" class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
-            <video controls autoplay playsinline poster="${escapeHtml(normalizeImageUrl(item.posterUrl || item.poster))}" class="h-full w-full object-contain">
+            <video controls autoplay playsinline poster="${escapeHtml(normalizeImageUrl(item.imageUrl || item.poster))}" class="h-full w-full object-contain">
               <source src="${escapeHtml(safeMediaUrl(videoSrc))}" type="${escapeHtml(videoMime)}" />
               Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
             </video>
