@@ -174,7 +174,7 @@ content:
         options:
           values: ['4/3', '16/9', '9/16', '1/1']
       - name: title
-        label: Tiêu đề
+        label: 3. Tên nội dung
         type: string
         required: true
       - name: format
@@ -193,7 +193,7 @@ content:
           media: gallery_videos
           extensions: [mp4, webm]
       - name: desc
-        label: Mô tả
+        label: 8. Mô tả (tuỳ chọn)
         type: text
 
   - name: vietcanfresh_gallery
