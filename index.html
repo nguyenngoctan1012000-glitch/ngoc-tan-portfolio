@@ -1192,6 +1192,10 @@
                         <span>Phối hợp cùng đội ngũ Marketing theo dõi hiệu quả nội dung, từ đó đề xuất các giải pháp cải thiện mức độ tiếp cận và tương tác.</span>
                       </li>
                     </ul>
+                    <div id="fpt-seo-products" class="mt-5 hidden border-t border-white/10 pt-4">
+                      <div class="mb-3 font-mono text-[11px] font-bold uppercase tracking-wider text-cyanAccent">SẢN PHẨM SEO ĐÃ TRIỂN KHAI</div>
+                      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2594,6 +2598,30 @@
       }));
     }
 
+    async function loadManagedFptSeoContent() {
+      if (window.location.protocol === 'file:') return;
+      try {
+        const response = await fetch(new URL('./data/fpt-seo.json', window.location.href), { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const items = await response.json();
+        const section = document.getElementById('fpt-seo-products');
+        const grid = section?.querySelector('div.grid');
+        if (!section || !grid || !Array.isArray(items) || !items.length) return;
+        const validItems = items.filter(item => item && typeof item.title === 'string' && typeof item.url === 'string' && /^https?:\/\//i.test(item.url));
+        if (!validItems.length) return;
+        grid.innerHTML = validItems.map(item => `
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-cyanAccent/20 bg-[#0B1118] p-4 transition hover:-translate-y-0.5 hover:border-cyanAccent/60">
+            <div class="font-display text-sm font-bold text-white group-hover:text-cyanAccent">${escapeHtml(item.title)}</div>
+            <div class="mt-1.5 text-xs leading-relaxed text-mutedCool">${escapeHtml(item.description || 'Xem bài viết SEO trên website ↗')}</div>
+            <div class="mt-3 font-mono text-[10px] uppercase tracking-wider text-cyanAccent">MỞ BÀI VIẾT ↗</div>
+          </a>
+        `).join('');
+        section.classList.remove('hidden');
+      } catch (error) {
+        console.warn('Không tải được danh sách sản phẩm SEO FPT.', error);
+      }
+    }
+
     async function loadManagedProfileContent() {
       if (window.location.protocol === 'file:') return;
       try {
@@ -2702,7 +2730,7 @@
     // Fallback for Google Sites embeds when an anchor click is not delegated.
     window.addEventListener('hashchange', handleRouteFromHash);
     window.addEventListener('DOMContentLoaded', async () => {
-      await Promise.all([loadManagedProfileContent(), loadManagedGalleryContent(), loadManagedImpactContent(), loadManagedProjectContent()]);
+      await Promise.all([loadManagedProfileContent(), loadManagedGalleryContent(), loadManagedImpactContent(), loadManagedProjectContent(), loadManagedFptSeoContent()]);
       handleRouteFromHash();
       syncToggleAllJourneyButton();
     });
