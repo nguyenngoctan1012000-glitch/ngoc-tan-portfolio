@@ -12,5 +12,16 @@
   "interests": "Nghiên cứu, sáng tạo nội dung bằng AI; nghe truyện kinh dị và xem phim kinh dị, khoa học viễn tưởng.",
   "availability": "AVAILABLE",
   "location": "HCM",
-  "category": "DIGITAL MARKETING"
+  "category": "DIGITAL MARKETING",
+  "contactTitleFirst": "",
+  "contactTitleSecond": "",
+  "contactDescription": "",
+  "contactEmail": "",
+  "contactZalo": "",
+  "contactZaloUrl": "",
+  "contactAddress": "",
+  "contactLinkedin": "",
+  "contactLinkedinUrl": "",
+  "contactFacebook": "",
+  "contactFacebookUrl": ""
 }
