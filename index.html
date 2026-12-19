@@ -1192,15 +1192,9 @@
                         <span>Phối hợp cùng đội ngũ Marketing theo dõi hiệu quả nội dung, từ đó đề xuất các giải pháp cải thiện mức độ tiếp cận và tương tác.</span>
                       </li>
                     </ul>
-                    <div id="fpt-seo-products" class="mt-5 border-t border-white/10 pt-4">
-                      <div class="mb-3 font-mono text-[11px] font-bold uppercase tracking-wider text-cyanAccent">SẢN PHẨM SEO ĐÃ TRIỂN KHAI</div>
-                      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <p class="col-span-full rounded-xl border border-dashed border-cyanAccent/25 bg-cyanAccent/5 p-4 text-xs leading-relaxed text-mutedCool">Bạn có thể thêm tiêu đề và link bài viết SEO trong Pages CMS → Sản phẩm SEO — FPT Telecom. Các bài viết sẽ hiển thị tại đây.</p>
-                      </div>
-                    </div>
-                    <div class="mt-4 border-t border-white/10 pt-3.5">
-                      <a href="#fpt-seo-products" data-stop-propagation class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyanAccent transition hover:translate-x-1">
-                        <span>Xem sản phẩm SEO FPT Telecom</span>
+                    <div class="mt-5 border-t border-white/10 pt-3.5">
+                      <a href="#project/fptseo" data-stop-propagation class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyanAccent transition hover:translate-x-1">
+                        <span>Xem các bài SEO FPT đã viết</span>
                         <span>→</span>
                       </a>
                     </div>
@@ -1695,7 +1689,7 @@
           <a href="#project/wan2care" data-switch="wan2care" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">01</a>
           <a href="#project/vietcanfresh" data-switch="vietcanfresh" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">02</a>
           <a href="#project/cloudsgift" data-switch="cloudsgift" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">03</a>
-          <a href="#project/inspireclo" data-switch="inspireclo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">04</a>
+          <a href="#project/inspireclo" data-switch="inspireclo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">04</a>\n          <a href="#project/fptseo" data-switch="fptseo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">05</a>
         </div>
       </div>
 
@@ -1847,7 +1841,7 @@
 
   <!-- ==================== INTERACTIVE JAVASCRIPT & CV DATA ==================== -->
   <script id="portfolio-data-script">
-    const projectOrder = ['wan2care', 'vietcanfresh', 'cloudsgift', 'inspireclo'];
+    const projectOrder = ['wan2care', 'vietcanfresh', 'cloudsgift', 'inspireclo', 'fptseo'];
 
     let projectsDatabase = {
       wan2care: {
@@ -2098,6 +2092,30 @@
       }
     };
 
+      fptseo: {
+        slug: 'fptseo',
+        number: '05',
+        accent: 'cyanAccent',
+        badge: 'CASE STUDY / 05 · FPT TELECOM',
+        timeline: '04/2025 — 07/2025 · THỰC TẬP SINH SOCIAL MEDIA',
+        title: 'Các bài SEO FPT đã viết',
+        role: 'SEO Content & Digital Marketing',
+        tags: ['SEO Content', 'Keyword Research', 'On-page SEO', 'SEMrush', 'Google Keyword Planner'],
+        kpis: [
+          { label: 'NỘI DUNG', value: '20+ BÀI', sub: 'Bài viết chuẩn SEO đã xây dựng và tối ưu' },
+          { label: 'CÔNG CỤ', value: 'SEMrush', sub: 'Nghiên cứu từ khóa và phân tích nội dung' },
+          { label: 'TỐI ƯU', value: 'ON-PAGE', sub: 'Cấu trúc bài viết và khả năng chuyển đổi' },
+          { label: 'NỀN TẢNG', value: 'WEBSITE', sub: 'Các bài viết được gắn link từ website khác' }
+        ],
+        context: 'Tổng hợp các bài viết SEO được xây dựng và tối ưu trong thời gian thực tập tại FPT Telecom. Mỗi thẻ bên dưới dẫn đến bài viết gốc trên website được triển khai.',
+        solutions: [
+          'Nghiên cứu bộ từ khóa bằng SEMrush và Google Keyword Planner.',
+          'Xây dựng nội dung theo cấu trúc chuẩn SEO, tối ưu On-page và trải nghiệm đọc.',
+          'Tối ưu tiêu đề, mô tả, heading và lời kêu gọi hành động cho từng bài viết.'
+        ],
+        media: []
+      }
+
     function escapeHtml(value) {
       return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
     }
@@ -2287,7 +2305,7 @@
 
       const logoImage = document.getElementById('pd-logo');
       const logoFallback = document.getElementById('pd-logo-fallback');
-      const logoInitials = { wan2care: 'W2', vietcanfresh: 'VC', cloudsgift: 'CG', inspireclo: 'IC' }[slug] || project.title.split(/\\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
+      const logoInitials = { wan2care: 'W2', vietcanfresh: 'VC', cloudsgift: 'CG', inspireclo: 'IC', fptseo: 'FPT' }[slug] || project.title.split(/\\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
       logoImage.onload = () => {
         logoImage.classList.remove('hidden');
         logoImage.hidden = false;
@@ -2612,24 +2630,20 @@
         const response = await fetch(new URL('./data/fpt-seo.json', window.location.href), { cache: 'no-store' });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const items = await response.json();
-        const section = document.getElementById('fpt-seo-products');
-        const grid = section?.querySelector('div.grid');
-        if (!section || !grid || !Array.isArray(items) || !items.length) return;
+        if (!projectsDatabase.fptseo || !Array.isArray(items)) return;
         const validItems = items.filter(item => item && typeof item.title === 'string' && typeof item.url === 'string' && /^https?:\/\//i.test(item.url));
-        if (!validItems.length) return;
-        grid.innerHTML = validItems.map(item => `
-          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-cyanAccent/20 bg-[#0B1118] p-4 transition hover:-translate-y-0.5 hover:border-cyanAccent/60">
-            <div class="font-display text-sm font-bold text-white group-hover:text-cyanAccent">${escapeHtml(item.title)}</div>
-            <div class="mt-1.5 text-xs leading-relaxed text-mutedCool">${escapeHtml(item.description || 'Xem bài viết SEO trên website ↗')}</div>
-            <div class="mt-3 font-mono text-[10px] uppercase tracking-wider text-cyanAccent">MỞ BÀI VIẾT ↗</div>
-          </a>
-        `).join('');
-        section.classList.remove('hidden');
+        projectsDatabase.fptseo.media = validItems.map(item => ({
+          type: 'seo',
+          aspect: '16/9',
+          title: item.title.trim(),
+          format: 'SEO ARTICLE ↗',
+          videoUrl: item.url.trim(),
+          desc: typeof item.description === 'string' ? item.description.trim() : 'Mở bài viết SEO trên website gốc.'
+        }));
       } catch (error) {
-        console.warn('Không tải được danh sách sản phẩm SEO FPT.', error);
+        console.warn('Không tải được danh sách bài SEO FPT.', error);
       }
     }
-
     async function loadManagedProfileContent() {
       if (window.location.protocol === 'file:') return;
       try {
@@ -2843,7 +2857,8 @@
 
       grid.innerHTML = items.map(item => {
         const embedInfo = item.videoFile ? null : getVideoEmbedInfo(item.videoUrl);
-        const isVideo = item.type === 'video' || item.type === 'youtube' || item.type === 'embed' || Boolean(embedInfo);
+        const isSeo = item.type === 'seo';
+        const isVideo = !isSeo && (item.type === 'video' || item.type === 'youtube' || item.type === 'embed' || Boolean(embedInfo));
         let thumbSrc = item.src;
         if (item.type === 'video' || item.type === 'embed') {
           thumbSrc = normalizeImageUrl(item.imageUrl || item.poster) || embedInfo?.thumbnail || 'https://placehold.co/800x600/12161C/C8FF32?text=VIDEO+PREVIEW';
@@ -2856,7 +2871,21 @@
         const needsFacebookPoster = embedInfo?.provider === 'facebook' && !item.imageUrl && !item.poster && !embedInfo.thumbnail;
         // Facebook's cross-origin player adds its own controls and blank space, so keep gallery cards static.
         const imageSrc = normalizeImageUrl(item.imageUrl || thumbSrc);
-        const previewMarkup = needsFacebookPoster
+        const seoPreview = isSeo
+          ? `<div class="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#0B1118]">
+              <div class="absolute inset-0 bg-studio-grid opacity-50"></div>
+              <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-cyanAccent/15 blur-3xl"></div>
+              <div class="absolute -bottom-12 -left-8 h-48 w-48 rounded-full bg-limeAccent/10 blur-3xl"></div>
+              <div class="relative mx-auto flex max-w-[82%] flex-col items-center text-center">
+                <span class="rounded-full border border-cyanAccent/30 bg-black/30 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.22em] text-cyanAccent">FPT TELECOM · SEO</span>
+                <span class="mt-4 line-clamp-3 font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">${escapeHtml(item.title)}</span>
+                <span class="mt-3 font-mono text-[10px] tracking-widest text-mutedCool">NHẤN ĐỂ MỞ BÀI VIẾT ↗</span>
+              </div>
+            </div>`
+          : null;
+        const previewMarkup = isSeo
+          ? seoPreview
+          : needsFacebookPoster
           ? `<div class="facebook-preview absolute inset-0 grid place-items-center overflow-hidden bg-[#0B1118]">
               <div class="facebook-preview-grid absolute inset-0 bg-studio-grid opacity-60"></div>
               <div class="facebook-preview-cyan-glow absolute -left-12 -top-12 h-56 w-56 rounded-full bg-cyanAccent/15 blur-3xl"></div>
@@ -2958,6 +2987,8 @@
           </div>
         `;
         }
+      } else if (item.type === 'seo') {
+        container.innerHTML = `<a class="rounded-full border border-cyanAccent/40 px-5 py-3 text-sm font-bold text-cyanAccent hover:bg-cyanAccent hover:text-obsidian" href="${escapeHtml(safeMediaUrl(item.videoUrl))}" target="_blank" rel="noopener noreferrer">Mở bài viết SEO ↗</a>`;
       } else if (item.type === 'embed') {
         container.innerHTML = `<a class="rounded-full border border-limeAccent/40 px-5 py-3 text-sm font-bold text-limeAccent hover:bg-limeAccent hover:text-obsidian" href="${escapeHtml(safeMediaUrl(item.videoUrl))}" target="_blank" rel="noopener noreferrer">Mở video trên nền tảng ↗</a>`;
       } else {
