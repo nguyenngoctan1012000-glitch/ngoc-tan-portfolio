@@ -172,7 +172,7 @@ content:
         label: 2. Chọn tỷ lệ khung
         type: select
         options:
-          values: ['4/3', '16/9', '9/16', '1/1']
+          values: ['3/4', '4/3', '16/9', '9/16', '1/1']
       - name: title
         label: 3. Tên nội dung
         type: string
