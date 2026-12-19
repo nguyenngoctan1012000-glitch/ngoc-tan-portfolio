@@ -1689,7 +1689,8 @@
           <a href="#project/wan2care" data-switch="wan2care" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">01</a>
           <a href="#project/vietcanfresh" data-switch="vietcanfresh" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">02</a>
           <a href="#project/cloudsgift" data-switch="cloudsgift" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">03</a>
-          <a href="#project/inspireclo" data-switch="inspireclo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">04</a>\n          <a href="#project/fptseo" data-switch="fptseo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">05</a>
+          <a href="#project/inspireclo" data-switch="inspireclo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">04</a>
+          <a href="#project/fptseo" data-switch="fptseo" class="pd-switch touch-target rounded-xl border border-white/10 px-2.5 py-1 text-mutedCool transition hover:text-white">05</a>
         </div>
       </div>
 
@@ -2721,7 +2722,8 @@
         }
 
         const skillsElement = document.getElementById('profile-skills');
-        const skills = Array.isArray(profile.skills) ? profile.skills : String(profile.skills || '').split(/\r?\n/);
+        const skills = Array.isArray(profile.skills) ? profile.skills : String(profile.skills || '').split(/\r?
+/);
         if (skillsElement && skills.length) {
           const pillClass = skillsElement.firstElementChild?.className || 'rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white';
           skillsElement.replaceChildren(...skills.map(skill => {
