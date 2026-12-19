@@ -1750,12 +1750,12 @@
       <div id="pd-gallery-section" class="mt-10 scroll-mt-28">
         <div class="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-limeAccent">03 · CREATIVE GALLERY SHOWCASE</span>
+            <span id="pd-gallery-kicker" class="font-mono text-xs uppercase tracking-widest text-limeAccent">03 · CREATIVE GALLERY SHOWCASE</span>
             <h2 class="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-              SẢN PHẨM HÌNH ẢNH &amp; VIDEO<span class="text-limeAccent">.</span>
+              <span id="pd-gallery-title">SẢN PHẨM HÌNH ẢNH &amp; VIDEO</span><span class="text-limeAccent">.</span>
             </h2>
             <p class="mt-1.5 text-sm text-mutedCool">
-              Nhấp vào bất kỳ hình ảnh hoặc video nào để mở trình xem toàn màn hình.
+              <span id="pd-gallery-description">Nhấp vào bất kỳ hình ảnh hoặc video nào để mở trình xem toàn màn hình.</span>
             </p>
           </div>
 
@@ -1767,6 +1767,9 @@
               </button>
               <button type="button" data-action="filter-media" data-media-type="image" data-mfilter="image" class="pd-media-filter touch-target shrink-0 rounded-full border border-white/10 bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-mutedCool transition hover:border-white/30 hover:text-white">
                 Hình ảnh &amp; Banner
+              </button>
+              <button type="button" data-action="filter-media" data-media-type="seo" data-mfilter="seo" class="pd-media-filter touch-target shrink-0 rounded-full border border-white/10 bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-mutedCool transition hover:border-white/30 hover:text-white">
+                Các bài SEO
               </button>
               <button type="button" data-action="filter-media" data-media-type="video" data-mfilter="video" class="pd-media-filter touch-target shrink-0 rounded-full border border-white/10 bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-mutedCool transition hover:border-white/30 hover:text-white">
                 Video &amp; Reels
@@ -2096,7 +2099,7 @@
         accent: 'cyanAccent',
         badge: 'CASE STUDY / 05 · FPT TELECOM',
         timeline: '04/2025 — 07/2025 · THỰC TẬP SINH SOCIAL MEDIA',
-        title: 'Các bài SEO FPT đã viết',
+        title: 'FPT Telecom · Thực tập sinh Social Media',
         role: 'SEO Content & Digital Marketing',
         tags: ['SEO Content', 'Keyword Research', 'On-page SEO', 'SEMrush', 'Google Keyword Planner'],
         kpis: [
@@ -2301,6 +2304,11 @@
       document.getElementById('pd-timeline').textContent = project.timeline;
       document.getElementById('pd-title').innerHTML = `${escapeHtml(project.title)}<span class="text-limeAccent">.</span>`;
       document.getElementById('pd-role').textContent = project.role;
+
+      const isFptSeoProject = slug === 'fptseo';
+      document.getElementById('pd-gallery-kicker').textContent = isFptSeoProject ? '03 · SEO CONTENT SHOWCASE' : '03 · CREATIVE GALLERY SHOWCASE';
+      document.getElementById('pd-gallery-title').textContent = isFptSeoProject ? 'CÁC BÀI SEO ĐÃ VIẾT' : 'SẢN PHẨM HÌNH ẢNH & VIDEO';
+      document.getElementById('pd-gallery-description').textContent = isFptSeoProject ? 'Nhấp vào từng bài SEO để mở bài viết gốc trên website.' : 'Nhấp vào bất kỳ hình ảnh hoặc video nào để mở trình xem toàn màn hình.';
 
       const logoImage = document.getElementById('pd-logo');
       const logoFallback = document.getElementById('pd-logo-fallback');
@@ -2846,6 +2854,7 @@
         .filter(item => {
           if (filterType === 'all') return true;
           if (filterType === 'video') return item.type === 'video' || item.type === 'youtube' || item.type === 'embed' || Boolean(getVideoEmbedInfo(item.videoUrl));
+          if (filterType === 'seo') return item.type === 'seo';
           return item.type === filterType;
         });
 
