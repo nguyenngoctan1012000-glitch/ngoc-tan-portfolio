@@ -58,6 +58,39 @@ content:
       - name: category
         label: Nhóm chuyên môn
         type: string
+      - name: contactTitleFirst
+        label: Tiêu đề liên hệ — dòng 1
+        type: string
+      - name: contactTitleSecond
+        label: Tiêu đề liên hệ — dòng 2
+        type: string
+      - name: contactDescription
+        label: Mô tả phần liên hệ
+        type: text
+      - name: contactEmail
+        label: Email liên hệ
+        type: string
+      - name: contactZalo
+        label: Số Zalo hiển thị
+        type: string
+      - name: contactZaloUrl
+        label: Link Zalo
+        type: string
+      - name: contactAddress
+        label: Địa chỉ liên hệ
+        type: string
+      - name: contactLinkedin
+        label: LinkedIn hiển thị
+        type: string
+      - name: contactLinkedinUrl
+        label: Link LinkedIn
+        type: string
+      - name: contactFacebook
+        label: Facebook hiển thị
+        type: string
+      - name: contactFacebookUrl
+        label: Link Facebook
+        type: string
 
   - name: impact_metrics
     label: Số liệu tổng quan
