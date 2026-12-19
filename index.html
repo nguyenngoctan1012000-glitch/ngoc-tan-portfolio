@@ -2634,7 +2634,7 @@
         if (typeof profile.contactZaloUrl === 'string' && profile.contactZaloUrl.trim()) setHref('contact-zalo-link', profile.contactZaloUrl);
         if (typeof profile.contactZalo === 'string' && profile.contactZalo.trim()) {
           const copyZalo = document.getElementById('contact-copy-zalo');
-          if (copyZalo) copyZalo.dataset.copyValue = profile.contactZalo.replace(/\\D/g, '');
+          if (copyZalo) copyZalo.dataset.copyValue = profile.contactZalo.replace(/\D/g, '');
         }
         setHref('contact-linkedin-link', profile.contactLinkedinUrl);
         setHref('contact-facebook-link', profile.contactFacebookUrl);
