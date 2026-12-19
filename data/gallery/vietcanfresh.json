@@ -2,36 +2,29 @@
   {
     "type": "image",
     "aspect": "1/1",
-    "title": "Brand Post: Nguồn Thực Phẩm Tươi Sạch Mỗi Ngày",
-    "format": "SOCIAL VISUAL · 1080×1080",
-    "src": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80",
-    "desc": "Ấn phẩm truyền thông nhấn mạnh độ tươi ngon tự nhiên của nông sản & thực phẩm phân phối bởi VietCanFresh."
+    "title": "VIETCANFRESH – THÔNG BÁO PHỦ SÓNG HỆ THỐNG PHÂN PHỐI",
+    "format": "VIETCANFRESH",
+    "imageUrl": "https://drive.google.com/file/d/1RKUy-7CEgqa3dqORVZABBX_DW4WR8bps/view?usp=drive_link"
+  },
+  {
+    "type": "image",
+    "aspect": "3/4",
+    "title": "VIETCANFRESH - BỘ STANDEE TRƯNG BÀY TẠI ĐIỂM BÁN (POSM)",
+    "format": "VIETCANFRESH",
+    "imageUrl": "https://drive.google.com/file/d/1HFhGejLygg_WYwBFWVxcaBygsyJoZMqC/view?usp=drive_link"
+  },
+  {
+    "type": "image",
+    "aspect": "1/1",
+    "title": "VIETCANFRESH – CHƯƠNG TRÌNH KHUYẾN MÃI MUA 2 TẶNG 1",
+    "format": "VIETCANFRESH",
+    "imageUrl": "https://drive.google.com/file/d/19JpP_2XeWKOJT4kbq5pB9aDf0bg1u6SL/view?usp=drive_link"
   },
   {
     "type": "video",
-    "aspect": "16/9",
-    "title": "YouTube & Reels Promo: Fresh Harvest Week",
-    "format": "PROMO VIDEO · 16:9",
-    "poster": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80",
-    "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-fresh-vegetables-and-fruits-on-a-table-42935-large.mp4",
-    "desc": "Video giới thiệu danh mục thực phẩm tươi mới trong tuần kèm thông tin ưu đãi dành cho khách hàng gia đình.",
-    "videoFile": ""
-  },
-  {
-    "type": "image",
-    "aspect": "16/9",
-    "title": "YouTube Thumbnail: Bí Quyết Chọn Thực Phẩm Chuẩn Tươi",
-    "format": "YOUTUBE THUMBNAIL · 1280×720",
-    "src": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80",
-    "desc": "Thiết kế thumbnail nổi bật với bố cục rõ chữ, màu sắc tươi sáng giúp cải thiện tỷ lệ nhấp xem trên YouTube."
-  },
-  {
-    "type": "image",
-    "aspect": "16/9",
-    "title": "Campaign Banner: Ưu Đãi Cuối Tuần Cho Gia Đình",
-    "format": "PROMO BANNER · 1200×628",
-    "src": "https://images.unsplash.com/photo-1506617420156-8e4536971650?auto=format&fit=crop&w=1000&q=80",
-    "desc": "Banner chương trình khuyến mãi cuối tuần thu hút tương tác bình luận và inbox đặt hàng."
+    "aspect": "1/1",
+    "title": "VIETCAN FRESH – RA MẮT SẢN PHẨM TẠI NATIONS VAUGHAN",
+    "format": "VIETCANFRESH",
+    "imageUrl": "https://drive.google.com/file/d/1LfrAhj1RGEN46vJP9P-yaUKZbJD5sGEp/view?usp=drive_link"
   }
 ]
-
