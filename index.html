@@ -2737,6 +2737,32 @@
       return 'aspect-[4/3]';
     }
 
+    function applyMediaColor(image) {
+      const frame = image.closest('.media-color-bg');
+      if (!frame || !image.complete || !image.naturalWidth) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 8;
+        canvas.height = 8;
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        context.drawImage(image, 0, 0, 8, 8);
+        const pixels = context.getImageData(0, 0, 8, 8).data;
+        let red = 0;
+        let green = 0;
+        let blue = 0;
+        let count = 0;
+        for (let index = 0; index < pixels.length; index += 4) {
+          red += pixels[index];
+          green += pixels[index + 1];
+          blue += pixels[index + 2];
+          count += 1;
+        }
+        frame.style.backgroundColor = `rgb(${Math.round(red / count)}, ${Math.round(green / count)}, ${Math.round(blue / count)})`;
+      } catch {
+        frame.style.backgroundColor = '#12161C';
+      }
+    }
+
     function renderProjectGallery(project, filterType) {
       const grid = document.getElementById('pd-gallery-grid');
       const items = project.media
@@ -2777,7 +2803,9 @@
                 <span class="facebook-preview-hint mt-3 font-mono text-[10px] tracking-widest text-mutedCool">NHẤN ĐỂ XEM VIDEO</span>
               </div>
             </div>`
-          : `<img src="${escapeHtml(normalizeImageUrl(item.imageUrl || thumbSrc))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/800x600/12161C/C8FF32?text=CREATIVE+ASSET'" class="h-full w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]" />`;
+          : `<div class="media-color-bg absolute inset-0 flex items-center justify-center overflow-hidden bg-[#12161C]">
+              <img src="${escapeHtml(normalizeImageUrl(item.imageUrl || thumbSrc))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onload="applyMediaColor(this)" onerror="this.src='https://placehold.co/800x600/12161C/C8FF32?text=CREATIVE+ASSET'" class="relative z-10 h-full w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]" />
+            </div>`;
 
         return `
           <article data-action="open-media" data-index="${item.originalIndex}" class="bento-card reveal in group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-[24px]">
