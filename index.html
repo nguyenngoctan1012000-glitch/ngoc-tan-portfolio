@@ -2842,7 +2842,7 @@
               ${previewMarkup}
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12161C]/15 via-transparent to-black/10"></div>
 
-              <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-obsidian/85 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-white backdrop-blur-md">
+              <span class="absolute top-3 left-3 z-30 max-w-[calc(100%-1.5rem)] whitespace-nowrap rounded-full border border-white/15 bg-obsidian/90 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-white backdrop-blur-md">
                 ${escapeHtml(item.format || (isVideo ? 'VIDEO' : 'IMAGE'))}
               </span>
 
