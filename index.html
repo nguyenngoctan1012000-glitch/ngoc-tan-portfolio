@@ -2722,8 +2722,7 @@
         }
 
         const skillsElement = document.getElementById('profile-skills');
-        const skills = Array.isArray(profile.skills) ? profile.skills : String(profile.skills || '').split(/\r?
-/);
+        const skills = Array.isArray(profile.skills) ? profile.skills : String(profile.skills || '').split(/\r?\n/);
         if (skillsElement && skills.length) {
           const pillClass = skillsElement.firstElementChild?.className || 'rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white';
           skillsElement.replaceChildren(...skills.map(skill => {
