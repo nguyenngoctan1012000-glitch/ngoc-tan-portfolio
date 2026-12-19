@@ -1596,7 +1596,6 @@
           <div class="pointer-events-none absolute -right-16 -bottom-20 h-80 w-80 rounded-full bg-limeAccent/15 blur-[90px]"></div>
 
           <div class="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <!-- Left Callout -->
             <div class="lg:col-span-5">
               <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
                 <span>07</span>
@@ -1605,50 +1604,48 @@
               </div>
 
               <h2 class="mt-3.5 font-display text-3xl font-extrabold leading-[1.0] tracking-tight text-white sm:text-5xl lg:text-[54px]">
-                LET'S<br />
-                <span class="text-limeAccent">CONNECT.</span>
+                <span id="contact-title-first">LET'S</span><br />
+                <span id="contact-title-second" class="text-limeAccent">CONNECT.</span>
               </h2>
 
-              <p class="mt-4 text-sm leading-relaxed text-mutedCool lg:text-[15px]">
+              <p id="contact-description" class="mt-4 text-sm leading-relaxed text-mutedCool lg:text-[15px]">
                 Tôi luôn sẵn sàng kết nối, lắng nghe và cùng bạn tạo nên những giá trị thực tế, bền vững. Rất mong có cơ hội đồng hành cùng doanh nghiệp.
               </p>
 
-              <!-- One-Click Copy Buttons -->
               <div class="mt-6 flex flex-wrap gap-2.5">
-                <button type="button" data-action="copy" data-copy-value="nguyenngoctan.1012000@gmail.com" data-copy-message="Đã sao chép Email!" class="touch-target inline-flex items-center gap-2 rounded-full bg-limeAccent px-5 py-2.5 font-display text-xs font-bold text-obsidian transition hover:brightness-110 active:scale-95 sm:text-sm">
+                <button id="contact-copy-email" type="button" data-action="copy" data-copy-value="nguyenngoctan.1012000@gmail.com" data-copy-message="Đã sao chép Email!" class="touch-target inline-flex items-center gap-2 rounded-full bg-limeAccent px-5 py-2.5 font-display text-xs font-bold text-obsidian transition hover:brightness-110 active:scale-95 sm:text-sm">
                   <span>📋 Sao chép Email</span>
                 </button>
-                <button type="button" data-action="copy" data-copy-value="0346067854" data-copy-message="Đã sao chép số Zalo!" class="touch-target inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 font-display text-xs font-bold text-white transition hover:border-limeAccent hover:text-limeAccent active:scale-95 sm:text-sm">
+                <button id="contact-copy-zalo" type="button" data-action="copy" data-copy-value="0346067854" data-copy-message="Đã sao chép số Zalo!" class="touch-target inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 font-display text-xs font-bold text-white transition hover:border-limeAccent hover:text-limeAccent active:scale-95 sm:text-sm">
                   <span>💬 Sao chép Zalo</span>
                 </button>
               </div>
             </div>
 
-            <!-- Right Direct Contact Cards -->
             <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7">
-              <a href="https://zalo.me/0346067854" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-limeAccent/50" style="--reveal-delay: 100ms;">
+              <a id="contact-zalo-link" href="https://zalo.me/0346067854" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-limeAccent/50" style="--reveal-delay: 100ms;">
                 <span class="font-mono text-[11px] uppercase tracking-widest text-limeAccent">ZALO</span>
-                <div class="mt-1.5 font-display text-base font-bold text-white group-hover:text-limeAccent lg:text-lg">0346 067 854 ↗</div>
+                <div id="contact-zalo" class="mt-1.5 font-display text-base font-bold text-white group-hover:text-limeAccent lg:text-lg">0346 067 854 ↗</div>
               </a>
 
-              <a href="mailto:nguyenngoctan.1012000@gmail.com" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-limeAccent/50" style="--reveal-delay: 170ms;">
+              <a id="contact-email-link" href="mailto:nguyenngoctan.1012000@gmail.com" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-limeAccent/50" style="--reveal-delay: 170ms;">
                 <span class="font-mono text-[11px] uppercase tracking-widest text-limeAccent">EMAIL</span>
-                <div class="mt-1.5 break-all font-display text-sm font-bold text-white group-hover:text-limeAccent lg:text-base">nguyenngoctan.1012000@gmail.com</div>
+                <div id="contact-email" class="mt-1.5 break-all font-display text-sm font-bold text-white group-hover:text-limeAccent lg:text-base">nguyenngoctan.1012000@gmail.com</div>
               </a>
 
               <div class="reveal rounded-2xl border border-white/10 bg-obsidian/75 p-5" style="--reveal-delay: 240ms;">
                 <span class="font-mono text-[11px] uppercase tracking-widest text-cyanAccent">LOCATION</span>
-                <div class="mt-1.5 font-display text-base font-bold text-white lg:text-lg">Quận Gò Vấp, TP. Hồ Chí Minh</div>
+                <div id="contact-address" class="mt-1.5 font-display text-base font-bold text-white lg:text-lg">Quận Gò Vấp, TP. Hồ Chí Minh</div>
               </div>
 
-              <a href="https://linkedin.com/in/nguyenngoctan" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-cyanAccent/50" style="--reveal-delay: 310ms;">
+              <a id="contact-linkedin-link" href="https://linkedin.com/in/nguyenngoctan" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-cyanAccent/50" style="--reveal-delay: 310ms;">
                 <span class="font-mono text-[11px] uppercase tracking-widest text-cyanAccent">LINKEDIN</span>
-                <div class="mt-1.5 font-display text-sm font-bold text-white group-hover:text-cyanAccent lg:text-base">linkedin.com/in/nguyenngoctan ↗</div>
+                <div id="contact-linkedin" class="mt-1.5 font-display text-sm font-bold text-white group-hover:text-cyanAccent lg:text-base">linkedin.com/in/nguyenngoctan ↗</div>
               </a>
 
-              <a href="https://www.facebook.com/nguyenngoctan05" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-violetAccent/50 sm:col-span-2" style="--reveal-delay: 380ms;">
+              <a id="contact-facebook-link" href="https://www.facebook.com/nguyenngoctan05" target="_blank" rel="noopener noreferrer" class="reveal group rounded-2xl border border-white/10 bg-obsidian/75 p-5 transition hover:border-violetAccent/50 sm:col-span-2" style="--reveal-delay: 380ms;">
                 <span class="font-mono text-[11px] uppercase tracking-widest text-violetAccent">FACEBOOK</span>
-                <div class="mt-1.5 font-display text-sm font-bold text-white group-hover:text-violetAccent lg:text-base">facebook.com/nguyenngoctan05 ↗</div>
+                <div id="contact-facebook" class="mt-1.5 font-display text-sm font-bold text-white group-hover:text-violetAccent lg:text-base">facebook.com/nguyenngoctan05 ↗</div>
               </a>
             </div>
           </div>
@@ -2615,6 +2612,32 @@
         setText('profile-availability', profile.availability);
         setText('profile-location', profile.location);
         setText('profile-category', profile.category);
+
+        setText('contact-title-first', profile.contactTitleFirst);
+        setText('contact-title-second', profile.contactTitleSecond);
+        setText('contact-description', profile.contactDescription);
+        setText('contact-email', profile.contactEmail);
+        setText('contact-zalo', profile.contactZalo);
+        setText('contact-address', profile.contactAddress);
+        setText('contact-linkedin', profile.contactLinkedin);
+        setText('contact-facebook', profile.contactFacebook);
+
+        const setHref = (id, value) => {
+          const element = document.getElementById(id);
+          if (element && typeof value === 'string' && value.trim()) element.href = value.trim();
+        };
+        if (typeof profile.contactEmail === 'string' && profile.contactEmail.trim()) {
+          setHref('contact-email-link', 'mailto:' + profile.contactEmail.trim());
+          const copyEmail = document.getElementById('contact-copy-email');
+          if (copyEmail) copyEmail.dataset.copyValue = profile.contactEmail.trim();
+        }
+        if (typeof profile.contactZaloUrl === 'string' && profile.contactZaloUrl.trim()) setHref('contact-zalo-link', profile.contactZaloUrl);
+        if (typeof profile.contactZalo === 'string' && profile.contactZalo.trim()) {
+          const copyZalo = document.getElementById('contact-copy-zalo');
+          if (copyZalo) copyZalo.dataset.copyValue = profile.contactZalo.replace(/\\D/g, '');
+        }
+        setHref('contact-linkedin-link', profile.contactLinkedinUrl);
+        setHref('contact-facebook-link', profile.contactFacebookUrl);
 
         const title = document.getElementById('profile-about-title');
         if (title && typeof profile.aboutTitle === 'string' && profile.aboutTitle.trim()) {
