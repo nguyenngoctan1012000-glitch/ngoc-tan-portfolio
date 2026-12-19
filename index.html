@@ -2191,10 +2191,14 @@
         }
 
         if (host === 'facebook.com' || host.endsWith('.facebook.com') || host === 'fb.watch') {
-          const isReel = /\/(reel|reels)\//i.test(path);
+          const isReel = /\/(reel|reels|share\/r)\//i.test(path);
+          // Facebook does not expose a stable public thumbnail URL like YouTube.
+          // Numeric Reel links can still use Facebook's public picture endpoint.
+          const facebookVideoId = path.match(/\/(?:reel|reels|videos)\/(\\d+)/i)?.[1] || null;
           return {
             provider: 'facebook',
             embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.href)}&show_text=0`,
+            thumbnail: facebookVideoId ? `https://graph.facebook.com/${facebookVideoId}/picture?type=large` : null,
             aspect: isReel ? '9/16' : '16/9'
           };
         }
