@@ -250,6 +250,24 @@ content:
     list: true
     fields: *gallery_fields
 
+  - name: fpt_seo_products
+    label: Sản phẩm SEO — FPT Telecom
+    type: file
+    path: data/fpt-seo.json
+    list: true
+    fields:
+      - name: title
+        label: Tên bài viết SEO
+        type: string
+        required: true
+      - name: url
+        label: Link bài viết từ website khác
+        type: string
+        required: true
+      - name: description
+        label: Mô tả ngắn
+        type: text
+
 settings:
   content:
     merge: true
