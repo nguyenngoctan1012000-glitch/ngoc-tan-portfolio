@@ -2194,7 +2194,7 @@
           const isReel = /\/(reel|reels|share\/r)\//i.test(path);
           // Facebook does not expose a stable public thumbnail URL like YouTube.
           // Numeric Reel links can still use Facebook's public picture endpoint.
-          const facebookVideoId = path.match(/\/(?:reel|reels|videos)\/(\\d+)/i)?.[1] || null;
+                    const facebookVideoId = path.match(/\/(?:reel|reels|videos)\/(\d+)/i)?.[1] || null;
           return {
             provider: 'facebook',
             embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.href)}&show_text=0`,
