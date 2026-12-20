@@ -186,6 +186,12 @@ content:
     path: data/projects/inspireclo.json
     fields: *project_fields
 
+  - name: fpt_telecom_project
+    label: Dự án — FPT Telecom
+    type: file
+    path: data/projects/fptseo.json
+    fields: *project_fields
+
   - name: wan2care_gallery
     label: Thư viện — Wan2Care
     type: file
