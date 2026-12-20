@@ -1713,7 +1713,7 @@
             </span>
             <span id="pd-timeline" class="font-mono text-xs text-mutedCool">04/09 — NAY · CÔNG TY TNHH SX-TM VIỆT PHÁT</span>
           </div>
-          <div id="pd-logo-wrap" class="ml-auto flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white p-1.5 shadow-lg" aria-label="Logo dự án">
+          <div id="pd-logo-wrap" class="ml-auto flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white p-1.5 shadow-lg" aria-label="Logo dự án">
             <img id="pd-logo" class="logo-fill hidden h-full w-full object-contain" alt="">
             <span id="pd-logo-fallback" class="font-display text-lg font-extrabold tracking-tight text-slate-900">W2</span>
           </div>
@@ -2146,7 +2146,7 @@
         || raw.match(/drive\.google\.com\/open\?id=([^&]+)/i)
         || raw.match(/[?&]id=([^&]+)/i);
       if (driveMatch) {
-        return `https://lh3.googleusercontent.com/d/${encodeURIComponent(driveMatch[1])}=w2000`;
+        return `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveMatch[1])}&sz=w2000`;
       }
       return safeMediaUrl(raw);
     }
@@ -2334,7 +2334,7 @@
       };
       logoFallback.textContent = logoInitials;
       logoImage.alt = project.title + ' logo';
-      if (project.logo) {
+      if (project.logoUrl || project.logo) {
         logoImage.src = normalizeImageUrl(project.logoUrl || project.logo);
       } else {
         logoImage.removeAttribute('src');
