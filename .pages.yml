@@ -270,6 +270,9 @@ content:
         label: Link bài viết từ website khác
         type: string
         required: true
+      - name: imageUrl
+        label: Link ảnh đại diện Google Drive hoặc URL ảnh
+        type: string
       - name: description
         label: Mô tả ngắn
         type: text
