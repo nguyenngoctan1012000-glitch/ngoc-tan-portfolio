@@ -2654,6 +2654,7 @@
           title: item.title.trim(),
           format: 'SEO ARTICLE ↗',
           videoUrl: item.url.trim(),
+          imageUrl: typeof item.imageUrl === 'string' ? item.imageUrl.trim() : '',
           desc: typeof item.description === 'string' ? item.description.trim() : 'Mở bài viết SEO trên website gốc.'
         }));
       } catch (error) {
@@ -2888,8 +2889,19 @@
         const needsFacebookPoster = embedInfo?.provider === 'facebook' && !item.imageUrl && !item.poster && !embedInfo.thumbnail;
         // Facebook's cross-origin player adds its own controls and blank space, so keep gallery cards static.
         const imageSrc = normalizeImageUrl(item.imageUrl || thumbSrc);
+        const seoImageSrc = isSeo ? normalizeImageUrl(item.imageUrl) : '';
         const seoPreview = isSeo
-          ? `<div class="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#0B1118]">
+          ? seoImageSrc
+          ? `<div class="absolute inset-0 overflow-hidden bg-[#0B1118]">
+              <div aria-hidden="true" class="absolute inset-[-8%] scale-110 bg-cover bg-center opacity-75 blur-2xl" style="background-image:url(${escapeHtml(seoImageSrc)})"></div>
+              <img src="${escapeHtml(seoImageSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onload="applyMediaColor(this)" onerror="this.closest('.seo-image-preview').classList.add('seo-image-fallback')" class="seo-image-preview relative z-10 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-black/20 to-black/10"></div>
+              <div class="absolute inset-x-0 bottom-0 z-30 p-5">
+                <span class="rounded-full border border-cyanAccent/30 bg-black/45 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.22em] text-cyanAccent">FPT TELECOM · SEO</span>
+                <span class="mt-3 block line-clamp-2 font-display text-lg font-extrabold leading-tight text-white sm:text-xl">${escapeHtml(item.title)}</span>
+              </div>
+            </div>`
+          : `<div class="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#0B1118]">
               <div class="absolute inset-0 bg-studio-grid opacity-50"></div>
               <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-cyanAccent/15 blur-3xl"></div>
               <div class="absolute -bottom-12 -left-8 h-48 w-48 rounded-full bg-limeAccent/10 blur-3xl"></div>
