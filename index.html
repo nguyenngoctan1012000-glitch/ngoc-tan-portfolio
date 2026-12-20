@@ -2626,6 +2626,7 @@
           const project = projectsDatabase[slug];
           if (!project || !content || typeof content !== 'object') return;
           project.logo = typeof content.logo === 'string' ? content.logo.trim() : '';
+          project.logoUrl = typeof content.logoUrl === 'string' ? content.logoUrl.trim() : '';
           project.kpis = project.kpis.map((fallback, index) => {
             const number = index + 1;
             return {
