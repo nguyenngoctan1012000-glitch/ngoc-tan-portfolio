@@ -1,7 +1,7 @@
 [
   {
     "label": "GOOGLE SEARCH",
-    "value": "50",
+    "value": "20",
     "suffix": "+",
     "format": "plain",
     "description": "Từ khóa mục tiêu vào Top 10 Google sau 2 tháng vận hành tại Clouds Gift.",
@@ -9,7 +9,7 @@
   },
   {
     "label": "COMMUNITY GROWTH",
-    "value": "100000",
+    "value": "2000",
     "suffix": "+",
     "format": "dot",
     "description": "Followers tăng trưởng tự nhiên trên kênh TikTok & Facebook InspireClo.",
