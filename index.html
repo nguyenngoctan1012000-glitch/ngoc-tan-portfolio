@@ -626,6 +626,12 @@
       border-color: rgba(15, 23, 42, 0.16) !important;
       box-shadow: 0 22px 46px -22px rgba(15, 23, 42, 0.28), 0 4px 12px -4px rgba(15, 23, 42, 0.08) !important;
     }
+    html[data-theme="light"] .pd-switch[aria-current="page"] {
+      background-color: #B8F227 !important;
+      border-color: rgba(77, 110, 0, 0.35) !important;
+      color: #0F172A !important;
+      font-weight: 700 !important;
+    }
     html[data-theme="light"] #media-lightbox { color: #F3F5F7; }
     html[data-theme="light"] #media-lightbox [class*="bg-obsidian"] { background-color: #0B0D10 !important; }
     html[data-theme="light"] #media-lightbox [class*="bg-surface"],
@@ -1984,7 +1990,6 @@
     <div class="studio-container flex flex-col items-center justify-between gap-4 font-mono text-xs tracking-wider text-mutedCool sm:flex-row">
       <span>© 2026 NGUYỄN NGỌC TÂN®</span>
       <span>DIGITAL MARKETING · CONTENT · CREATIVE</span>
-      <a href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer" title="Đăng nhập Pages CMS bằng GitHub để quản trị nội dung" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">QUẢN TRỊ ↗</a>
       <a href="#home" data-action="navigate" data-section="home" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">BACK TO TOP ↑</a>
     </div>
   </footer>
@@ -2529,6 +2534,7 @@
 
       document.querySelectorAll('.pd-switch').forEach(btn => {
         const isCurrent = btn.getAttribute('data-switch') === slug;
+        btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
         btn.classList.toggle('border-limeAccent', isCurrent);
         btn.classList.toggle('bg-limeAccent', isCurrent);
         btn.classList.toggle('text-obsidian', isCurrent);
