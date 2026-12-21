@@ -1,13 +1,3 @@
-media:
-  - name: gallery_videos
-    label: Video thư viện
-    input: assets/gallery/videos
-    output: assets/gallery/videos
-    categories: [video]
-    extensions: [mp4, webm]
-    maxsize: 25MB
-    rename: safe
-
 content:
   - name: personal_profile
     label: Hồ sơ & ảnh đại diện
@@ -228,14 +218,8 @@ content:
       - name: videoUrl
         label: 6. Link video (tuỳ chọn)
         type: string
-      - name: videoFile
-        label: 7. Tệp video MP4/WebM (tuỳ chọn)
-        type: file
-        options:
-          media: gallery_videos
-          extensions: [mp4, webm]
       - name: desc
-        label: 8. Mô tả (tuỳ chọn)
+        label: 7. Mô tả (tuỳ chọn)
         type: text
 
   - name: vietcanfresh_gallery
