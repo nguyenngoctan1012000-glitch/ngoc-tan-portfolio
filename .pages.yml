@@ -43,6 +43,9 @@ content:
       - name: avatarUrl
         label: Dán link ảnh đại diện Google Drive hoặc URL ảnh
         type: string
+      - name: cvUrl
+        label: Dán link CV PDF (Google Drive hoặc URL PDF)
+        type: string
       - name: skills
         label: Kỹ năng (mỗi kỹ năng một dòng)
         type: text
