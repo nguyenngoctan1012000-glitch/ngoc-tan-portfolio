@@ -543,26 +543,42 @@
       background-color: #FFFFFF !important;
     }
     html[data-theme="light"] [class*="bg-[#171D18]"] { background-color: #F0F5E5 !important; }
-    html[data-theme="light"] [class*="bg-white/"] { background-color: rgba(24,36,43,0.035) !important; }
-    html[data-theme="light"] [class*="border-white/"] { border-color: rgba(24,36,43,0.13) !important; }
+    html[data-theme="light"] [class*="bg-white/"] { background-color: rgba(24,36,43,0.055) !important; }
+    html[data-theme="light"] [class*="border-white/"] { border-color: rgba(24,36,43,0.14) !important; }
     html[data-theme="light"] .text-white,
     html[data-theme="light"] .text-inkLight { color: #1A242B !important; }
-    html[data-theme="light"] [class~="text-white/40"] { color: rgba(26,36,43,0.48) !important; }
+    html[data-theme="light"] [class~="text-white/40"] { color: rgba(26,36,43,0.62) !important; }
     html[data-theme="light"] [class~="text-white/80"],
-    html[data-theme="light"] [class~="text-white/90"] { color: #3E4A51 !important; }
-    html[data-theme="light"] .text-mutedCool { color: #5C6870 !important; }
+    html[data-theme="light"] [class~="text-white/90"] { color: #3A474F !important; }
+    html[data-theme="light"] .text-mutedCool { color: #515E66 !important; }
     html[data-theme="light"] .text-limeAccent { color: #5A7900 !important; }
     html[data-theme="light"] .text-cyanAccent { color: #087CA6 !important; }
     html[data-theme="light"] .text-violetAccent { color: #7049B5 !important; }
+    html[data-theme="light"] #scroll-progress-bar {
+      background: linear-gradient(90deg, #5A7900, #087CA6, #7049B5) !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="light"] #toolkit h2 > span:first-child {
+      background-image: linear-gradient(to right, #4E6B00, #087CA6, #6D44B8) !important;
+    }
+    html[data-theme="light"] .kpi-meter-fill { box-shadow: none !important; }
+    html[data-theme="light"] .kpi-meter-fill.bg-limeAccent { background-color: #5A7900 !important; }
+    html[data-theme="light"] .kpi-meter-fill.bg-cyanAccent { background-color: #087CA6 !important; }
+    html[data-theme="light"] .kpi-meter-fill.bg-violetAccent { background-color: #7049B5 !important; }
+    html[data-theme="light"] a.bg-limeAccent,
+    html[data-theme="light"] button.bg-limeAccent {
+      box-shadow: 0 8px 20px -8px rgba(90, 121, 0, 0.35) !important;
+    }
     html[data-theme="light"] #hero-about-card {
       background: linear-gradient(145deg, #F9FBF6, #EFF4EC) !important;
     }
     html[data-theme="light"] #media-lightbox { color: #F3F5F7; }
     html[data-theme="light"] #media-lightbox [class*="bg-obsidian"] { background-color: #0B0D10 !important; }
+    html[data-theme="light"] #media-lightbox [class*="bg-surface"],
     html[data-theme="light"] #media-lightbox [class*="bg-[#12161C]"] { background-color: #12161C !important; }
     html[data-theme="light"] #media-lightbox .text-white { color: #F3F5F7 !important; }
     html[data-theme="light"] #media-lightbox .text-mutedCool { color: #AAB3BC !important; }
-    html[data-theme="light"] #media-lightbox #lb-desc { color: #46545C !important; opacity: 1 !important; }
+    html[data-theme="light"] #media-lightbox #lb-desc { color: #AAB3BC !important; opacity: 1 !important; }
     html[data-theme="light"] ::-webkit-scrollbar-track { background: #E5EAE8; }
     html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #AAB5B0; }
 
@@ -761,7 +777,7 @@
       <div id="mobile-drawer" class="mt-2 hidden overflow-hidden rounded-3xl border border-white/10 bg-[#12161C]/95 p-4 shadow-2xl backdrop-blur-2xl lg:hidden">
         <div class="mb-2.5 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-limeAccent">
           <span class="h-2 w-2 rounded-full bg-limeAccent"></span>
-          <span>AVAILABLE FOR OPPORTUNITIES · HCMC</span>
+          <span class="notranslate" translate="no">AVAILABLE FOR OPPORTUNITIES · HCMC</span>
         </div>
         <div class="notranslate mb-3 flex items-center gap-2" translate="no" aria-label="Chọn ngôn ngữ">
           <button type="button" data-action="set-lang" data-lang="vi" aria-pressed="true" class="mobile-lang-btn flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-xs font-semibold text-white transition hover:border-limeAccent/40">VI · Việt</button>
@@ -870,7 +886,7 @@
                   </div>
 
                   <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4 font-mono text-[10px] font-semibold tracking-wider text-white/80">
-                    <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#12161C]/80 px-3 py-1.5"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span><span id="profile-availability">AVAILABLE</span><span>·</span><span id="profile-location">HCMC</span></span>
+                    <span class="notranslate inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#12161C]/80 px-3 py-1.5" translate="no"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-limeAccent"></span><span id="profile-availability">AVAILABLE</span><span>·</span><span id="profile-location">HCMC</span></span>
                     <span id="profile-category" class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">DIGITAL MARKETING</span>
                   </div>
                 </div>
