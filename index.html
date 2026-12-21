@@ -2717,10 +2717,11 @@
           }
         }
 
-        if (typeof profile.avatar === 'string' && profile.avatar.trim()) {
+        const avatarSource = String(profile.avatarUrl || profile.avatar || '').trim();
+        if (avatarSource) {
           const avatar = document.getElementById('profile-avatar');
           if (avatar) {
-            avatar.src = normalizeImageUrl(profile.avatarUrl || profile.avatar, 600);
+            avatar.src = normalizeImageUrl(avatarSource, 600);
             avatar.alt = 'Chân dung ' + ([profile.nameFirst, profile.nameSecond].filter(Boolean).join(' ') || 'Nguyễn Ngọc Tân');
             const frame = document.getElementById('hero-profile-photo-frame');
             if (frame) frame.setAttribute('aria-label', avatar.alt);
