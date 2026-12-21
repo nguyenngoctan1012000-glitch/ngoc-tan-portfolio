@@ -523,17 +523,26 @@
 
     /* Light mode is optional; the existing dark theme remains the default. */
     html[data-theme="light"] body {
-      background-color: #F1F4F2 !important;
-      color: #182127;
+      background-color: #DDE4E8 !important;
+      color: #0F172A;
       background-image:
-        linear-gradient(to right, rgba(22, 34, 40, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(22, 34, 40, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgba(15, 23, 42, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+    }
+    html[data-theme="light"] header nav {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+      box-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.22), 0 2px 6px -1px rgba(15, 23, 42, 0.06) !important;
     }
     html[data-theme="light"] .bento-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(244,247,246,0.98));
-      border-color: rgba(24,36,43,0.12);
-      color: #182127;
-      box-shadow: 0 16px 38px -28px rgba(20,32,38,0.4);
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0F172A;
+      box-shadow: 0 20px 44px -24px rgba(15, 23, 42, 0.24), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .bento-card:hover {
+      border-color: rgba(15, 23, 42, 0.24);
+      box-shadow: 0 26px 52px -22px rgba(15, 23, 42, 0.30), 0 6px 16px -6px rgba(15, 23, 42, 0.10);
     }
     html[data-theme="light"] [class*="bg-obsidian"],
     html[data-theme="light"] [class*="bg-surface"],
@@ -542,35 +551,76 @@
     html[data-theme="light"] [class*="bg-[#080A0C]"] {
       background-color: #FFFFFF !important;
     }
-    html[data-theme="light"] [class*="bg-[#171D18]"] { background-color: #F0F5E5 !important; }
-    html[data-theme="light"] [class*="bg-white/"] { background-color: rgba(24,36,43,0.055) !important; }
-    html[data-theme="light"] [class*="border-white/"] { border-color: rgba(24,36,43,0.14) !important; }
+    /* Give nested sub-cards inside white bento cards crisp contrast so they never merge */
+    html[data-theme="light"] .bento-card [class*="bg-obsidian/"],
+    html[data-theme="light"] .bento-card [class*="bg-[#12161C]/"] {
+      background-color: #F2F6F8 !important;
+      border-color: rgba(15, 23, 42, 0.13) !important;
+    }
+    html[data-theme="light"] [class*="bg-[#171D18]"] {
+      background-color: #EBF5D6 !important;
+      border-color: rgba(77, 110, 0, 0.28) !important;
+    }
+    html[data-theme="light"] [class*="bg-white/"] { background-color: #EEF2F6 !important; }
+    html[data-theme="light"] [class*="border-white/"] { border-color: rgba(15, 23, 42, 0.15) !important; }
     html[data-theme="light"] .text-white,
-    html[data-theme="light"] .text-inkLight { color: #1A242B !important; }
-    html[data-theme="light"] [class~="text-white/40"] { color: rgba(26,36,43,0.62) !important; }
+    html[data-theme="light"] .text-inkLight { color: #0F172A !important; }
+    html[data-theme="light"] [class~="text-white/40"] { color: rgba(15, 23, 42, 0.68) !important; }
     html[data-theme="light"] [class~="text-white/80"],
-    html[data-theme="light"] [class~="text-white/90"] { color: #3A474F !important; }
-    html[data-theme="light"] .text-mutedCool { color: #515E66 !important; }
-    html[data-theme="light"] .text-limeAccent { color: #5A7900 !important; }
-    html[data-theme="light"] .text-cyanAccent { color: #087CA6 !important; }
-    html[data-theme="light"] .text-violetAccent { color: #7049B5 !important; }
+    html[data-theme="light"] [class~="text-white/90"] { color: #1E293B !important; }
+    html[data-theme="light"] .text-mutedCool { color: #475569 !important; }
+    html[data-theme="light"] .text-limeAccent { color: #4D6E00 !important; }
+    html[data-theme="light"] .text-cyanAccent { color: #0369A1 !important; }
+    html[data-theme="light"] .text-violetAccent { color: #6D28D9 !important; }
+    /* Keep gallery media frames rich & sharp instead of washing out over white */
+    html[data-theme="light"] .media-color-bg {
+      background-color: #161E24 !important;
+    }
+    html[data-theme="light"] article[data-action="open-media"] > div:first-child {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+      background-color: #161E24 !important;
+    }
+    html[data-theme="light"] article[data-action="open-media"] [class*="bg-black/"] .text-cyanAccent,
+    html[data-theme="light"] article[data-action="open-media"] .bg-black\/45.text-cyanAccent,
+    html[data-theme="light"] article[data-action="open-media"] .bg-black\/30.text-cyanAccent {
+      color: #67E8F9 !important;
+    }
+    html[data-theme="light"] article[data-action="open-media"] .bg-\[\#0B1118\] .text-white {
+      color: #F8FAFC !important;
+    }
+    html[data-theme="light"] article[data-action="open-media"] .bg-\[\#0B1118\] .text-mutedCool {
+      color: #CBD5E1 !important;
+    }
+    html[data-theme="light"] article[data-action="open-media"] > div:first-child > span:first-of-type {
+      background-color: rgba(15, 23, 42, 0.86) !important;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.22) !important;
+    }
+    html[data-theme="light"] .hero-profile-photo-frame {
+      border-color: rgba(15, 23, 42, 0.18) !important;
+      box-shadow: 0 0 0 3px #FFFFFF, 0 14px 28px -10px rgba(15, 23, 42, 0.36) !important;
+    }
     html[data-theme="light"] #scroll-progress-bar {
-      background: linear-gradient(90deg, #5A7900, #087CA6, #7049B5) !important;
+      background: linear-gradient(90deg, #4D6E00, #0369A1, #6D28D9) !important;
       box-shadow: none !important;
     }
     html[data-theme="light"] #toolkit h2 > span:first-child {
-      background-image: linear-gradient(to right, #4E6B00, #087CA6, #6D44B8) !important;
+      background-image: linear-gradient(to right, #4D6E00, #0369A1, #6D28D9) !important;
     }
     html[data-theme="light"] .kpi-meter-fill { box-shadow: none !important; }
-    html[data-theme="light"] .kpi-meter-fill.bg-limeAccent { background-color: #5A7900 !important; }
-    html[data-theme="light"] .kpi-meter-fill.bg-cyanAccent { background-color: #087CA6 !important; }
-    html[data-theme="light"] .kpi-meter-fill.bg-violetAccent { background-color: #7049B5 !important; }
+    html[data-theme="light"] .kpi-meter-fill.bg-limeAccent { background-color: #4D6E00 !important; }
+    html[data-theme="light"] .kpi-meter-fill.bg-cyanAccent { background-color: #0369A1 !important; }
+    html[data-theme="light"] .kpi-meter-fill.bg-violetAccent { background-color: #6D28D9 !important; }
     html[data-theme="light"] a.bg-limeAccent,
     html[data-theme="light"] button.bg-limeAccent {
-      box-shadow: 0 8px 20px -8px rgba(90, 121, 0, 0.35) !important;
+      background-color: #B8F227 !important;
+      border: 1px solid rgba(77, 110, 0, 0.28) !important;
+      box-shadow: 0 10px 22px -10px rgba(77, 110, 0, 0.42), 0 2px 6px rgba(15, 23, 42, 0.08) !important;
     }
     html[data-theme="light"] #hero-about-card {
-      background: linear-gradient(145deg, #F9FBF6, #EFF4EC) !important;
+      background: linear-gradient(155deg, #F3F7F5 0%, #FFFFFF 100%) !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+      box-shadow: 0 22px 46px -22px rgba(15, 23, 42, 0.28), 0 4px 12px -4px rgba(15, 23, 42, 0.08) !important;
     }
     html[data-theme="light"] #media-lightbox { color: #F3F5F7; }
     html[data-theme="light"] #media-lightbox [class*="bg-obsidian"] { background-color: #0B0D10 !important; }
@@ -579,10 +629,10 @@
     html[data-theme="light"] #media-lightbox .text-white { color: #F3F5F7 !important; }
     html[data-theme="light"] #media-lightbox .text-mutedCool { color: #AAB3BC !important; }
     html[data-theme="light"] #media-lightbox #lb-desc { color: #AAB3BC !important; opacity: 1 !important; }
-    html[data-theme="light"] ::-webkit-scrollbar-track { background: #E5EAE8; }
-    html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #AAB5B0; }
+    html[data-theme="light"] ::-webkit-scrollbar-track { background: #D2DCE2; }
+    html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #8A99A4; }
 
-    html[data-theme="light"] .gallery-description { color: #46545C !important; opacity: 1 !important; }
+    html[data-theme="light"] .gallery-description { color: #334155 !important; opacity: 1 !important; }
     #portfolio-marquee:hover .animate-marquee-slow { animation-play-state: paused; }
     html[data-theme="light"] .facebook-preview {
       background: linear-gradient(135deg, #EAF3F4 0%, #EEF4E7 100%) !important;
