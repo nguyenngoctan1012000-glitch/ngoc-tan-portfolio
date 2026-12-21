@@ -572,6 +572,10 @@
     html[data-theme="light"] .text-limeAccent { color: #4D6E00 !important; }
     html[data-theme="light"] .text-cyanAccent { color: #0369A1 !important; }
     html[data-theme="light"] .text-violetAccent { color: #6D28D9 !important; }
+    html[data-theme="light"] #profile-cv-link {
+      background-color: rgba(3, 105, 161, 0.10) !important;
+      border-color: rgba(3, 105, 161, 0.35) !important;
+    }
     /* Keep gallery media frames rich & sharp instead of washing out over white */
     html[data-theme="light"] .media-color-bg {
       background-color: #161E24 !important;
@@ -896,6 +900,10 @@
                 <a href="#about" data-action="navigate" data-section="about" class="touch-target group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-white transition duration-300 hover:-translate-y-0.5 hover:border-limeAccent/45 hover:bg-white/[0.07] active:scale-95 sm:text-sm">
                   <span>GIỚI THIỆU</span>
                   <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+                </a>
+                <a id="profile-cv-link" href="#" target="_blank" rel="noopener noreferrer" class="touch-target group hidden inline-flex items-center gap-2.5 rounded-full border border-cyanAccent/35 bg-cyanAccent/10 px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-cyanAccent transition duration-300 hover:-translate-y-0.5 hover:border-cyanAccent/70 hover:bg-cyanAccent/20 active:scale-95 sm:text-sm">
+                  <span>XEM CV</span>
+                  <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </a>
               </div>
             </div>
@@ -2842,6 +2850,24 @@
         setText('profile-availability', profile.availability);
         setText('profile-location', profile.location);
         setText('profile-category', profile.category);
+
+        const cvLink = document.getElementById('profile-cv-link');
+        if (cvLink) {
+          const rawCv = typeof profile.cvUrl === 'string' ? profile.cvUrl.trim() : '';
+          const driveCvMatch = rawCv.match(/drive\.google\.com\/file\/d\/([^/]+)/i)
+            || rawCv.match(/drive\.google\.com\/open\?id=([^&]+)/i)
+            || rawCv.match(/[?&]id=([^&]+)/i);
+          const safeCvUrl = driveCvMatch
+            ? `https://drive.google.com/file/d/${encodeURIComponent(driveCvMatch[1])}/view`
+            : (/^https?:\/\//i.test(rawCv) ? rawCv : '');
+          if (safeCvUrl) {
+            cvLink.href = safeCvUrl;
+            cvLink.classList.remove('hidden');
+          } else {
+            cvLink.classList.add('hidden');
+            cvLink.removeAttribute('href');
+          }
+        }
 
         setText('contact-title-first', profile.contactTitleFirst);
         setText('contact-title-second', profile.contactTitleSecond);
