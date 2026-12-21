@@ -1791,7 +1791,7 @@
       <div class="mt-12 grid grid-cols-1 gap-4 border-t border-white/10 pt-7 sm:grid-cols-2">
         <button id="pd-prev-btn" type="button" class="bento-card touch-target group flex items-center justify-between rounded-2xl p-5 text-left">
           <div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-mutedCool">← DỰ ÁN TRƯỚC</span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-mutedCool">DỰ ÁN TRƯỚC</span>
             <div id="pd-prev-title" class="mt-1 font-display text-lg font-bold text-white group-hover:text-limeAccent">InspireClo</div>
           </div>
           <span class="font-mono text-lg text-limeAccent">←</span>
@@ -1800,7 +1800,7 @@
         <button id="pd-next-btn" type="button" class="bento-card touch-target group flex items-center justify-between rounded-2xl p-5 text-right">
           <span class="font-mono text-lg text-limeAccent">→</span>
           <div>
-            <span class="font-mono text-[11px] uppercase tracking-widest text-mutedCool">DỰ ÁN TIẾP THEO →</span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-mutedCool">DỰ ÁN TIẾP THEO</span>
             <div id="pd-next-title" class="mt-1 font-display text-lg font-bold text-white group-hover:text-limeAccent">VietCanFresh Canada</div>
           </div>
         </button>
@@ -2135,14 +2135,14 @@
       return scheme && !['http', 'https', 'blob'].includes(scheme[1].toLowerCase()) ? '' : raw;
     }
 
-    function normalizeImageUrl(value) {
+    function normalizeImageUrl(value, width = 2000) {
       const raw = String(value ?? '').trim();
       if (!raw) return '';
       const driveMatch = raw.match(/drive\.google\.com\/file\/d\/([^/]+)/i)
         || raw.match(/drive\.google\.com\/open\?id=([^&]+)/i)
         || raw.match(/[?&]id=([^&]+)/i);
       if (driveMatch) {
-        return `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveMatch[1])}&sz=w2000`;
+        return `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveMatch[1])}&sz=w${width}`;
       }
       return safeMediaUrl(raw);
     }
@@ -2331,7 +2331,7 @@
       logoFallback.textContent = logoInitials;
       logoImage.alt = project.title + ' logo';
       if (project.logoUrl || project.logo) {
-        logoImage.src = normalizeImageUrl(project.logoUrl || project.logo);
+        logoImage.src = normalizeImageUrl(project.logoUrl || project.logo, 400);
       } else {
         logoImage.removeAttribute('src');
         logoImage.classList.add('hidden');
@@ -2720,7 +2720,7 @@
         if (typeof profile.avatar === 'string' && profile.avatar.trim()) {
           const avatar = document.getElementById('profile-avatar');
           if (avatar) {
-            avatar.src = normalizeImageUrl(profile.avatarUrl || profile.avatar);
+            avatar.src = normalizeImageUrl(profile.avatarUrl || profile.avatar, 600);
             avatar.alt = 'Chân dung ' + ([profile.nameFirst, profile.nameSecond].filter(Boolean).join(' ') || 'Nguyễn Ngọc Tân');
             const frame = document.getElementById('hero-profile-photo-frame');
             if (frame) frame.setAttribute('aria-label', avatar.alt);
@@ -2876,7 +2876,7 @@
         const isVideo = !isSeo && (item.type === 'video' || item.type === 'youtube' || item.type === 'embed' || Boolean(embedInfo));
         let thumbSrc = item.src;
         if (item.type === 'video' || item.type === 'embed') {
-          thumbSrc = normalizeImageUrl(item.imageUrl || item.poster) || embedInfo?.thumbnail || 'https://placehold.co/800x600/12161C/C8FF32?text=VIDEO+PREVIEW';
+          thumbSrc = normalizeImageUrl(item.imageUrl || item.poster, 800) || embedInfo?.thumbnail || 'https://placehold.co/800x600/12161C/C8FF32?text=VIDEO+PREVIEW';
         } else if (item.type === 'youtube') {
           const ytId = extractYouTubeId(item.videoUrl);
           thumbSrc = item.poster || embedInfo?.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : 'https://placehold.co/800x600/12161C/38BDF8?text=YOUTUBE+VIDEO');
@@ -2885,8 +2885,8 @@
         const aspectClass = "aspect-video";
         const needsFacebookPoster = embedInfo?.provider === 'facebook' && !item.imageUrl && !item.poster && !embedInfo.thumbnail;
         // Facebook's cross-origin player adds its own controls and blank space, so keep gallery cards static.
-        const imageSrc = normalizeImageUrl(item.imageUrl || thumbSrc);
-        const seoImageSrc = isSeo ? normalizeImageUrl(item.imageUrl) : '';
+        const imageSrc = normalizeImageUrl(item.imageUrl || thumbSrc, 800);
+        const seoImageSrc = isSeo ? normalizeImageUrl(item.imageUrl, 800) : '';
         const seoPreview = isSeo
           ? seoImageSrc
           ? `<div class="absolute inset-0 overflow-hidden bg-[#0B1118]">
