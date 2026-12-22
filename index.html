@@ -2435,9 +2435,9 @@
             <div id="pd-tags" class="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2"></div>
           </div>
 
-          <div id="pd-logo-wrap" class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white p-1.5 shadow-lg sm:h-24 sm:w-24 sm:rounded-2xl sm:p-2" aria-label="Logo dự án">
+          <div id="pd-logo-wrap" class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white p-0 shadow-xl sm:h-28 sm:w-28" aria-label="Logo dự án">
             <img id="pd-logo" class="logo-fill hidden h-full w-full object-contain" alt="">
-            <span id="pd-logo-fallback" class="font-display text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">W2</span>
+            <span id="pd-logo-fallback" class="font-display text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">W2</span>
           </div>
         </div>
 
@@ -3019,12 +3019,20 @@
           ? (slug === 'fptseo' ? `${mediaCount} BÀI VIẾT SEO` : `${mediaCount} SẢN PHẨM`)
           : '';
 
-        const logoSrc = normalizeImageUrl(project.logoUrl || project.logo, 240);
+        const logoFitMap = {
+          wan2care: 'h-full w-full object-contain scale-[1.22]',
+          vietcanfresh: 'h-full w-full object-cover scale-[1.06]',
+          fptseo: 'h-full w-full object-contain p-1.5 scale-[1.08]',
+          cloudsgift: 'h-full w-full object-cover scale-[1.06]',
+          inspireclo: 'h-full w-full object-contain scale-[1.2]'
+        };
+        const logoFitClass = logoFitMap[slug] || 'h-full w-full object-contain p-1';
+        const logoSrc = normalizeImageUrl(project.logoUrl || project.logo, 400);
         const initials = initialsMap[slug] || project.title.slice(0, 2).toUpperCase();
         const logoMarkup = logoSrc
-          ? `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(project.title)} logo" loading="lazy" decoding="async" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="h-full w-full object-contain" />
-             <span class="hidden font-display text-xs font-extrabold tracking-tight text-slate-900">${escapeHtml(initials)}</span>`
-          : `<span class="font-display text-xs font-extrabold tracking-tight text-slate-900">${escapeHtml(initials)}</span>`;
+          ? `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(project.title)} logo" loading="lazy" decoding="async" onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" class="${logoFitClass}" />
+             <span class="hidden font-display text-sm font-extrabold tracking-tight text-slate-900">${escapeHtml(initials)}</span>`
+          : `<span class="font-display text-sm font-extrabold tracking-tight text-slate-900">${escapeHtml(initials)}</span>`;
 
         const topKpis = (project.kpis || []).slice(0, 2);
         const topTags = (project.tags || []).slice(0, 3);
@@ -3034,14 +3042,14 @@
             <div class="pointer-events-none absolute -right-12 -top-12 hidden h-44 w-44 rounded-full ${theme.glow} opacity-60 blur-[75px] sm:block"></div>
 
             <div class="relative z-10">
-              <div class="flex items-start justify-between gap-2.5 sm:gap-3">
+              <div class="flex items-start justify-between gap-3">
                 <div class="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
                   <span class="inline-flex items-center rounded-full border ${theme.badge} px-2.5 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider sm:px-3 sm:py-1 sm:text-[10px]">
                     ${escapeHtml(project.badge)}
                   </span>
                   ${countLabel ? `<span class="inline-flex items-center rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[9.5px] font-medium text-white/85 sm:py-1 sm:text-[10px]">${escapeHtml(countLabel)}</span>` : ''}
                 </div>
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white p-1.5 shadow-md sm:h-11 sm:w-11">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white p-0 shadow-lg sm:h-16 sm:w-16">
                   ${logoMarkup}
                 </div>
               </div>
@@ -3255,6 +3263,14 @@
 
       const logoImage = document.getElementById('pd-logo');
       const logoFallback = document.getElementById('pd-logo-fallback');
+      const pdLogoFitMap = {
+        wan2care: 'logo-fill h-full w-full object-contain scale-[1.22]',
+        vietcanfresh: 'logo-fill h-full w-full object-cover scale-[1.06]',
+        fptseo: 'logo-fill h-full w-full object-contain p-2 scale-[1.08]',
+        cloudsgift: 'logo-fill h-full w-full object-cover scale-[1.06]',
+        inspireclo: 'logo-fill h-full w-full object-contain scale-[1.2]'
+      };
+      logoImage.className = (pdLogoFitMap[slug] || 'logo-fill h-full w-full object-contain p-1.5') + ' hidden';
       const logoInitials = { wan2care: 'W2', vietcanfresh: 'VC', cloudsgift: 'CG', inspireclo: 'IC', fptseo: 'FPT' }[slug] || project.title.split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
       logoImage.onload = () => {
         logoImage.classList.remove('hidden');
