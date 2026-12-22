@@ -2359,29 +2359,6 @@
               </a>
             </div>
           </div>
-
-          <!-- Quick Message Form (Works 100% client-side via Email / Zalo copy; add data-endpoint for Formspree/Web3Forms) -->
-          <div class="relative z-10 mt-6 border-t border-white/10 pt-6 sm:mt-8 sm:pt-8">
-            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-cyanAccent">GỬI LỜI NHẮN NHANH</span>
-                <p class="mt-1 text-xs text-mutedCool sm:text-sm">Để lại thông tin trao đổi, hệ thống sẽ soạn sẵn email hoặc sao chép nhanh để gửi qua Zalo.</p>
-              </div>
-            </div>
-            <form id="quick-contact-form" class="grid grid-cols-1 gap-3 sm:grid-cols-2" novalidate>
-              <input id="qc-name" type="text" name="name" required placeholder="Tên của bạn / Công ty" aria-label="Tên của bạn hoặc công ty" class="touch-target w-full rounded-2xl border border-white/10 bg-obsidian/80 px-4 py-3 text-sm text-white placeholder:text-mutedCool/70 focus:border-limeAccent/60 focus:outline-none" />
-              <input id="qc-email" type="email" name="email" required placeholder="Email hoặc số Zalo liên hệ" aria-label="Email hoặc số Zalo liên hệ" class="touch-target w-full rounded-2xl border border-white/10 bg-obsidian/80 px-4 py-3 text-sm text-white placeholder:text-mutedCool/70 focus:border-limeAccent/60 focus:outline-none" />
-              <textarea id="qc-message" name="message" rows="3" required placeholder="Nội dung cần trao đổi (vị trí tuyển dụng, dự án, thời gian phỏng vấn...)" aria-label="Nội dung lời nhắn" class="w-full resize-none rounded-2xl border border-white/10 bg-obsidian/80 px-4 py-3 text-sm text-white placeholder:text-mutedCool/70 focus:border-limeAccent/60 focus:outline-none sm:col-span-2"></textarea>
-              <div class="flex flex-wrap items-center gap-2.5 sm:col-span-2">
-                <button type="submit" class="touch-target inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-limeAccent px-6 py-3 font-display text-xs font-extrabold tracking-wide text-obsidian transition hover:opacity-90 active:scale-95 sm:flex-initial sm:text-sm">
-                  <span>Gửi qua Email ↗</span>
-                </button>
-                <button type="button" data-action="copy-draft" class="touch-target inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 font-display text-xs font-bold text-white transition hover:border-cyanAccent hover:text-cyanAccent active:scale-95 sm:flex-initial sm:text-sm">
-                  <span>Sao chép lời nhắn gửi Zalo</span>
-                </button>
-              </div>
-            </form>
-          </div>
         </div>
       </div>
     </section>
@@ -4549,30 +4526,6 @@
       }
     }
 
-    function getQuickContactDraft() {
-      const name = (document.getElementById('qc-name')?.value || '').trim();
-      const contact = (document.getElementById('qc-email')?.value || '').trim();
-      const message = (document.getElementById('qc-message')?.value || '').trim();
-      return { name, contact, message };
-    }
-
-    const quickContactForm = document.getElementById('quick-contact-form');
-    if (quickContactForm) {
-      quickContactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const { name, contact, message } = getQuickContactDraft();
-        if (!name || !contact || !message) {
-          showToast('Vui lòng điền đủ tên, thông tin liên hệ và lời nhắn.');
-          return;
-        }
-        const targetEmail = (document.getElementById('contact-email')?.textContent || 'nguyenngoctan.1012000@gmail.com').trim();
-        const subject = `Liên hệ từ Portfolio — ${name}`;
-        const body = `Chào Tân,\n\nMình là: ${name}\nLiên hệ lại qua: ${contact}\n\nNội dung:\n${message}\n`;
-        window.location.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        showToast('Đang mở ứng dụng Email với nội dung đã soạn sẵn!');
-      });
-    }
-
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-message').textContent = msg;
@@ -4629,13 +4582,6 @@
         openProjectPage(actionEl.dataset.slug, true, false, actionEl.dataset.origin || lastProjectOrigin);
       } else if (action === 'copy') {
         copyToClipboard(actionEl.dataset.copyValue || '', actionEl.dataset.copyMessage || 'Đã sao chép!');
-      } else if (action === 'copy-draft') {
-        const { name, contact, message } = getQuickContactDraft();
-        if (!name || !contact || !message) {
-          showToast('Vui lòng điền đủ thông tin trước khi sao chép.');
-        } else {
-          copyToClipboard(`Chào Tân, mình là ${name} (${contact}).\n${message}`, 'Đã sao chép lời nhắn! Bạn có thể dán vào Zalo.');
-        }
       } else if (action === 'prev-media') {
         stepMediaLightbox(-1);
       } else if (action === 'next-media') {
