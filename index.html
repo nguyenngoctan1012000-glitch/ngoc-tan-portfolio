@@ -446,11 +446,11 @@
       }
     }
 
-    .hero-stagger-1 { animation: heroSpringRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
-    .hero-stagger-2 { animation: heroSpringRise 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
-    .hero-stagger-3 { animation: heroSpringRise 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.40s both; }
-    .hero-stagger-4 { animation: heroSpringRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both; }
-    .hero-stagger-5 { animation: heroPortraitReveal 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
+    .hero-stagger-1 { animation: heroSpringRise 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both; }
+    .hero-stagger-2 { animation: heroSpringRise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.07s both; }
+    .hero-stagger-3 { animation: heroSpringRise 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .hero-stagger-4 { animation: heroSpringRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.17s both; }
+    .hero-stagger-5 { animation: heroPortraitReveal 0.50s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
 
     /* Hold Hero stagger reveal until the futuristic boot intro lifts */
     body.intro-active .hero-stagger-1,
@@ -500,7 +500,7 @@
         linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
       background-size: 48px 48px;
       cursor: pointer;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
@@ -522,7 +522,7 @@
       height: 2px;
       background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.65) 35%, rgba(188, 239, 46, 0.85) 65%, transparent 100%);
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-      animation: introScanSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: introScanSweep 0.80s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       pointer-events: none;
     }
 
@@ -570,14 +570,14 @@
     #studio-intro .intro-orb::before {
       border-top-color: #BCEF2E;
       border-right-color: rgba(188, 239, 46, 0.25);
-      animation: introRingSpin 1.15s linear infinite;
+      animation: introRingSpin 0.85s linear infinite;
     }
 
     #studio-intro .intro-orb::after {
       inset: -14px;
       border-bottom-color: #38BDF8;
       border-left-color: rgba(56, 189, 248, 0.25);
-      animation: introRingSpinReverse 1.75s linear infinite;
+      animation: introRingSpinReverse 1.2s linear infinite;
     }
 
     #studio-intro .intro-bar-track {
@@ -738,11 +738,11 @@
     /* ==================== STUDIO SPRING SCROLL REVEAL CASCADE ==================== */
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 22px, 0);
+      transform: translate3d(0, 18px, 0);
       transition:
-        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: var(--reveal-delay, 0ms);
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--reveal-delay, 0ms) * 0.4);
     }
 
     @media (min-width: 768px) {
@@ -768,7 +768,7 @@
     .accent-line-grow {
       transform-origin: left center;
       transform: scaleX(0);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
     }
 
     .reveal.in .accent-line-grow,
@@ -780,7 +780,7 @@
     .kpi-meter-fill {
       transform-origin: left center;
       transform: scaleX(0);
-      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.10s;
     }
 
     .reveal.in .kpi-meter-fill,
@@ -829,7 +829,7 @@
     }
 
     .route-view-enter {
-      animation: routeViewReveal 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: routeViewReveal 0.30s cubic-bezier(0.16, 1, 0.3, 1) both;
       transform-origin: 50% 15%;
     }
 
@@ -5085,10 +5085,10 @@
         releasePage();
         setTimeout(() => {
           intro.classList.add('is-done');
-        }, 680);
+        }, 420);
       };
 
-      const duration = 1350;
+      const duration = 750;
       const startTime = performance.now();
       const step = (now) => {
         if (finished) return;
@@ -5105,7 +5105,7 @@
         if (progress < 1) {
           requestAnimationFrame(step);
         } else {
-          setTimeout(finishIntro, 120);
+          setTimeout(finishIntro, 50);
         }
       };
 
@@ -5113,7 +5113,7 @@
       intro.addEventListener('click', finishIntro, { once: true });
       document.addEventListener('keydown', finishIntro, { once: true });
       // Hard safety fallback so intro can never lock the page
-      setTimeout(finishIntro, 2200);
+      setTimeout(finishIntro, 1300);
     })();
   </script>
 </body>
