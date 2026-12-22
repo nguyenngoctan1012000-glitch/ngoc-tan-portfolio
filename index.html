@@ -406,7 +406,7 @@
       );
     }
 
-    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    @media (hover: none), (pointer: coarse) {
       #cursor-glow {
         display: none !important;
       }
@@ -619,19 +619,6 @@
     }
     html[data-theme="light"] #studio-intro .intro-brand-label {
       color: #0F172A !important;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #studio-intro {
-        display: none !important;
-      }
-      body.intro-active .hero-stagger-1,
-      body.intro-active .hero-stagger-2,
-      body.intro-active .hero-stagger-3,
-      body.intro-active .hero-stagger-4,
-      body.intro-active .hero-stagger-5 {
-        opacity: 1 !important;
-      }
     }
 
     /* 3D Tilt Portrait Card */
@@ -1074,35 +1061,6 @@
     html[data-theme="light"] .facebook-preview-title { color: #1A242B !important; }
     html[data-theme="light"] .facebook-preview-hint { color: #5C6870 !important; }
 
-    @media (prefers-reduced-motion: reduce) {
-      @keyframes reducedRouteFade {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-
-      .reveal, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .hero-stagger-5 {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
-        transition: none !important;
-      }
-      /* Keep the portfolio ticker moving on desktop and mobile. */
-      .animate-float-slow, .animate-glow-breathe {
-        animation: none !important;
-      }
-      .route-view-enter, .route-text-enter {
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-        will-change: auto;
-      }
-      .route-view-enter {
-        animation: reducedRouteFade 0.38s ease-out both !important;
-      }
-      .route-text-enter {
-        animation: reducedRouteFade 0.32s ease-out var(--route-text-delay, 0ms) both !important;
-      }
-    }
     .logo-fill {
       object-fit: contain;
       transform: none;
@@ -2954,8 +2912,7 @@
     (function initCursorStudioGlow() {
       const glowEl = document.getElementById('cursor-glow');
       if (!glowEl) return;
-      const canTrackPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canTrackPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (!canTrackPointer) return;
 
       let targetX = 0;
@@ -5136,9 +5093,8 @@
         return;
       }
 
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const hasDeepHash = window.location.hash && window.location.hash !== '#home';
-      if (prefersReduced || hasDeepHash) {
+      if (hasDeepHash) {
         intro.classList.add('is-done');
         releasePage();
         return;
