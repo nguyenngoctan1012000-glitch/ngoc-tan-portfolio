@@ -264,6 +264,29 @@ content:
         label: Mô tả ngắn
         type: text
 
+  - name: certificates
+    label: Chứng chỉ & Đào tạo
+    type: file
+    path: data/certificates.json
+    list: true
+    fields:
+      - name: title
+        label: Tên chứng chỉ
+        type: string
+        required: true
+      - name: issuer
+        label: Đơn vị cấp
+        type: string
+      - name: year
+        label: Năm cấp
+        type: string
+      - name: url
+        label: Link Google Drive hoặc URL chứng chỉ
+        type: string
+      - name: description
+        label: Mô tả ngắn (tuỳ chọn)
+        type: text
+
 settings:
   content:
     merge: true
