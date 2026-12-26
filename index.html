@@ -677,8 +677,8 @@
     /* Display Typography */
     .hero-display-title {
       font-size: clamp(2.65rem, 5.2vw, 4.85rem);
-      line-height: 0.98;
-      letter-spacing: -0.035em;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
     }
 
     .hero-profile-photo-frame {
@@ -869,7 +869,7 @@
         width: 2.25rem; height: 2.25rem; min-height: 2.25rem; flex: 0 0 auto;
       }
       #home > .studio-container > .bento-card { padding: 1.125rem; border-radius: 1.35rem; }
-      .hero-display-title { font-size: clamp(2.05rem, 9.2vw, 2.75rem); line-height: 1.02; }
+      .hero-display-title { font-size: clamp(2.05rem, 9.2vw, 2.75rem); line-height: 1.2; }
       .section-display-title { font-size: clamp(1.65rem, 7.2vw, 2.15rem); }
       #profile-kicker { font-size: 0.58rem; letter-spacing: 0.08em; }
       #hero-about-card { padding: 1rem; border-radius: 1.15rem; }
@@ -1237,7 +1237,7 @@
         <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <a id="header-contact-link" href="#contact" data-action="navigate" data-section="contact" class="notranslate touch-target hidden items-center rounded-full bg-limeAccent px-4 py-2 font-display text-xs font-bold tracking-wide text-obsidian shadow-sm transition hover:opacity-90 active:scale-95 min-[360px]:inline-flex lg:px-5" translate="no">
             <span class="sm:hidden" data-i18n="cta_connect_short">KẾT NỐI ↗</span>
-            <span class="hidden sm:inline" data-i18n="cta_connect_long">LET'S CONNECT ↗</span>
+            <span class="hidden sm:inline" data-i18n="cta_connect_long">LIÊN HỆ ↗</span>
           </a>
           <div id="lang-switcher" class="notranslate relative hidden sm:block" translate="no">
             <button id="lang-toggle" type="button" data-action="toggle-lang-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Chọn ngôn ngữ" title="Chọn ngôn ngữ (VI / EN / 中文)" class="touch-target flex h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 font-mono text-xs font-semibold text-white transition hover:border-limeAccent/40 hover:bg-white/10">
@@ -1349,10 +1349,13 @@
               </div>
 
               <div class="notranslate hero-stagger-2 hero-display-title mt-5 font-display font-extrabold uppercase sm:mt-10" translate="no">
-                <h1 class="inline font-display font-extrabold uppercase">
+                <h1 class="font-display font-extrabold uppercase">
                   <span id="profile-name-first" class="block text-white">NGUYỄN</span>
-                  <span id="profile-name-second" class="mt-0.5 inline-block text-limeAccent sm:mt-1">NGỌC TÂN</span>
-                </h1><sup class="ml-1.5 inline-block align-top text-[0.46em] font-extrabold leading-none text-cyanAccent"><a href="https://app.pagescms.org/github/nguyenngoctan1012000-glitch/ngoc-tan-portfolio/main" target="_blank" rel="noopener noreferrer" tabindex="-1" title="Quản trị nội dung" aria-label="Quản trị nội dung" class="cursor-default transition hover:opacity-80 focus:outline-none">®</a></sup>
+                  <span class="mt-1 inline-flex items-start sm:mt-2">
+                    <span id="profile-name-second" class="text-limeAccent">NGỌC TÂN</span>
+                    <sup class="ml-1.5 mt-1 inline-block text-[0.38em] font-extrabold leading-none text-cyanAccent"><a href="https://app.pagescms.org/github/nguyenngoctan1012000-glitch/ngoc-tan-portfolio/main" target="_blank" rel="noopener noreferrer" tabindex="-1" title="Quản trị nội dung" aria-label="Quản trị nội dung" class="cursor-default transition hover:opacity-80 focus:outline-none">®</a></sup>
+                  </span>
+                </h1>
               </div>
 
               <div class="hero-stagger-3 mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-bold tracking-tight sm:mt-4 sm:text-xl lg:text-2xl">
@@ -1460,7 +1463,7 @@
             <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
               <span>01</span>
               <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
-              <span class="uppercase tracking-widest text-mutedCool">CASE STUDIES &amp; PORTFOLIO</span>
+              <span class="uppercase tracking-widest text-mutedCool">DỰ ÁN THỰC TẾ</span>
             </div>
             <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
               DỰ ÁN TIÊU BIỂU<span class="text-limeAccent">.</span>
@@ -1486,7 +1489,7 @@
 
             <div class="relative z-10">
               <span class="font-mono text-[11px] font-semibold tracking-[0.18em] text-limeAccent sm:text-xs sm:tracking-[0.2em]">CON NGƯỜI PHÍA SAU DỰ ÁN</span>
-              <h2 class="mt-4 font-display text-3xl font-extrabold leading-[1.24] tracking-tight text-white sm:mt-5 sm:text-[42px] xl:text-5xl">
+              <h2 class="mt-4 font-display text-3xl font-extrabold leading-[1.35] tracking-tight text-white sm:mt-5 sm:text-[42px] xl:text-[46px]">
                 CHIẾN LƯỢC.<br />
                 <span class="text-limeAccent">NỘI DUNG.</span><br />
                 KẾT QUẢ.
@@ -1532,7 +1535,7 @@
             </div>
 
             <div class="relative z-10 mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px] tracking-widest text-mutedCool">
-              <span>MARKETING WITH PURPOSE</span>
+              <span>MARKETING CÓ MỤC TIÊU</span>
               <span class="text-limeAccent">HCMC · VN</span>
             </div>
           </div>
@@ -1546,7 +1549,7 @@
                 <span class="uppercase tracking-widest text-mutedCool">GIỚI THIỆU</span>
               </div>
 
-              <h3 class="mt-3 font-display text-xl font-extrabold leading-snug tracking-tight text-white sm:text-3xl lg:text-[34px]">
+              <h3 class="mt-3 font-display text-xl font-extrabold leading-[1.48] tracking-tight text-white sm:text-3xl lg:text-[34px]">
                 Marketing không chỉ là đăng bài. Đó là cách thương hiệu <span class="text-limeAccent">kết nối với con người.</span>
               </h3>
 
@@ -1722,7 +1725,7 @@
             <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
               <span>04</span>
               <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
-              <span class="uppercase tracking-widest text-mutedCool">EXPERIENCE &amp; PROJECTS</span>
+              <span class="uppercase tracking-widest text-mutedCool">KINH NGHIỆM &amp; DỰ ÁN</span>
             </div>
             <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
               HÀNH TRÌNH<span class="text-limeAccent">.</span>
@@ -1982,7 +1985,7 @@
                 <span class="hidden font-mono text-[11px] text-mutedCool sm:inline">Nhấp để xem toàn bộ công việc</span>
               </div>
               <p class="mt-1.5 text-xs leading-relaxed text-mutedCool sm:text-sm">
-                Thiết kế giao diện web tối ưu UX/UI, thực hiện lookbook, banner; phát triển kênh TikTok &amp; Facebook đạt hơn 2.000+ followers, video đạt hơn 100.000+ views; chạy Facebook Ads, Google Ads và viết 10+ bài SEO.
+                Thiết kế giao diện web tối ưu UX/UI, thực hiện lookbook, banner; phát triển kênh TikTok &amp; Facebook đạt hơn 2.000 followers, video đạt hơn 100.000 views; chạy Facebook Ads, Google Ads và viết 10+ bài SEO.
               </p>
 
               <!-- Expandable Full CV Breakdown -->
@@ -1997,7 +2000,7 @@
                       </li>
                       <li class="flex items-start gap-2.5">
                         <span class="mt-1 font-mono text-limeAccent">•</span>
-                        <span><strong class="text-white">Social Media:</strong> Xây dựng nội dung "truyền cảm hứng phong cách sống", quản lý kênh TikTok &amp; Facebook (tăng <strong class="text-white">hơn 2.000+ followers</strong>, video đạt <strong class="text-white">hơn 100.000+ views</strong>).</span>
+                        <span><strong class="text-white">Social Media:</strong> Xây dựng nội dung "truyền cảm hứng phong cách sống", quản lý kênh TikTok &amp; Facebook (tăng <strong class="text-white">hơn 2.000 followers</strong>, video đạt <strong class="text-white">hơn 100.000 views</strong>).</span>
                       </li>
                       <li class="flex items-start gap-2.5">
                         <span class="mt-1 font-mono text-limeAccent">•</span>
@@ -2076,7 +2079,7 @@
             <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
               <span>05</span>
               <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
-              <span class="uppercase tracking-widest text-mutedCool">IMPACT &amp; PERFORMANCE</span>
+              <span class="uppercase tracking-widest text-mutedCool">HIỆU QUẢ &amp; TÁC ĐỘNG</span>
             </div>
             <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
               CON SỐ ẤN TƯỢNG<span class="text-limeAccent">.</span>
@@ -2148,7 +2151,7 @@
             <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
               <span>06</span>
               <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
-              <span class="uppercase tracking-widest text-mutedCool">WORKING METHOD</span>
+              <span class="uppercase tracking-widest text-mutedCool">QUY TRÌNH LÀM VIỆC</span>
             </div>
             <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
               TỪ INSIGHT ĐẾN HIỆU QUẢ<span class="text-limeAccent">.</span>
@@ -2230,7 +2233,7 @@
             <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
               <span>07</span>
               <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
-              <span class="uppercase tracking-widest text-mutedCool">TOOLS &amp; WORKFLOW</span>
+              <span class="uppercase tracking-widest text-mutedCool">CÔNG CỤ &amp; QUY TRÌNH</span>
             </div>
             <h2 class="section-display-title mt-2 font-display font-extrabold text-white">
               BỘ <span class="bg-gradient-to-r from-limeAccent via-cyanAccent to-violetAccent bg-clip-text text-transparent">CÔNG CỤ</span><span class="text-limeAccent">.</span>
@@ -2304,9 +2307,13 @@
           </div>
           <div class="md:col-span-1">
             <span class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanAccent">KỸ NĂNG MỀM</span>
-            <p class="mt-2 text-sm leading-relaxed text-mutedCool">
-              Học hỏi nhanh, chủ động, thích nghi tốt với môi trường làm việc nhóm và độc lập.
-            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-cyanAccent hover:text-cyanAccent">✳ Học hỏi nhanh</span>
+              <span class="rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-cyanAccent hover:text-cyanAccent">✳ Chủ động</span>
+              <span class="rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-cyanAccent hover:text-cyanAccent">✳ Làm việc nhóm</span>
+              <span class="rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-cyanAccent hover:text-cyanAccent">✳ Làm việc độc lập</span>
+              <span class="rounded-xl border border-white/10 bg-obsidian px-3 py-1.5 font-mono text-xs text-white transition hover:border-cyanAccent hover:text-cyanAccent">✳ Thích nghi tốt</span>
+            </div>
           </div>
         </div>
       </div>
@@ -2323,10 +2330,10 @@
               <div class="inline-flex items-center gap-2.5 font-mono text-xs text-limeAccent">
                 <span>08</span>
                 <span class="accent-line-grow h-px w-8 bg-limeAccent/60"></span>
-                <span class="uppercase tracking-widest text-mutedCool">GET IN TOUCH</span>
+                <span class="uppercase tracking-widest text-mutedCool">LIÊN HỆ</span>
               </div>
 
-              <h2 class="mt-3 font-display text-3xl font-extrabold leading-[1.2] tracking-tight text-white sm:mt-3.5 sm:text-5xl lg:text-[54px]">
+              <h2 class="mt-3 font-display text-3xl font-extrabold leading-[1.32] tracking-tight text-white sm:mt-3.5 sm:text-5xl lg:text-[54px]">
                 <span id="contact-title-first">CÙNG</span><br />
                 <span id="contact-title-second" class="text-limeAccent">KẾT NỐI.</span>
               </h2>
@@ -2357,7 +2364,7 @@
               </a>
 
               <div class="reveal rounded-2xl border border-white/10 bg-obsidian/75 p-4 sm:p-5" style="--reveal-delay: 240ms;">
-                <span class="font-mono text-[10.5px] uppercase tracking-widest text-cyanAccent sm:text-[11px]">LOCATION</span>
+                <span class="font-mono text-[10.5px] uppercase tracking-widest text-cyanAccent sm:text-[11px]">ĐỊA ĐIỂM</span>
                 <div id="contact-address" class="mt-1 font-display text-base font-bold text-white sm:mt-1.5 lg:text-lg">Quận Gò Vấp, TP. Hồ Chí Minh</div>
               </div>
 
@@ -2537,7 +2544,7 @@
     <div class="studio-container flex flex-col items-center justify-between gap-4 font-mono text-xs tracking-wider text-mutedCool sm:flex-row">
       <span>© 2026 NGUYỄN NGỌC TÂN®</span>
       <span>DIGITAL MARKETING · CONTENT · CREATIVE</span>
-      <a href="#home" data-action="navigate" data-section="home" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">BACK TO TOP ↑</a>
+      <a href="#home" data-action="navigate" data-section="home" class="touch-target inline-flex items-center text-limeAccent transition hover:underline">LÊN ĐẦU TRANG ↑</a>
     </div>
   </footer>
 
@@ -2975,7 +2982,7 @@
     })();
 
     // ==================== FEATURED PROJECTS BENTO SHOWCASE ====================
-    const featuredDisplayOrder = ['wan2care', 'vietcanfresh', 'fptseo', 'cloudsgift', 'inspireclo'];
+    const featuredDisplayOrder = ['wan2care', 'vietcanfresh', 'cloudsgift', 'inspireclo', 'fptseo'];
 
     function renderFeaturedProjectsGrid() {
       const grid = document.getElementById('featured-projects-grid');
@@ -3059,7 +3066,7 @@
                 ${escapeHtml(project.title)}<span class="text-limeAccent">.</span>
               </h3>
               <p class="mt-1 font-mono text-[11px] text-mutedCool sm:text-xs">${escapeHtml(project.role)}</p>
-              <p class="mt-2.5 line-clamp-2 text-xs leading-relaxed text-mutedCool sm:mt-3 sm:text-sm">
+              <p class="mt-2.5 text-xs leading-relaxed text-mutedCool sm:mt-3 sm:text-sm">
                 ${escapeHtml(project.context)}
               </p>
 
